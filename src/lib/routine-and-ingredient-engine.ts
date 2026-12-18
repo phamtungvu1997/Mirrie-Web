@@ -577,16 +577,16 @@ export function buildFourNightCycle(activeIds: string[], locale: "en" | "de" = "
       },
       {
         night: 3,
-        label: "Nacht 3 · Barriere-Glaze",
+        label: "Nacht 3 · Barriere",
         focus: "Lipid-Auffüllung & Beruhigung",
         steps: ["Milchiger Cleanser", "Hyaluron auf feuchter Haut", recName, "Squalan-Versiegelung"],
         accent: "safe",
       },
       {
         night: 4,
-        label: "Nacht 4 · Barriere-Glaze",
+        label: "Nacht 4 · Barriere",
         focus: "Tiefe Erholung & Glass-Finish",
-        steps: ["Milchiger Cleanser", "Peptid- oder Cica-Serum", recName, "Overnight Recovery Balm"],
+        steps: ["Milchiger Cleanser", "Peptid- oder Cica-Serum", recName, "Regenerierender Nachtbalsam"],
         accent: "safe",
       },
     ];
@@ -991,7 +991,7 @@ export function extractAndAnalyzeRoutine(input: {
     steps.push({
       order: stepNum,
       name: locale === "de" ? active.nameDe : active.nameEn,
-      productType: active.category.replace(/_/g, " ").toUpperCase(),
+      productType: active.category.replace(/_/g, " ").replace(/^\w/, (c) => c.toUpperCase()),
       activeIds: [active.id],
       concentration: active.typicalConcentration,
       dosage:

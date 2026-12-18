@@ -422,7 +422,7 @@ export function QuizFunnel() {
               <LoviCard padding="md" className="space-y-4">
                 {!demoFixed ? (
                   <div className="space-y-3.5">
-                    <div className="flex items-start gap-2.5 rounded-[18px] bg-[#FFF0EE] p-3.5 text-xs leading-relaxed text-[#18181D]">
+                    <div className="flex items-start gap-2.5 border-l-2 border-[#D96052]/70 pl-3.5 py-1 text-xs leading-relaxed text-[#18181D]">
                       <AlertTriangle className="h-4 w-4 shrink-0 text-[#D96052] mt-0.5" />
                       <span>
                         {locale === "de"
@@ -785,7 +785,7 @@ export function QuizFunnel() {
                   className="lovi-slider"
                 />
 
-                <div className="rounded-[20px] bg-[#F3F3F7] p-4 flex items-center justify-between">
+                <div className="border-t border-[#18181D]/[0.07] pt-4 flex items-baseline justify-between">
                   <span className="text-xs sm:text-sm text-[#6E6E7C]">
                     {locale === "de" ? "Geschätzter Regalwert" : "Estimated shelf value"}
                   </span>
@@ -867,10 +867,10 @@ export function QuizFunnel() {
                 {scheduleToDisplay.map((night) => (
                   <div key={night.night} className="py-3 first:pt-0 last:pb-0 flex flex-col gap-1">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-tabular text-xs font-semibold text-[#5965E8]">
+                      <span className="shrink-0 whitespace-nowrap font-tabular text-xs font-semibold text-[#5965E8]">
                         {night.label}
                       </span>
-                      <span className="text-xs font-semibold text-[#18181D]">{night.focus}</span>
+                      <span className="text-right text-xs font-semibold text-[#18181D]">{night.focus}</span>
                     </div>
                     <p className="text-xs text-[#6E6E7C] leading-relaxed">
                       {night.steps.join(" · ")}
@@ -908,7 +908,7 @@ export function QuizFunnel() {
 
               {/* Hairline 3-Node Trial Timeline */}
               {freeTrialEnabled && (
-                <div className="rounded-[22px] bg-[#F3F3F7] px-5 py-4 space-y-3 text-xs">
+                <div className="border-y border-[#18181D]/[0.07] py-4 space-y-3 text-xs">
                   <div className="flex items-start gap-3">
                     <span className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-[#5965E8]" />
                     <p className="text-[#18181D]">
@@ -984,8 +984,8 @@ export function QuizFunnel() {
                                 {locale === "de" ? p.nameDe : p.nameEn}
                               </span>
                               {isAnnual && (
-                                <span className="rounded-full bg-[#FCEAF1] px-2.5 py-0.5 text-[10px] font-semibold text-[#C8537B]">
-                                  {locale === "de" ? "BESTER WERT" : "BEST OFFER"}
+                                <span className="text-[11px] font-medium text-[#C8537B]">
+                                  {locale === "de" ? "Bester Wert" : "Best offer"}
                                 </span>
                               )}
                             </div>

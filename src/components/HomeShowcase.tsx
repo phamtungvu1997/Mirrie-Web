@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "motion/react";
 import {
@@ -229,6 +229,25 @@ export function HomeShowcase() {
     }
   }
 
+  // Keep the sandbox routine in the active language when the locale is restored or toggled.
+  const routineLocaleRef = useRef<"en" | "de">("en");
+  useEffect(() => {
+    if (routineLocaleRef.current === locale) return;
+    routineLocaleRef.current = locale;
+    const trimmed = urlOrInci.trim();
+    if (!trimmed) return;
+    const isUrl = /^https?:\/\//i.test(trimmed);
+    const preset = VIRAL_PRESETS.find((p) => p.id === activePresetId);
+    void runExtraction(
+      preset
+        ? { url: preset.url, rawCaptionOrInci: preset.caption, preferredDomain: preset.domain }
+        : isUrl
+        ? { url: trimmed }
+        : { rawCaptionOrInci: trimmed }
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [locale]);
+
   function handlePresetClick(preset: (typeof VIRAL_PRESETS)[number]) {
     setActivePresetId(preset.id);
     setUrlOrInci(preset.caption);
@@ -450,7 +469,7 @@ export function HomeShowcase() {
                             </span>
                             <div className="min-w-0">
                               <p
-                                className={`text-xs font-medium truncate transition-colors ${
+                                className={`text-xs font-medium transition-colors ${
                                   isDone ? "text-[#6E6E7C] line-through" : "text-[#18181D]"
                                 }`}
                               >
@@ -551,7 +570,7 @@ export function HomeShowcase() {
             {/* Conflict Banner & 1-Tap Auto-Fix */}
             <div className="border-t border-[#18181D]/[0.07] pt-6">
               {routine.conflicts.length > 0 && !autoFixed ? (
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-[20px] bg-[#FFF0EE] px-5 py-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-l-2 border-[#D96052]/70 pl-4 sm:pl-5 py-1">
                   <div className="flex items-start gap-3">
                     <AlertTriangle className="h-5 w-5 shrink-0 text-[#D96052] mt-0.5" />
                     <div className="space-y-0.5">
@@ -573,7 +592,7 @@ export function HomeShowcase() {
                   </LoviPrimaryButton>
                 </div>
               ) : (
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-[20px] bg-[#ECF9F1] px-5 py-3.5">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-l-2 border-[#3FA66C]/70 pl-4 sm:pl-5 py-1">
                   <div className="flex items-center gap-2.5 text-sm font-medium text-[#18181D]">
                     <ShieldCheck className="h-5 w-5 shrink-0 text-[#3FA66C]" />
                     <span>
@@ -615,7 +634,7 @@ export function HomeShowcase() {
                       key={night.night}
                       className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 py-4 first:pt-1 last:pb-1"
                     >
-                      <div className="flex items-center gap-3">
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
                         <span className="inline-flex items-center justify-center rounded-full bg-[#18181D] px-3 py-1 font-tabular text-xs font-medium text-white shrink-0">
                           {night.label}
                         </span>
@@ -665,9 +684,9 @@ export function HomeShowcase() {
                       </div>
 
                       {step.notes && (
-                        <div className="rounded-[14px] bg-[#F3F3F7] px-4 py-2.5 text-xs leading-relaxed text-[#6E6E7C]">
+                        <p className="pl-[3.6rem] max-w-2xl text-xs leading-relaxed text-[#6E6E7C]">
                           {step.notes}
-                        </div>
+                        </p>
                       )}
                     </div>
                   ))}
@@ -744,22 +763,22 @@ export function HomeShowcase() {
 
                 {/* Verdict Inset */}
                 <div
-                  className={`rounded-[20px] p-5 space-y-2.5 ${
+                  className={`border-l-2 pl-4 sm:pl-5 py-1 space-y-2.5 ${
                     pairVerdict.severity === "clash"
-                      ? "bg-[#FFF0EE]"
+                      ? "border-[#D96052]/70"
                       : pairVerdict.severity === "caution"
-                      ? "bg-[#FBF2E0]"
-                      : "bg-[#ECF9F1]"
+                      ? "border-[#B87D2B]/60"
+                      : "border-[#3FA66C]/70"
                   }`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span
-                      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${
+                      className={`inline-flex items-center gap-1.5 text-xs font-semibold ${
                         pairVerdict.severity === "clash"
-                          ? "bg-white text-[#D96052]"
+                          ? "text-[#D96052]"
                           : pairVerdict.severity === "caution"
-                          ? "bg-white text-[#9A6218]"
-                          : "bg-white text-[#3FA66C]"
+                          ? "text-[#9A6218]"
+                          : "text-[#3FA66C]"
                       }`}
                     >
                       {pairVerdict.severity === "clash"

@@ -67,8 +67,8 @@ export function WelcomeBridge({
 
           <p className="mx-auto max-w-xl text-sm leading-relaxed text-[#6E6E7C]">
             {locale === "de"
-              ? `Dein Abonnement (${plan.nameDe}) für ${email} wurde mit RevenueCat synchronisiert. Verbinde jetzt dein iPhone, um deinen Plan zu starten.`
-              : `Your ${plan.nameEn} subscription for ${email} is synced with RevenueCat. Connect your iPhone below to start your routine.`}
+              ? <>Dein Abonnement ({plan.nameDe}) für <span className="whitespace-nowrap text-[#18181D]">{email}</span> wurde mit RevenueCat synchronisiert. Verbinde jetzt dein iPhone, um deinen Plan zu starten.</>
+              : <>Your {plan.nameEn} subscription for <span className="whitespace-nowrap text-[#18181D]">{email}</span> is synced with RevenueCat. Connect your iPhone below to start your routine.</>}
           </p>
         </LoviCard>
 
