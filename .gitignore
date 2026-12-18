@@ -1,0 +1,9 @@
+node_modules/
+.next/
+out/
+mirrie-web.db
+mirrie-web.db-shm
+mirrie-web.db-wal
+.env
+.env.local
+*.log

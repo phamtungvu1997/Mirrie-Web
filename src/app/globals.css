@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+:root {
+  --glaze-peach: #E89382;
+  --glaze-specular: #FAD4C8;
+  --plum-deep: #3A1045;
+  --aubergine-dark: #1C0626;
+  --pearl-ink: #FFF6F3;
+  --plum-muted: #CBB2CE;
+  --glaze-amber-caution: #F4AE78;
+  --glaze-iridescent-safe: #B8EAD8;
+}
+
+@theme inline {
+  --color-glaze-peach: var(--glaze-peach);
+  --color-glaze-specular: var(--glaze-specular);
+  --color-plum-deep: var(--plum-deep);
+  --color-aubergine-dark: var(--aubergine-dark);
+  --color-pearl-ink: var(--pearl-ink);
+  --color-plum-muted: var(--plum-muted);
+  --color-glaze-amber: var(--glaze-amber-caution);
+  --color-glaze-safe: var(--glaze-iridescent-safe);
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-sans: var(--font-plus-jakarta-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  color-scheme: dark;
+  background-color: #1C0626;
+  color: #FFF6F3;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: linear-gradient(135deg, #3A1045 0%, #260A33 48%, #1C0626 100%);
+  color: #FFF6F3;
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+  letter-spacing: -0.025em;
+  color: var(--pearl-ink);
+}
+
+.font-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Frosted Iridescent Card — 1:1 optical match with MirrieCore frostedIridescentRim */
+.frosted-iridescent-card {
+  position: relative;
+  border-radius: 26px;
+  background:
+    radial-gradient(115% 85% at 14% 10%, rgba(232, 147, 130, 0.20), transparent 62%),
+    linear-gradient(145deg, rgba(58, 16, 69, 0.54) 0%, rgba(28, 6, 38, 0.76) 100%);
+  backdrop-filter: blur(26px) saturate(140%);
+  -webkit-backdrop-filter: blur(26px) saturate(140%);
+  box-shadow:
+    7px 16px 36px rgba(11, 1, 16, 0.64),
+    inset 0 1px 0 rgba(250, 212, 200, 0.14);
+}
+
+.frosted-iridescent-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.25px;
+  background: linear-gradient(
+    135deg,
+    rgba(250, 212, 200, 0.66) 0%,
+    rgba(232, 147, 130, 0.24) 42%,
+    rgba(122, 59, 126, 0.20) 74%,
+    rgba(28, 6, 38, 0.16) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Sculpted Peach Glaze 3D Button — 1:1 optical match with subsurfacePeachGlaze */
+.sculpted-peach-glaze-btn {
+  position: relative;
+  border-radius: 9999px;
+  background:
+    radial-gradient(80% 90% at 25% 20%, rgba(250, 212, 200, 0.35), rgba(232, 147, 130, 0.92)),
+    linear-gradient(145deg, #F0A393 0%, #E89382 55%, #D67A69 100%);
+  color: #1C0626;
+  font-weight: 600;
+  box-shadow:
+    inset 0 1.5px 1.5px rgba(250, 212, 200, 0.80),
+    inset 0 -3px 6px rgba(28, 6, 38, 0.30),
+    0 12px 28px rgba(232, 147, 130, 0.28),
+    4px 10px 24px rgba(11, 1, 16, 0.55);
+  transition: filter 180ms ease, box-shadow 180ms ease;
+}
+
+.sculpted-peach-glaze-btn:hover:not(:disabled) {
+  filter: brightness(1.05);
+  box-shadow:
+    inset 0 1.5px 2px rgba(250, 212, 200, 0.92),
+    inset 0 -3px 6px rgba(28, 6, 38, 0.32),
+    0 14px 34px rgba(232, 147, 130, 0.36),
+    5px 12px 28px rgba(11, 1, 16, 0.62);
+}
+
+.sculpted-peach-glaze-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+/* Sculpted Peach Glaze Range Slider */
+input[type="range"].glaze-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 12px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, rgba(232, 147, 130, 0.85), rgba(250, 212, 200, 0.35));
+  box-shadow: inset 0 2px 5px rgba(28, 6, 38, 0.65);
+  outline: none;
+}
+
+input[type="range"].glaze-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 30% 25%, #FFF6F3 0%, #FAD4C8 28%, #E89382 72%, #A65148 100%);
+  border: 1.5px solid rgba(250, 212, 200, 0.9);
+  box-shadow:
+    0 6px 18px rgba(11, 1, 16, 0.65),
+    0 0 18px rgba(232, 147, 130, 0.45);
+  cursor: pointer;
+}
+
+input[type="range"].glaze-slider::-moz-range-thumb {
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 30% 25%, #FFF6F3 0%, #FAD4C8 28%, #E89382 72%, #A65148 100%);
+  border: 1.5px solid rgba(250, 212, 200, 0.9);
+  box-shadow:
+    0 6px 18px rgba(11, 1, 16, 0.65),
+    0 0 18px rgba(232, 147, 130, 0.45);
+  cursor: pointer;
+}
+
+/* Form controls inside Velvet Plum world */
+.glaze-input {
+  background: rgba(28, 6, 38, 0.72);
+  border: 1px solid rgba(250, 212, 200, 0.24);
+  color: #FFF6F3;
+  border-radius: 16px;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.glaze-input::placeholder {
+  color: rgba(203, 178, 206, 0.65);
+}
+
+.glaze-input:focus {
+  outline: none;
+  border-color: rgba(250, 212, 200, 0.68);
+  box-shadow: 0 0 0 3px rgba(232, 147, 130, 0.22);
+}
+
+select.glaze-input option {
+  background-color: #1C0626;
+  color: #FFF6F3;
+}
