@@ -42,6 +42,14 @@
 - **Exact Replacement:**
   - `src/components/HomeShowcase.tsx`: Add `className="w-full sm:w-auto"` to both the primary `LoviPrimaryButton` and the secondary CTA inside the hero `flex flex-col sm:flex-row` stack.
 
+### P0-4 · Broken § 312k BGB 2-Click Cancellation API Contract (HTTP 400 on every lookup)
+- **Routes:** `/cancel` → `POST /api/cancel`
+- **Viewports / Locales:** All (`EN` & `DE`)
+- **Observed Defect:** `src/app/cancel/page.tsx` posted `{ step: "lookup", identifier }` and `{ step: "confirm", subscriptionId }`, whereas `src/app/api/cancel/route.ts` strictly required `{ action, email, pairingCode }`, returning **HTTP 400 `Invalid cancellation request.`** on every real cancellation attempt.
+- **Conversion & Legal Impact:** Critical German consumer-law compliance defect (§ 312k BGB) and severe trust killer for users testing cancellation before/after subscribing.
+- **Exact Replacement:**
+  - `src/app/api/cancel/route.ts`: Accept both `{ step, identifier }` and `{ action, email, pairingCode }` payloads, auto-detecting email vs. 6-character pairing code from `identifier`, with signed-cookie fallback for Vercel serverless continuity.
+
 ---
 
 ## P1 — High-Impact Conversion Friction

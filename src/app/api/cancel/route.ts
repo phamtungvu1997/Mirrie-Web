@@ -12,7 +12,9 @@ import {
 } from "@/lib/checkout-receipt";
 
 const CancelActionSchema = z.object({
-  action: z.enum(["lookup", "confirm"]),
+  action: z.enum(["lookup", "confirm"]).optional(),
+  step: z.enum(["lookup", "confirm"]).optional(),
+  identifier: z.string().trim().min(3).max(160).optional(),
   email: z.string().trim().email().optional(),
   pairingCode: z.string().trim().min(4).max(12).optional(),
   subscriptionId: z.string().trim().optional(),
@@ -30,18 +32,32 @@ export async function POST(req: NextRequest) {
       return jsonWithCors({ error: "Invalid cancellation request." }, 400);
     }
 
+    const mode = parsed.data.action ?? parsed.data.step;
+    if (!mode) {
+      return jsonWithCors({ error: "Invalid cancellation request." }, 400);
+    }
+
     const db = await ensureDbReady();
     const cookieReceipt = decodeCheckoutReceipt(req.cookies.get(CHECKOUT_RECEIPT_COOKIE)?.value);
 
-    if (parsed.data.action === "lookup") {
-      if (!parsed.data.email && !parsed.data.pairingCode) {
+    if (mode === "lookup") {
+      let emailInput = parsed.data.email;
+      let codeInput = parsed.data.pairingCode;
+
+      if (!emailInput && !codeInput && parsed.data.identifier) {
+        if (parsed.data.identifier.includes("@")) {
+          emailInput = parsed.data.identifier;
+        } else {
+          codeInput = parsed.data.identifier;
+        }
+      }
+
+      if (!emailInput && !codeInput) {
         return jsonWithCors({ error: "Enter your subscriber email or 6-character pairing code." }, 400);
       }
 
-      const normalizedCode = parsed.data.pairingCode
-        ? normalizePairingCode(parsed.data.pairingCode)
-        : null;
-      const normalizedEmail = parsed.data.email ? parsed.data.email.toLowerCase() : null;
+      const normalizedCode = codeInput ? normalizePairingCode(codeInput) : null;
+      const normalizedEmail = emailInput ? emailInput.toLowerCase() : null;
 
       const rows = normalizedCode
         ? await db
@@ -59,6 +75,7 @@ export async function POST(req: NextRequest) {
       const sub = rows[0];
       if (sub) {
         return jsonWithCors({
+          ok: true,
           found: true,
           subscription: {
             id: sub.id,
@@ -78,6 +95,7 @@ export async function POST(req: NextRequest) {
           (normalizedEmail && cookieReceipt.email.toLowerCase() === normalizedEmail))
       ) {
         return jsonWithCors({
+          ok: true,
           found: true,
           subscription: {
             id: cookieReceipt.id,
