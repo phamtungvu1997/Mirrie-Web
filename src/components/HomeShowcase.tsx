@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "motion/react";
-import { ArrowRight, Check, Sparkles, AlertTriangle, ShieldCheck, Clock, ExternalLink } from "lucide-react";
+import { ArrowRight, Check, AlertTriangle, ShieldCheck, Clock, ExternalLink, RefreshCw } from "lucide-react";
 import { VelvetStudioShaderCanvas } from "@/components/peach-glaze/VelvetStudioShaderCanvas";
 import { FrostedIridescentCard } from "@/components/peach-glaze/FrostedIridescentCard";
 import { SculptedPeachGlazeButton } from "@/components/peach-glaze/SculptedPeachGlazeButton";
@@ -103,35 +103,35 @@ const VIRAL_PRESETS: {
 }[] = [
   {
     id: "glass-skin",
-    labelEn: "7-Step Glass Skin PM (Clash Detected)",
-    labelDe: "7-Step Glass Skin PM (Konflikt erkannt)",
+    labelEn: "Glass Skin PM (Clash)",
+    labelDe: "Glass Skin PM (Konflikt)",
     domain: "skincare",
     url: "https://www.tiktok.com/@glassskin.lab/video/7440123456789",
     caption: "7% Glycolic Acid toner, 0.5% Retinol serum, 10% Niacinamide, Hyaluronic Acid, Ceramides",
   },
   {
     id: "retinal-glycolic",
-    labelEn: "Derm Retinal + Glycolic Fix",
-    labelDe: "Derm Retinal + Glykolsäure Fix",
+    labelEn: "Retinal + Glycolic",
+    labelDe: "Retinal + Glykolsäure",
     domain: "skincare",
-    url: "https://www.instagram.com/reel/DermRetinalFix/",
-    caption: "0.05% Retinal, 7% Glycolic Acid, Copper Peptides, 15% Vitamin C L-Ascorbic Acid, Panthenol",
+    url: "https://www.instagram.com/reel/C8MirrieRetinal/",
+    caption: "0.05% Retinaldehyde, 5% Glycolic Acid, Panthenol, Squalane, SPF 50",
   },
   {
-    id: "hair-wash",
-    labelEn: "Glossy Hair Wash-Day Cycle",
-    labelDe: "Glossy Hair Wash-Day Zyklus",
+    id: "glossy-hair",
+    labelEn: "Glossy Hair Wash Day",
+    labelDe: "Glossy Hair Waschtag",
     domain: "hair",
-    url: "https://www.tiktok.com/@hairgloss.ritual/video/7440987654321",
-    caption: "Rosemary pre-wash scalp oil, clarifying shampoo, peptide bond builder 4 min, keratin protein mask, moisture mask, heat protectant",
+    url: "https://www.tiktok.com/@glossyhair/video/7440999888777",
+    caption: "Rosemary pre-wash scalp oil, clarifying shampoo, peptide bond builder 4m, keratin protein mask, moisture mask, heat protectant",
   },
   {
     id: "biab-nails",
-    labelEn: "At-Home BIAB Gel Nail Prep",
-    labelDe: "At-Home BIAB Gel-Nagel Prep",
+    labelEn: "At-Home BIAB Gel Prep",
+    labelDe: "At-Home BIAB Gel-Prep",
     domain: "nails",
-    url: "https://youtube.com/shorts/biabNailPrepDemo",
-    caption: "Dry cuticle prep, nail dehydrator, acid-free primer, rubber base coat, BIAB builder gel apex 10s flash cure + 60s full LED cure, top coat, cuticle oil",
+    url: "https://youtube.com/shorts/biabPeachGlaze",
+    caption: "Dry cuticle prep, nail dehydrator, acid-free primer, rubber base coat, BIAB apex bead 10s flash + 60s full LED cure, no-wipe top coat, cuticle oil",
   },
 ];
 
@@ -152,7 +152,6 @@ export function HomeShowcase() {
   const [autoFixed, setAutoFixed] = useState(false);
   const [extractError, setExtractError] = useState<string | null>(null);
 
-  // 2-Active Compatibility Mixer state
   const [activeA, setActiveA] = useState("retinol");
   const [activeB, setActiveB] = useState("glycolic-acid");
 
@@ -200,7 +199,7 @@ export function HomeShowcase() {
     e.preventDefault();
     const trimmed = urlOrInci.trim();
     if (!trimmed) return;
-    const isUrl = /^https?:///i.test(trimmed);
+    const isUrl = /^https?:\/\//i.test(trimmed);
     setActivePresetId("custom");
     void runExtraction(isUrl ? { url: trimmed } : { rawCaptionOrInci: trimmed });
   }
@@ -212,33 +211,30 @@ export function HomeShowcase() {
 
       <main className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* HERO SECTION */}
-        <section className="pt-10 pb-14 sm:pt-16 sm:pb-20">
-          <div className="grid items-center gap-10 lg:grid-cols-12">
+        <section className="pt-12 pb-16 sm:pt-20 sm:pb-24">
+          <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#FAD4C8]/30 bg-[#3A1045]/60 px-3.5 py-1.5 text-xs font-medium text-[#FAD4C8] backdrop-blur-md">
-                <Sparkles className="h-3.5 w-3.5 text-[#E89382]" />
-                <span>
-                  {locale === "de"
-                    ? "Peach Glaze 3D · Native iOS 18+ Routine-Engine"
-                    : "Peach Glaze 3D · Native iOS 18+ Routine Engine"}
-                </span>
-              </div>
-
-              <h1 className="font-editorial text-4xl leading-[1.04] sm:text-6xl lg:text-[64px]">
+              <p className="font-tabular text-xs tracking-[0.14em] uppercase text-[#FAD4C8]/85">
                 {locale === "de"
-                  ? "Verwandle gespeicherte Beauty-Videos in Routinen, die du wirklich lebst."
-                  : "Turn saved beauty videos into sculptural routines you actually follow."}
-              </h1>
-
-              <p className="max-w-xl text-base leading-relaxed text-[#CBB2CE] sm:text-lg">
-                {locale === "de"
-                  ? "Teile jedes Skincare-, Hair- oder Nail-Video von TikTok, Reels oder Shorts an Mirrie. Erhalte sofort eine Schritt-für-Schritt-Routine — geprüft auf 60+ Wirkstoff-Konflikte und sekundengenau getimed."
-                  : "Share any skincare, hair, or nail video from TikTok, Reels, or Shorts to Mirrie. Get an instant step-by-step routine—checked for active clashes and timed down to the second."}
+                  ? "iOS 18+ · Skincare, Hair & Nail Cycling"
+                  : "iOS 18+ · Skincare, Hair & Nail Cycling"}
               </p>
 
-              <div className="flex flex-wrap items-center gap-3.5 pt-1">
+              <h1 className="font-editorial text-4xl leading-[1.06] sm:text-6xl lg:text-[62px]">
+                {locale === "de"
+                  ? "Gespeicherte Beauty-Videos, geordnet in Routinen die wirken."
+                  : "Turn saved beauty videos into routines you actually follow."}
+              </h1>
+
+              <p className="max-w-xl text-base leading-relaxed text-[#CBB2CE] sm:text-[17px]">
+                {locale === "de"
+                  ? "Teile jedes Skincare-, Hair- oder Nail-Video von TikTok, Reels oder Shorts an Mirrie. Du erhältst sofort eine klare Schrittfolge — geprüft gegen 60+ Wirkstoff-Regeln und sekundengenau getimed."
+                  : "Share any skincare, hair, or nail video from TikTok, Reels, or Shorts to Mirrie. Get a clear step-by-step routine—checked against 60+ active rules and timed down to the second."}
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3.5 pt-2">
                 <SculptedPeachGlazeButton href="/start" size="lg" data-testid="hero-quiz-cta">
-                  {locale === "de" ? "45-Sek. Routine-Quiz starten" : "Take 45-Sec Routine Quiz"}
+                  <span>{locale === "de" ? "45-Sekunden Routine-Quiz" : "Take 45-sec Routine Quiz"}</span>
                   <ArrowRight className="h-4 w-4" />
                 </SculptedPeachGlazeButton>
 
@@ -246,125 +242,109 @@ export function HomeShowcase() {
                   href={APP_STORE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#FAD4C8]/30 bg-[#1C0626]/70 px-5 py-3.5 text-sm font-medium text-[#FFF6F3] backdrop-blur-md hover:border-[#FAD4C8]/65 transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#FAD4C8]/30 bg-[#23092F]/55 px-5 py-3.5 text-sm font-medium text-[#FFF6F3] backdrop-blur-md transition-colors hover:border-[#FAD4C8]/65 hover:bg-[#3A1045]/60"
                 >
                   <span>{locale === "de" ? "Im App Store laden" : "Download on App Store"}</span>
                   <ExternalLink className="h-3.5 w-3.5 text-[#FAD4C8]" />
                 </a>
               </div>
 
-              <div className="inline-flex flex-wrap items-center gap-3 rounded-2xl border border-[#FAD4C8]/20 bg-[#1C0626]/55 px-4 py-2.5 text-xs text-[#CBB2CE] backdrop-blur-md">
-                <span className="font-tabular font-semibold text-[#FAD4C8]">€120–€350/yr</span>
+              <div className="pt-2 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-[#CBB2CE]/90 border-t border-[#FAD4C8]/12 max-w-xl">
+                <span className="font-tabular text-[#FAD4C8]">€120–€350 / yr</span>
                 <span>
                   {locale === "de"
-                    ? "typisch gerettet aus ungenutzten Badezimmer-Flakons durch Shelf-Match."
-                    : "typically rescued from forgotten vanity-shelf bottles via instant Shelf Match."}
+                    ? "typischerweise gerettet aus vergessenen Produkten im Badschrank"
+                    : "typically rescued from half-used bottles sitting on your vanity"}
                 </span>
               </div>
             </div>
 
-            {/* RIGHT: 3D-FRAMED IPHONE 16 PRO PREVIEW */}
+            {/* Interactive iPhone 16 Pro Preview — concentric bezel geometry */}
             <div className="lg:col-span-5 flex flex-col items-center">
-              <div className="mb-4 flex flex-wrap justify-center gap-2">
+              <div className="mb-4 flex flex-wrap justify-center gap-1.5" role="tablist" aria-label="Routine preview mode">
                 {(Object.keys(PREVIEW_MODES) as PreviewMode[]).map((mode) => {
                   const active = previewMode === mode;
+                  const item = PREVIEW_MODES[mode];
                   return (
                     <button
                       key={mode}
                       type="button"
+                      role="tab"
+                      aria-selected={active}
                       onClick={() => setPreviewMode(mode)}
-                      className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-all cursor-pointer ${
+                      className={`rounded-full px-3 py-1.5 text-xs font-medium transition-all cursor-pointer ${
                         active
-                          ? "bg-[#E89382] text-[#1C0626] shadow-[0_6px_18px_rgba(232,147,130,0.4)]"
-                          : "border border-[#FAD4C8]/25 bg-[#1C0626]/65 text-[#CBB2CE] hover:text-[#FFF6F3]"
+                          ? "bg-[#E89382] text-[#1C0626] font-semibold shadow-[0_6px_18px_rgba(232,147,130,0.30)]"
+                          : "text-[#CBB2CE] hover:text-[#FFF6F3] bg-[#23092F]/50 border border-[#FAD4C8]/16"
                       }`}
                     >
-                      {locale === "de" ? PREVIEW_MODES[mode].labelDe : PREVIEW_MODES[mode].labelEn}
+                      {locale === "de" ? item.labelDe : item.labelEn}
                     </button>
                   );
                 })}
               </div>
 
-              <div
-                className="relative w-full max-w-[332px] rounded-[46px] p-3"
-                style={{
-                  background:
-                    "linear-gradient(145deg, rgba(250, 212, 200, 0.34) 0%, rgba(58, 16, 69, 0.85) 36%, rgba(28, 6, 38, 0.96) 100%)",
-                  boxShadow:
-                    "14px 28px 60px rgba(11, 1, 16, 0.78), inset 0 1.5px 2px rgba(250, 212, 200, 0.65)",
-                }}
-              >
-                <div
-                  className="relative overflow-hidden rounded-[38px] px-4 pt-3 pb-5"
-                  style={{
-                    background:
-                      "radial-gradient(95% 65% at 15% 6%, rgba(232, 147, 130, 0.24), transparent 62%), linear-gradient(155deg, #3A1045 0%, #240831 52%, #1C0626 100%)",
-                  }}
-                >
-                  {/* Dynamic Island Capsule */}
-                  <div className="mx-auto mb-5 flex items-center justify-between gap-2 rounded-full border border-[#FAD4C8]/25 bg-[#120319]/95 px-3.5 py-1.5 shadow-lg">
-                    <span className="h-2 w-2 rounded-full bg-[#E89382] animate-pulse" />
-                    <span className="font-tabular text-[11px] font-medium text-[#FAD4C8] truncate">
+              <div className="relative w-full max-w-[332px] rounded-[42px] p-[9px] bg-gradient-to-br from-[#FAD4C8]/45 via-[#3A1045]/75 to-[#1C0626]/95 shadow-[12px_28px_64px_rgba(11,1,16,0.82)]">
+                <div className="relative overflow-hidden rounded-[33px] bg-gradient-to-b from-[#300D3C] via-[#22072D] to-[#170420] px-5 pt-4 pb-6 border border-[#FAD4C8]/15">
+                  {/* Dynamic Island */}
+                  <div className="mx-auto mb-5 flex items-center justify-between rounded-full bg-[#0E0314] px-3.5 py-1.5 border border-[#FAD4C8]/15 shadow-inner">
+                    <span className="h-2 w-2 rounded-full bg-[#E89382] shadow-[0_0_8px_#E89382]" />
+                    <span className="font-tabular text-[10px] tracking-tight text-[#FAD4C8]">
                       {locale === "de" ? activePreview.islandDe : activePreview.islandEn}
                     </span>
-                  </div>
-
-                  <div className="mb-4 flex items-center justify-between">
-                    <div>
-                      <p className="text-[11px] uppercase tracking-[0.14em] text-[#CBB2CE]">Mirrie Vanity</p>
-                      <h2 className="font-editorial text-2xl text-[#FFF6F3]">
-                        {locale === "de" ? activePreview.titleDe : activePreview.titleEn}
-                      </h2>
-                    </div>
-                    <Sculpted3DIconOrb
-                      variant={
-                        previewMode === "hair"
-                          ? "hair-wave"
-                          : previewMode === "nails"
-                          ? "nail-dome"
-                          : "droplet"
-                      }
-                      size={40}
-                    />
                   </div>
 
                   <AnimatePresence mode="wait">
                     <motion.div
                       key={previewMode}
-                      initial={{ opacity: 0, y: 10 }}
+                      initial={{ opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -8 }}
+                      exit={{ opacity: 0, y: -6 }}
                       transition={{ duration: 0.22 }}
-                      className="space-y-2.5"
                     >
-                      {activePreview.steps.map((step, idx) => (
-                        <div
-                          key={step.name}
-                          className="rounded-2xl border border-[#FAD4C8]/22 bg-[#1C0626]/68 px-3.5 py-3 backdrop-blur-md flex items-center justify-between gap-2"
-                        >
-                          <div className="min-w-0">
-                            <p className="text-xs font-medium text-[#FFF6F3] truncate">
-                              {idx + 1}. {step.name}
-                            </p>
-                            <p className="font-tabular text-[11px] text-[#CBB2CE]">
-                              {step.conc} · {step.dose}
-                            </p>
-                          </div>
-                          <span
-                            className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border ${
-                              step.done
-                                ? "border-[#FAD4C8]/70 bg-[#E89382] text-[#1C0626]"
-                                : "border-[#FAD4C8]/30 bg-[#3A1045]/60 text-[#FAD4C8]"
-                            }`}
-                          >
-                            {step.done ? <Check className="h-3.5 w-3.5" /> : <Clock className="h-3 w-3" />}
-                          </span>
+                      <div className="flex items-center justify-between pb-4 border-b border-[#FAD4C8]/12">
+                        <div>
+                          <p className="font-tabular text-[10px] uppercase tracking-[0.14em] text-[#CBB2CE]">
+                            {locale === "de" ? "Aktive Session" : "Active Session"}
+                          </p>
+                          <h3 className="font-editorial text-[22px] leading-snug text-[#FFF6F3] mt-0.5">
+                            {locale === "de" ? activePreview.titleDe : activePreview.titleEn}
+                          </h3>
                         </div>
-                      ))}
+                        <Sculpted3DIconOrb
+                          size={38}
+                          variant={previewMode === "hair" ? "hair-wave" : previewMode === "nails" ? "nail-dome" : "droplet"}
+                        />
+                      </div>
+
+                      <div className="divide-y divide-[#FAD4C8]/10">
+                        {activePreview.steps.map((step, idx) => (
+                          <div key={step.name} className="flex items-center justify-between gap-3 py-3.5">
+                            <div className="min-w-0">
+                              <p className="text-[13px] font-medium text-[#FFF6F3] leading-snug">
+                                <span className="font-tabular text-[11px] text-[#FAD4C8]/75 mr-2">0{idx + 1}</span>
+                                {step.name}
+                              </p>
+                              <p className="font-tabular text-[11px] text-[#CBB2CE] mt-0.5 pl-6">
+                                {step.conc} · {step.dose}
+                              </p>
+                            </div>
+                            <span
+                              className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border ${
+                                step.done
+                                  ? "border-[#FAD4C8] bg-[#E89382] text-[#1C0626]"
+                                  : "border-[#FAD4C8]/25 text-[#CBB2CE]/60"
+                              }`}
+                            >
+                              {step.done ? <Check className="h-3.5 w-3.5" /> : <Clock className="h-3 w-3" />}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
                     </motion.div>
                   </AnimatePresence>
 
-                  <div className="mt-4 rounded-2xl border border-[#B8EAD8]/30 bg-[#B8EAD8]/10 px-3 py-2 text-[11px] text-[#B8EAD8] flex items-center gap-2">
+                  <div className="mt-4 pt-3 border-t border-[#FAD4C8]/12 flex items-center gap-2 text-[11px] text-[#B8EAD8]">
                     <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
                     <span>
                       {locale === "de"
@@ -379,22 +359,22 @@ export function HomeShowcase() {
         </section>
 
         {/* INTERACTIVE LIVE EXTRACTION SANDBOX */}
-        <section id="live-import" className="py-12 sm:py-16">
-          <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="font-tabular text-xs uppercase tracking-[0.18em] text-[#FAD4C8]">
-                {locale === "de" ? "Live-Extraktion · Echtzeit-Engine" : "Live Extraction · Real-Time Engine"}
+        <section id="live-import" className="py-14 sm:py-20 border-t border-[#FAD4C8]/10">
+          <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div className="space-y-2">
+              <p className="font-tabular text-xs uppercase tracking-[0.14em] text-[#FAD4C8]/85">
+                {locale === "de" ? "Live-Analyse · 60+ Wirkstoffe" : "Live Extraction · 60+ Actives"}
               </p>
-              <h2 className="font-editorial text-3xl sm:text-5xl mt-1">
+              <h2 className="font-editorial text-3xl sm:text-5xl leading-[1.08]">
                 {locale === "de"
-                  ? "TikTok, Reels & INCI sofort zerlegen"
+                  ? "TikTok, Reels & INCI sofort prüfen"
                   : "Break down any TikTok, Reel, or INCI list"}
               </h2>
             </div>
-            <p className="max-w-md text-sm text-[#CBB2CE]">
+            <p className="max-w-sm text-sm leading-relaxed text-[#CBB2CE]">
               {locale === "de"
-                ? "Teste unsere deterministische 60+-Wirkstoff-Engine direkt im Browser — identisch mit MirrieCore auf iOS."
-                : "Test our deterministic 60+ active engine live — synchronized 1:1 with MirrieCore on iOS."}
+                ? "Dieselbe deterministische Engine wie in Mirrie auf iOS — direkt im Browser testbar."
+                : "The exact deterministic engine running inside Mirrie on iOS, testable right here."}
             </p>
           </div>
 
@@ -409,10 +389,10 @@ export function HomeShowcase() {
                     type="button"
                     data-testid={`preset-${preset.id}`}
                     onClick={() => handlePresetClick(preset)}
-                    className={`rounded-full px-3.5 py-2 text-xs font-medium transition-all cursor-pointer ${
+                    className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-all cursor-pointer ${
                       selected
-                        ? "bg-[#E89382]/25 border border-[#FAD4C8]/75 text-[#FFF6F3] shadow-[0_4px_16px_rgba(232,147,130,0.22)]"
-                        : "border border-[#FAD4C8]/20 bg-[#1C0626]/60 text-[#CBB2CE] hover:border-[#FAD4C8]/50 hover:text-[#FFF6F3]"
+                        ? "bg-[#E89382]/22 border border-[#FAD4C8]/70 text-[#FFF6F3]"
+                        : "border border-[#FAD4C8]/18 bg-[#1C0626]/55 text-[#CBB2CE] hover:border-[#FAD4C8]/45 hover:text-[#FFF6F3]"
                     }`}
                   >
                     {locale === "de" ? preset.labelDe : preset.labelEn}
@@ -431,7 +411,7 @@ export function HomeShowcase() {
                     ? "TikTok / Reels / Shorts Link oder INCI-Liste einfügen..."
                     : "Paste TikTok / Reels / Shorts URL or raw INCI ingredients..."
                 }
-                className="glaze-input flex-1 px-4 py-3.5 text-sm"
+                className="glaze-input flex-1 px-4 py-3 text-sm"
                 aria-label="Social URL or INCI list"
               />
               <SculptedPeachGlazeButton type="submit" disabled={extracting} data-testid="extract-submit-btn">
@@ -449,16 +429,14 @@ export function HomeShowcase() {
               <p className="mt-3 text-sm text-[#F4AE78]">{extractError}</p>
             )}
 
-            {/* Extraction Output */}
-            <div className="mt-7 space-y-5" data-testid="extraction-results">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#FAD4C8]/15 pb-4">
+            {/* Extraction Output — clean hairline ledger, no nested-box clutter */}
+            <div className="mt-8 space-y-6" data-testid="extraction-results">
+              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#FAD4C8]/14 pb-5">
                 <div>
-                  <span className="font-tabular text-[11px] uppercase tracking-[0.14em] text-[#FAD4C8]">
-                    {routine.domain.toUpperCase()} · {routine.steps.length}{" "}
-                    {locale === "de" ? "Schritte" : "Steps"} · {routine.shelfMatchCount}{" "}
-                    {locale === "de" ? "Shelf-Matches" : "Shelf Matches"}
-                  </span>
-                  <h3 className="font-editorial text-2xl sm:text-3xl text-[#FFF6F3] mt-0.5">
+                  <p className="font-tabular text-[11px] uppercase tracking-[0.14em] text-[#FAD4C8]/85">
+                    {routine.domain.toUpperCase()} · {routine.steps.length} {locale === "de" ? "Schritte" : "Steps"} · {routine.shelfMatchCount} {locale === "de" ? "im Regal" : "Shelf Matches"}
+                  </p>
+                  <h3 className="font-editorial text-2xl sm:text-3xl text-[#FFF6F3] mt-1">
                     {routine.title}
                   </h3>
                 </div>
@@ -467,149 +445,130 @@ export function HomeShowcase() {
                   <SculptedPeachGlazeButton
                     size="sm"
                     onClick={() => setAutoFixed((v) => !v)}
-                    data-testid="autofix-btn"
+                    data-testid="auto-fix-btn"
                   >
-                    <Sparkles className="h-3.5 w-3.5" />
-                    {autoFixed
-                      ? locale === "de"
-                        ? "Original-Schritte zeigen"
-                        : "Show Raw Video Steps"
-                      : locale === "de"
-                      ? "1-Tap Auto-Fix Zeitplan"
-                      : "1-Tap Auto-Fix Schedule"}
+                    <RefreshCw className="h-3.5 w-3.5" />
+                    <span>
+                      {autoFixed
+                        ? locale === "de"
+                          ? "Original-Schritte anzeigen"
+                          : "View Original Steps"
+                        : locale === "de"
+                        ? "Konflikt automatisch lösen"
+                        : "Auto-Fix Schedule"}
+                    </span>
                   </SculptedPeachGlazeButton>
                 )}
               </div>
 
-              {/* Conflict Banner */}
-              {routine.conflicts.length > 0 && !autoFixed && (
-                <div className="space-y-2.5">
+              {/* Conflict & SPF Tonal Strips (left-accented, no heavy nested boxes) */}
+              {(routine.conflicts.length > 0 || routine.amSpfAlert) && (
+                <div className="space-y-3">
                   {routine.conflicts.map((conflict) => (
                     <div
                       key={conflict.id}
-                      className="rounded-2xl border border-[#F4AE78]/45 bg-[#F4AE78]/12 p-4 flex items-start gap-3"
+                      className="border-l-2 border-[#F4AE78] bg-[#F4AE78]/[0.07] rounded-r-[14px] px-4 py-3 text-sm"
                     >
-                      <AlertTriangle className="h-5 w-5 shrink-0 text-[#F4AE78] mt-0.5" />
-                      <div className="space-y-1">
-                        <p className="text-sm font-semibold text-[#FFF6F3]">{conflict.title}</p>
-                        <p className="text-xs leading-relaxed text-[#FAD4C8]/90">{conflict.detail}</p>
-                        <p className="text-xs text-[#B8EAD8]">→ {conflict.fixSummary}</p>
+                      <div className="flex items-center gap-2 font-semibold text-[#F4AE78]">
+                        <AlertTriangle className="h-4 w-4 shrink-0" />
+                        <span>{conflict.title}</span>
+                      </div>
+                      <p className="mt-1 text-xs leading-relaxed text-[#FFF6F3]/90">{conflict.detail}</p>
+                      <p className="mt-1.5 text-xs text-[#FAD4C8]">→ {conflict.fixSummary}</p>
+                    </div>
+                  ))}
+
+                  {routine.amSpfAlert && (
+                    <div className="border-l-2 border-[#B8EAD8] bg-[#B8EAD8]/[0.06] rounded-r-[14px] px-4 py-2.5 text-xs text-[#B8EAD8] flex items-center gap-2">
+                      <ShieldCheck className="h-4 w-4 shrink-0" />
+                      <span>
+                        {locale === "de"
+                          ? "Photosensibilisierende Wirkstoffe erkannt — am nächsten Morgen Breitband-SPF 50+ auftragen."
+                          : "Photosensitizing actives detected — pair with broad-spectrum SPF 50+ every morning."}
+                      </span>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* Auto-Fixed 4-Night Schedule OR Original Step Ledger */}
+              {autoFixed && routine.resolvedSchedule.length > 0 ? (
+                <div
+                  className="grid gap-0 divide-y divide-[#FAD4C8]/12 sm:grid-cols-2 lg:grid-cols-4 sm:divide-y-0 sm:divide-x border-t border-b border-[#FAD4C8]/12"
+                  data-testid="auto-fixed-schedule"
+                >
+                  {routine.resolvedSchedule.map((night) => (
+                    <div key={night.night} className="py-4 sm:px-4 first:sm:pl-0 last:sm:pr-0 space-y-2">
+                      <p className="font-tabular text-[11px] uppercase tracking-[0.12em] text-[#FAD4C8]">
+                        {night.label}
+                      </p>
+                      <p className="text-sm font-medium text-[#FFF6F3] leading-snug">{night.focus}</p>
+                      <ul className="space-y-1 text-xs text-[#CBB2CE] pt-1">
+                        {night.steps.map((s) => (
+                          <li key={s}>· {s}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="grid gap-x-8 sm:grid-cols-2 divide-y divide-[#FAD4C8]/10 border-t border-[#FAD4C8]/10">
+                  {routine.steps.map((step) => (
+                    <div key={step.order} className="py-4 flex flex-col justify-between gap-2">
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-tabular text-[11px] tracking-[0.12em] text-[#FAD4C8]/85">
+                            STEP 0{step.order}
+                          </span>
+                          <span className="font-tabular text-[11px] text-[#CBB2CE]">
+                            {step.timerLabel}
+                          </span>
+                        </div>
+                        <h4 className="mt-1 text-[15px] font-semibold text-[#FFF6F3]">{step.name}</h4>
+                        <p className="mt-1 text-xs leading-relaxed text-[#CBB2CE]">{step.notes}</p>
+                      </div>
+                      <div className="flex items-center justify-between pt-1 font-tabular text-[11px] text-[#CBB2CE]/80">
+                        <span>{step.dosage}{step.concentration ? ` · ${step.concentration}` : ""}</span>
+                        {step.shelfMatched && (
+                          <span className="text-[#B8EAD8]">
+                            ✓ {locale === "de" ? "Im Regal" : "On Shelf"}
+                          </span>
+                        )}
                       </div>
                     </div>
                   ))}
                 </div>
               )}
 
-              {/* AM SPF Alert */}
-              {routine.amSpfAlert && routine.amSpfMessage && (
-                <div className="rounded-2xl border border-[#FAD4C8]/30 bg-[#E89382]/12 px-4 py-3 text-xs text-[#FAD4C8] flex items-center gap-2.5">
-                  <Sculpted3DIconOrb variant="shield" size={28} />
-                  <span>{routine.amSpfMessage}</span>
-                </div>
-              )}
-
-              <AnimatePresence mode="wait">
-                {autoFixed ? (
-                  <motion.div
-                    key="resolved-schedule"
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ type: "spring", stiffness: 320, damping: 28 }}
-                    className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4"
-                    data-testid="resolved-schedule-grid"
-                  >
-                    {routine.resolvedSchedule.map((night) => (
-                      <div
-                        key={night.night}
-                        className="rounded-2xl border border-[#B8EAD8]/35 bg-[#1C0626]/75 p-4 space-y-2.5"
-                      >
-                        <div className="flex items-center justify-between">
-                          <span className="font-tabular text-xs font-semibold text-[#B8EAD8]">
-                            {night.label}
-                          </span>
-                          <Check className="h-4 w-4 text-[#B8EAD8]" />
-                        </div>
-                        <p className="text-xs text-[#FAD4C8]">{night.focus}</p>
-                        <ul className="space-y-1.5 text-xs text-[#FFF6F3]/90">
-                          {night.steps.map((s) => (
-                            <li key={s} className="flex items-center gap-1.5">
-                              <span className="h-1.5 w-1.5 rounded-full bg-[#E89382]" />
-                              <span>{s}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    ))}
-                  </motion.div>
-                ) : (
-                  <motion.div
-                    key="raw-steps"
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
-                  >
-                    {routine.steps.map((step) => (
-                      <div
-                        key={step.order}
-                        className="rounded-2xl border border-[#FAD4C8]/20 bg-[#1C0626]/65 p-4 space-y-2"
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="font-tabular text-xs font-semibold text-[#FAD4C8]">
-                            STEP 0{step.order}
-                          </span>
-                          {step.timerLabel && (
-                            <span className="font-tabular rounded-full border border-[#FAD4C8]/25 bg-[#3A1045]/75 px-2.5 py-0.5 text-[11px] text-[#FAD4C8]">
-                              ⏱ {step.timerLabel}
-                            </span>
-                          )}
-                        </div>
-                        <p className="text-sm font-semibold text-[#FFF6F3]">{step.name}</p>
-                        <p className="text-xs text-[#CBB2CE] leading-relaxed">{step.notes}</p>
-                        <div className="flex items-center justify-between pt-1 text-[11px]">
-                          <span className="font-tabular text-[#E89382]">{step.dosage}</span>
-                          {step.shelfMatched && (
-                            <span className="text-[#B8EAD8]">
-                              ✓ {locale === "de" ? "Auf deinem Regal" : "On Your Shelf"}
-                            </span>
-                          )}
-                        </div>
-                      </div>
-                    ))}
-                  </motion.div>
-                )}
-              </AnimatePresence>
-
-              <p className="text-[11px] text-[#CBB2CE]/75">{routine.cosmeticDisclaimer}</p>
+              <p className="text-[11px] text-[#CBB2CE]/70">{routine.cosmeticDisclaimer}</p>
             </div>
           </FrostedIridescentCard>
         </section>
 
-        {/* INTERACTIVE 2-ACTIVE COMPATIBILITY MIXER */}
-        <section id="active-mixer" className="py-12 sm:py-16">
-          <div className="mb-6">
-            <p className="font-tabular text-xs uppercase tracking-[0.18em] text-[#FAD4C8]">
-              {locale === "de" ? "60+ Wirkstoff-Graph" : "60+ Active Graph"}
+        {/* 2-ACTIVE COMPATIBILITY MIXER */}
+        <section id="active-mixer" className="py-14 sm:py-20 border-t border-[#FAD4C8]/10">
+          <div className="mb-8 space-y-2 max-w-2xl">
+            <p className="font-tabular text-xs uppercase tracking-[0.14em] text-[#FAD4C8]/85">
+              {locale === "de" ? "Wirkstoff-Kompatibilität" : "Active Compatibility"}
             </p>
-            <h2 className="font-editorial text-3xl sm:text-5xl mt-1">
+            <h2 className="font-editorial text-3xl sm:text-5xl leading-[1.08]">
               {locale === "de"
-                ? "Kann ich diese zwei Wirkstoffe heute layern?"
+                ? "Darf ich diese zwei Wirkstoffe heute kombinieren?"
                 : "Can I layer these two actives tonight?"}
             </h2>
           </div>
 
-          <FrostedIridescentCard padding="lg">
-            <div className="grid gap-4 md:grid-cols-2">
+          <FrostedIridescentCard padding="lg" className="space-y-6">
+            <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label className="block text-xs font-medium text-[#CBB2CE] mb-2">
+                <label htmlFor="active-a" className="block text-xs font-medium text-[#CBB2CE] mb-2">
                   {locale === "de" ? "Wirkstoff A" : "Active A"}
                 </label>
                 <select
+                  id="active-a"
                   value={activeA}
                   onChange={(e) => setActiveA(e.target.value)}
                   className="glaze-input w-full px-4 py-3 text-sm"
-                  aria-label="Active A"
                 >
                   {SKINCARE_ACTIVES.map((a) => (
                     <option key={a.id} value={a.id}>
@@ -618,15 +577,16 @@ export function HomeShowcase() {
                   ))}
                 </select>
               </div>
+
               <div>
-                <label className="block text-xs font-medium text-[#CBB2CE] mb-2">
+                <label htmlFor="active-b" className="block text-xs font-medium text-[#CBB2CE] mb-2">
                   {locale === "de" ? "Wirkstoff B" : "Active B"}
                 </label>
                 <select
+                  id="active-b"
                   value={activeB}
                   onChange={(e) => setActiveB(e.target.value)}
                   className="glaze-input w-full px-4 py-3 text-sm"
-                  aria-label="Active B"
                 >
                   {SKINCARE_ACTIVES.map((a) => (
                     <option key={a.id} value={a.id}>
@@ -637,141 +597,180 @@ export function HomeShowcase() {
               </div>
             </div>
 
-            <div
-              className={`mt-6 rounded-2xl border p-5 ${
-                pairVerdict.severity === "clash"
-                  ? "border-[#F4AE78]/50 bg-[#F4AE78]/12"
-                  : pairVerdict.severity === "caution"
-                  ? "border-[#FAD4C8]/40 bg-[#E89382]/14"
-                  : "border-[#B8EAD8]/45 bg-[#B8EAD8]/10"
-              }`}
-            >
+            {/* Clean hairline-separated verdict — no nested box inside card */}
+            <div className="border-t border-[#FAD4C8]/14 pt-6 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <span className="font-tabular rounded-full border border-current px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#FFF6F3]">
+                <span
+                  className={`font-tabular text-[11px] uppercase tracking-[0.14em] px-2.5 py-1 rounded-full border ${
+                    pairVerdict.severity === "clash"
+                      ? "border-[#F4AE78]/50 bg-[#F4AE78]/12 text-[#F4AE78]"
+                      : pairVerdict.severity === "caution"
+                      ? "border-[#FAD4C8]/45 bg-[#E89382]/14 text-[#FAD4C8]"
+                      : "border-[#B8EAD8]/45 bg-[#B8EAD8]/10 text-[#B8EAD8]"
+                  }`}
+                >
                   {pairVerdict.severity}
                 </span>
+
                 <Link
                   href={`/pair/${pairSlug}`}
-                  className="text-xs font-medium text-[#FAD4C8] hover:underline inline-flex items-center gap-1"
+                  className="font-tabular text-xs text-[#FAD4C8] hover:text-[#FFF6F3] transition-colors inline-flex items-center gap-1"
                 >
-                  {locale === "de" ? "Vollständige Layering-Tabelle ansehen" : "Open full layering table"}
+                  <span>{locale === "de" ? "Vollständigen Layering-Guide öffnen" : "Inspect full layering guide"}</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
-              <h3 className="font-editorial text-2xl text-[#FFF6F3] mt-3">
+
+              <h3 className="font-editorial text-2xl sm:text-3xl text-[#FFF6F3]">
                 {locale === "de" ? pairVerdict.titleDe : pairVerdict.titleEn}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#FFF6F3]/85">
+              <p className="text-sm leading-relaxed text-[#CBB2CE] max-w-3xl">
                 {locale === "de" ? pairVerdict.reasonDe : pairVerdict.reasonEn}
               </p>
-              <p className="mt-3 font-tabular text-xs text-[#FAD4C8]">
-                ⏱ {locale === "de" ? pairVerdict.waitTipDe : pairVerdict.waitTipEn}
+              <p className="text-xs text-[#FAD4C8] flex items-center gap-2 pt-1">
+                <Clock className="h-3.5 w-3.5 shrink-0" />
+                <span>{locale === "de" ? pairVerdict.scheduleFixDe : pairVerdict.scheduleFixEn}</span>
               </p>
             </div>
           </FrostedIridescentCard>
         </section>
 
-        {/* NATIVE iOS CRAFT BENTO GRID */}
-        <section id="ios-craft" className="py-12 sm:py-16">
-          <div className="mb-8">
-            <p className="font-tabular text-xs uppercase tracking-[0.18em] text-[#FAD4C8]">
+        {/* NATIVE iOS CRAFT — ASYMMETRIC EDITORIAL LAYOUT (breaks 3-box SaaS grid monotony) */}
+        <section id="ios-craft" className="py-14 sm:py-20 border-t border-[#FAD4C8]/10">
+          <div className="mb-10 space-y-2 max-w-2xl">
+            <p className="font-tabular text-xs uppercase tracking-[0.14em] text-[#FAD4C8]/85">
               {locale === "de" ? "Gebaut für iOS 18+" : "Built for iOS 18+"}
             </p>
-            <h2 className="font-editorial text-3xl sm:text-5xl mt-1">
+            <h2 className="font-editorial text-3xl sm:text-5xl leading-[1.08]">
               {locale === "de"
-                ? "Skulpturales iOS-Handwerk auf deinem Badezimmer-Regal"
-                : "Sculptural iOS craft on your vanity shelf"}
+                ? "Präzise iOS-Handwerkskunst für dein Bad"
+                : "Quiet iOS craft on your vanity shelf"}
             </h2>
           </div>
 
-          <div className="grid gap-5 md:grid-cols-3">
-            <FrostedIridescentCard className="flex flex-col justify-between gap-4">
-              <Sculpted3DIconOrb variant="spark" size={52} />
-              <div>
-                <h3 className="font-editorial text-2xl text-[#FFF6F3]">
-                  {locale === "de" ? "1-Tap TikTok Share Sheet" : "1-Tap TikTok Share Sheet"}
+          <div className="grid gap-10 lg:grid-cols-12 items-start">
+            {/* Featured Anchor Frame */}
+            <FrostedIridescentCard padding="lg" className="lg:col-span-5 space-y-5">
+              <div className="flex items-center justify-between">
+                <Sculpted3DIconOrb variant="droplet" size={48} />
+                <span className="font-tabular text-xs text-[#FAD4C8]/75">01</span>
+              </div>
+              <div className="space-y-2.5">
+                <h3 className="font-editorial text-3xl text-[#FFF6F3]">
+                  {locale === "de" ? "1-Tap TikTok Share Sheet" : "1-Tap Share Sheet Import"}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#CBB2CE]">
+                <p className="text-sm leading-relaxed text-[#CBB2CE]">
                   {locale === "de"
-                    ? "Tippe in TikTok, Reels oder Shorts auf Teilen → Mirrie. App-Group SwiftData übergibt Schritte sofort an dein Deck."
-                    : "Tap Share → Mirrie inside TikTok, Reels, or Shorts. Shared App Group SwiftData lands every step straight into your vanity deck."}
+                    ? "Tippe in TikTok, Reels oder Shorts auf Teilen → Mirrie. Über die gemeinsame App Group landet jeder Schritt sofort in deinem Routine-Deck."
+                    : "Tap Share → Mirrie inside TikTok, Reels, or Shorts. Shared App Group storage lands every extracted step directly inside your iOS routine deck."}
                 </p>
+              </div>
+              <div className="pt-4 border-t border-[#FAD4C8]/12 flex items-center justify-between font-tabular text-[11px] text-[#FAD4C8]">
+                <span>TikTok · Reels · Shorts</span>
+                <span>→ MirrieCore</span>
               </div>
             </FrostedIridescentCard>
 
-            <FrostedIridescentCard className="flex flex-col justify-between gap-4">
-              <Sculpted3DIconOrb variant="timer" size={52} />
-              <div>
-                <h3 className="font-editorial text-2xl text-[#FFF6F3]">
-                  {locale === "de" ? "Dynamic Island & Lock Screen Timer" : "Dynamic Island & Lock Screen Timers"}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#CBB2CE]">
-                  {locale === "de"
-                    ? "Sekundengenaue Countdowns für Retinal Dry-Down (90s), Bond-Masken (4m) und BIAB LED-Cures (10s / 60s)."
-                    : "Live Activities count down Retinal dry-downs (90s), bond masks (4m), and BIAB 10s flash / 60s full LED cures hands-free."}
-                </p>
+            {/* Open Typographic Hairline Rows */}
+            <div className="lg:col-span-7 divide-y divide-[#FAD4C8]/14 border-t border-b border-[#FAD4C8]/14">
+              <div className="py-7 flex items-start gap-5">
+                <div className="shrink-0 pt-0.5">
+                  <Sculpted3DIconOrb variant="timer" size={42} />
+                </div>
+                <div className="space-y-2 flex-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-editorial text-2xl sm:text-3xl text-[#FFF6F3]">
+                      {locale === "de" ? "Dynamic Island & Lock Screen Timer" : "Dynamic Island & Lock Screen Timers"}
+                    </h3>
+                    <span className="font-tabular text-xs text-[#FAD4C8]/75">02</span>
+                  </div>
+                  <p className="text-sm leading-relaxed text-[#CBB2CE]">
+                    {locale === "de"
+                      ? "Live Activities zählen Retinal-Einziehzeiten (90s), Bond-Masken (4m) und BIAB 10s-Flash / 60s-LED-Cures freihändig herunter."
+                      : "Live Activities count down Retinal dry-downs (90s), hair bond masks (4m), and BIAB 10s flash / 60s full LED cures completely hands-free."}
+                  </p>
+                </div>
               </div>
-            </FrostedIridescentCard>
 
-            <FrostedIridescentCard className="flex flex-col justify-between gap-4">
-              <Sculpted3DIconOrb variant="dropper" size={52} />
-              <div>
-                <h3 className="font-editorial text-2xl text-[#FFF6F3]">
-                  {locale === "de" ? "3D Vanity Shelf & PAO Tracker" : "3D Vanity Shelf & PAO Tracker"}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#CBB2CE]">
-                  {locale === "de"
-                    ? "Verfolge 6M / 12M Haltbarkeit nach Öffnung und rette typischerweise €120–€350/Jahr an halbvollen Flakons."
-                    : "Track 6M / 12M Period-After-Opening rings and match viral videos to bottles you already own — rescuing €120–€350/yr."}
-                </p>
+              <div className="py-7 flex items-start gap-5">
+                <div className="shrink-0 pt-0.5">
+                  <Sculpted3DIconOrb variant="dropper" size={42} />
+                </div>
+                <div className="space-y-2 flex-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-editorial text-2xl sm:text-3xl text-[#FFF6F3]">
+                      {locale === "de" ? "Vanity Shelf & PAO-Verfallsringe" : "Vanity Shelf & PAO Expiry Rings"}
+                    </h3>
+                    <span className="font-tabular text-xs text-[#FAD4C8]/75">03</span>
+                  </div>
+                  <p className="text-sm leading-relaxed text-[#CBB2CE]">
+                    {locale === "de"
+                      ? "Verfolge 6M/12M Period-After-Opening Ringe und gleiche neue Video-Routinen mit Produkten ab, die bereits bei dir stehen."
+                      : "Track 6M and 12M Period-After-Opening rings and automatically match viral videos against bottles you already own—rescuing €120–€350 every year."}
+                  </p>
+                </div>
               </div>
-            </FrostedIridescentCard>
+            </div>
           </div>
         </section>
 
-        {/* FAQ SECTION */}
-        <section id="faq" className="py-12">
-          <FrostedIridescentCard padding="lg">
-            <h2 className="font-editorial text-3xl sm:text-4xl mb-6">
-              {locale === "de" ? "Häufige Fragen" : "Frequently Asked Questions"}
-            </h2>
-            <div className="grid gap-6 md:grid-cols-2">
-              <div>
+        {/* EDITORIAL FAQ + CLOSING CTA */}
+        <section id="faq" className="py-14 sm:py-20 border-t border-[#FAD4C8]/10 space-y-12">
+          <div className="grid gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-4 space-y-2">
+              <p className="font-tabular text-xs uppercase tracking-[0.14em] text-[#FAD4C8]/85">FAQ</p>
+              <h2 className="font-editorial text-3xl sm:text-4xl text-[#FFF6F3]">
+                {locale === "de" ? "Häufige Fragen" : "Common Questions"}
+              </h2>
+            </div>
+
+            <div className="lg:col-span-8 divide-y divide-[#FAD4C8]/12 border-t border-b border-[#FAD4C8]/12">
+              <div className="py-5 space-y-1.5">
                 <h3 className="text-sm font-semibold text-[#FAD4C8]">
                   {locale === "de"
-                    ? "Wie schalte ich mein Web-Abo in der iOS App frei?"
-                    : "How does my Web subscription unlock the iOS app?"}
+                    ? "Wie aktiviert mein Web-Abo die iOS-App?"
+                    : "How does my Web subscription activate the iOS app?"}
                 </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#CBB2CE]">
+                <p className="text-sm leading-relaxed text-[#CBB2CE]">
                   {locale === "de"
-                    ? "Direkt nach dem Checkout erhältst du einen 1-Tap Universal Link und einen 6-stelligen Kopplungscode (z. B. M7K-9P2), der über RevenueCat sofort Pro freischaltet."
-                    : "Immediately after checkout you receive a 1-tap Universal Link plus a 6-character pairing code (e.g. M7K-9P2) synced to RevenueCat for instant Pro unlock."}
+                    ? "Direkt nach dem Checkout erhältst du einen 1-Tap Universal Link und einen 6-stelligen Kopplungscode (z. B. M7K-9P2), der über RevenueCat sofort Pro aktiviert."
+                    : "Immediately after checkout you receive a 1-tap Universal Link plus a 6-character pairing code (e.g. M7K-9P2) synced to RevenueCat for instant Pro access."}
                 </p>
               </div>
-              <div>
+              <div className="py-5 space-y-1.5">
                 <h3 className="text-sm font-semibold text-[#FAD4C8]">
                   {locale === "de"
                     ? "Kann ich mein Abo jederzeit online kündigen?"
                     : "Can I cancel online in 2 clicks?"}
                 </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#CBB2CE]">
+                <p className="text-sm leading-relaxed text-[#CBB2CE]">
                   {locale === "de"
                     ? "Ja. Über unseren gesetzlichen § 312k BGB Kündigungs-Flow unter /cancel kannst du dein Abo jederzeit in zwei Klicks beenden."
                     : "Yes. Our § 312k BGB cancellation flow at /cancel lets you look up and cancel any web subscription in two clicks."}
                 </p>
               </div>
             </div>
+          </div>
 
-            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#FAD4C8]/15 pt-6">
-              <p className="font-editorial text-2xl text-[#FFF6F3]">
+          <FrostedIridescentCard
+            padding="lg"
+            className="flex flex-col sm:flex-row sm:items-center justify-between gap-6"
+          >
+            <div className="space-y-1.5">
+              <h2 className="font-editorial text-3xl sm:text-4xl text-[#FFF6F3]">
                 {locale === "de"
                   ? "Bereit für deinen konfliktfreien 4-Nächte-Zyklus?"
-                  : "Ready for your conflict-free 4-night cycle?"}
+                  : "Ready for a calmer, conflict-free 4-night cycle?"}
+              </h2>
+              <p className="text-sm text-[#CBB2CE]">
+                {locale === "de"
+                  ? "Dauert 45 Sekunden — abgestimmt auf deine vorhandenen Produkte."
+                  : "Takes 45 seconds — calibrated around the bottles already on your shelf."}
               </p>
-              <SculptedPeachGlazeButton href="/start">
-                {locale === "de" ? "Persönlichen Plan starten →" : "Build My Routine →"}
-              </SculptedPeachGlazeButton>
             </div>
+            <SculptedPeachGlazeButton href="/start" size="lg" className="shrink-0">
+              {locale === "de" ? "Routine bauen →" : "Build My Routine →"}
+            </SculptedPeachGlazeButton>
           </FrostedIridescentCard>
         </section>
       </main>

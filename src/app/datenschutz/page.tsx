@@ -4,10 +4,10 @@ import { VelvetStudioShaderCanvas } from "@/components/peach-glaze/VelvetStudioS
 import { FrostedIridescentCard } from "@/components/peach-glaze/FrostedIridescentCard";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { BRAND_NAME, LEGAL_ENTITY } from "@/config/brand";
+import { BRAND_NAME } from "@/config/brand";
 
 export const metadata: Metadata = {
-  title: `Datenschutz · ${BRAND_NAME}`,
+  title: `Datenschutzerklärung · ${BRAND_NAME}`,
 };
 
 export default function DatenschutzPage() {
@@ -16,37 +16,40 @@ export default function DatenschutzPage() {
       <VelvetStudioShaderCanvas keyLightWarmth={0.35} />
       <Navbar />
 
-      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-12 sm:px-6 space-y-6">
-        <h1 className="font-editorial text-4xl sm:text-5xl">Datenschutzerklärung</h1>
+      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-14 sm:px-6 space-y-6">
+        <div className="space-y-2">
+          <p className="font-tabular text-xs uppercase tracking-[0.14em] text-[#FAD4C8]/85">
+            DSGVO · Datenschutz
+          </p>
+          <h1 className="font-editorial text-4xl sm:text-5xl">Datenschutzerklärung</h1>
+        </div>
 
-        <FrostedIridescentCard padding="lg" className="space-y-4 text-sm leading-relaxed text-[#CBB2CE]">
-          <div>
+        <FrostedIridescentCard padding="lg" className="divide-y divide-[#FAD4C8]/12 text-sm leading-relaxed text-[#CBB2CE]">
+          <section className="pb-5 space-y-1.5">
             <h2 className="text-base font-semibold text-[#FAD4C8]">1. Verantwortlicher (Art. 4 Abs. 7 DSGVO)</h2>
-            <p className="mt-1">
-              {LEGAL_ENTITY.company}, {LEGAL_ENTITY.street}, {LEGAL_ENTITY.city}, {LEGAL_ENTITY.country} · Kontakt: {LEGAL_ENTITY.email}
-            </p>
-          </div>
+            <p>Surface Studio GmbH (in Gründung), Torstraße 112, 10119 Berlin, Germany · Kontakt: legal@mirrie.app</p>
+          </section>
 
-          <div>
+          <section className="py-5 space-y-1.5">
             <h2 className="text-base font-semibold text-[#FAD4C8]">2. Verarbeitung von Quiz- &amp; Routinedaten</h2>
-            <p className="mt-1">
-              Deine Angaben aus dem Routine-Quiz (Domains, Kosmetik-Wirkstoffe, Regal-Umfang) sowie extrahierte Videolinks werden ausschließlich zur Berechnung deines persönlichen {BRAND_NAME}-Zeitplans und zur Freischaltung der iOS-App (App Group <code className="font-tabular text-[#FAD4C8]">group.studio.surface.mirrie</code>) gemäß Art. 6 Abs. 1 lit. b DSGVO verarbeitet.
+            <p>
+              Deine Angaben aus dem Routine-Quiz (Domains, Kosmetik-Wirkstoffe, Regal-Umfang) sowie extrahierte Videolinks werden ausschließlich zur Berechnung deines persönlichen Mirrie-Zeitplans und zur Freischaltung der iOS-App (App Group <span className="font-tabular text-[#FFF6F3]">group.studio.surface.mirrie</span>) gemäß Art. 6 Abs. 1 lit. b DSGVO verarbeitet.
             </p>
-          </div>
+          </section>
 
-          <div>
+          <section className="py-5 space-y-1.5">
             <h2 className="text-base font-semibold text-[#FAD4C8]">3. Zahlungsabwicklung &amp; iOS-Synchronisation</h2>
-            <p className="mt-1">
-              Web-Abonnements werden über Stripe verarbeitet und mittels anonymer App-User-ID (<code className="font-tabular text-[#FAD4C8]">mir_rc_...</code>) sowie eines 6-stelligen Kopplungscodes mit RevenueCat synchronisiert.
+            <p>
+              Web-Abonnements werden über Stripe verarbeitet und mittels anonymer App-User-ID (<span className="font-tabular text-[#FFF6F3]">mir_rc_...</span>) sowie eines 6-stelligen Kopplungscodes mit RevenueCat synchronisiert.
             </p>
-          </div>
+          </section>
 
-          <div>
+          <section className="pt-5 space-y-1.5">
             <h2 className="text-base font-semibold text-[#FAD4C8]">4. Deine Rechte &amp; 2-Klick-Kündigung</h2>
-            <p className="mt-1">
-              Du hast jederzeit das Recht auf Auskunft, Berichtigung, Löschung und Datenübertragbarkeit gemäß Art. 15–20 DSGVO sowie auf sofortige Online-Kündigung gemäß § 312k BGB unter <code className="font-tabular text-[#FAD4C8]">/cancel</code>.
+            <p>
+              Du hast jederzeit das Recht auf Auskunft, Berichtigung, Löschung und Datenübertragbarkeit gemäß Art. 15–20 DSGVO sowie auf sofortige Online-Kündigung gemäß § 312k BGB unter <span className="font-tabular text-[#FAD4C8]">/cancel</span>.
             </p>
-          </div>
+          </section>
         </FrostedIridescentCard>
       </main>
 

@@ -2,14 +2,14 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Check, Copy, ExternalLink, Smartphone, Sparkles } from "lucide-react";
+import { Check, Copy, ExternalLink, Smartphone } from "lucide-react";
 import { VelvetStudioShaderCanvas } from "@/components/peach-glaze/VelvetStudioShaderCanvas";
 import { FrostedIridescentCard } from "@/components/peach-glaze/FrostedIridescentCard";
 import { SculptedPeachGlazeButton } from "@/components/peach-glaze/SculptedPeachGlazeButton";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { useI18n } from "@/lib/i18n";
-import { APP_STORE_URL, BRAND_NAME } from "@/config/brand";
+import { APP_STORE_URL, BRAND_NAME, PLANS, type PlanId } from "@/config/brand";
 
 interface WelcomeBridgeProps {
   pairingCode: string;
@@ -29,13 +29,14 @@ export function WelcomeBridge({
   const { locale } = useI18n();
   const [copied, setCopied] = useState(false);
 
+  const plan = PLANS[(planId as PlanId) in PLANS ? (planId as PlanId) : "annual_3999"];
   const universalLink = `mirrie://unlock?rc_id=${encodeURIComponent(rcAppUserId)}&code=${encodeURIComponent(pairingCode)}`;
 
   async function handleCopy() {
     try {
       await navigator.clipboard.writeText(pairingCode);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2400);
+      setTimeout(() => setCopied(false), 2200);
     } catch {
       setCopied(true);
     }
@@ -43,95 +44,98 @@ export function WelcomeBridge({
 
   return (
     <div className="relative min-h-screen flex flex-col">
-      <VelvetStudioShaderCanvas keyLightWarmth={0.78} />
+      <VelvetStudioShaderCanvas keyLightWarmth={0.85} />
       <Navbar />
 
-      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-10 sm:px-6 sm:py-14 space-y-6">
+      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-12 sm:px-6 space-y-8">
         <FrostedIridescentCard padding="lg" className="text-center space-y-4">
-          <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-[#B8EAD8]/40 bg-[#B8EAD8]/12 px-4 py-1.5 text-xs font-medium text-[#B8EAD8]">
-            <Sparkles className="h-3.5 w-3.5" />
+          <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-[#B8EAD8]/40 bg-[#B8EAD8]/10 px-3.5 py-1 font-tabular text-xs text-[#B8EAD8]">
+            <Check className="h-3.5 w-3.5" />
             <span>
-              {locale === "de" ? "Mirrie Pro Aktiviert" : "Mirrie Pro Entitlement Active"}
+              {locale === "de" ? "Mirrie Pro ist aktiv" : "Mirrie Pro Entitlement Active"}
             </span>
           </div>
 
-          <h1 className="font-editorial text-4xl sm:text-5xl text-[#FFF6F3]">
-            {locale === "de"
-              ? "Willkommen im Peach Glaze Studio."
-              : "Welcome to the Peach Glaze Studio."}
+          <h1 className="font-editorial text-4xl sm:text-5xl leading-[1.08]">
+            {locale === "de" ? "Willkommen bei Mirrie Pro." : "Welcome to Mirrie Pro."}
           </h1>
 
-          <p className="mx-auto max-w-lg text-sm leading-relaxed text-[#CBB2CE]">
+          <p className="mx-auto max-w-xl text-sm leading-relaxed text-[#CBB2CE]">
             {locale === "de"
-              ? `Dein ${planId === "annual_3999" ? "Jahresabo" : "Wochenabo"} für ${email} ist aktiv. Verbinde jetzt die native iOS App in Sekunden.`
-              : `Your ${planId === "annual_3999" ? "Annual" : "Weekly"} Pro trial for ${email} is active. Connect the native iOS app below in seconds.`}
+              ? `Dein Abonnement (${plan.nameDe}) für ${email} wurde mit RevenueCat synchronisiert. Verbinde jetzt dein iPhone, um Mirrie Pro zu aktivieren.`
+              : `Your ${plan.nameEn} subscription for ${email} is synced with RevenueCat. Connect your iPhone below to activate Mirrie Pro.`}
           </p>
         </FrostedIridescentCard>
 
         <div className="grid gap-5 md:grid-cols-2">
-          {/* 1. App Store Download + Desktop QR */}
-          <FrostedIridescentCard padding="md" className="flex flex-col justify-between gap-4">
+          <FrostedIridescentCard padding="md" className="flex flex-col justify-between gap-5">
             <div className="space-y-2">
-              <span className="font-tabular text-xs text-[#FAD4C8]">STEP 01</span>
+              <span className="font-tabular text-[11px] uppercase tracking-[0.14em] text-[#FAD4C8]">
+                {locale === "de" ? "Schritt 1 · App Store" : "Step 1 · App Store"}
+              </span>
               <h2 className="font-editorial text-2xl text-[#FFF6F3]">
-                {locale === "de" ? "Mirrie für iOS laden" : "Download Mirrie for iOS"}
+                {locale === "de" ? "Mirrie für iOS laden" : "Download Mirrie on iOS"}
               </h2>
               <p className="text-xs leading-relaxed text-[#CBB2CE]">
                 {locale === "de"
-                  ? "Installiere Mirrie aus dem App Store oder scanne den QR-Code mit deiner iPhone-Kamera."
-                  : "Install Mirrie from the App Store or scan this QR code with your iPhone camera."}
+                  ? "Installiere Mirrie auf deinem iPhone (iOS 18+)."
+                  : "Install Mirrie on your iPhone (iOS 18+) to start your personalized 4-night cycle."}
               </p>
             </div>
 
             {qrDataUrl && (
-              <div className="hidden md:flex justify-center py-2">
-                <div className="rounded-2xl border border-[#FAD4C8]/35 bg-[#1C0626]/90 p-3 shadow-lg">
-                  <img
-                    src={qrDataUrl}
-                    alt="Scan to open Mirrie on iPhone"
-                    width={148}
-                    height={148}
-                    className="rounded-lg"
-                  />
-                </div>
+              <div className="hidden md:flex flex-col items-center gap-2 py-4 border-t border-b border-[#FAD4C8]/12">
+                <img
+                  src={qrDataUrl}
+                  alt="Scan with iPhone camera to download Mirrie"
+                  width={156}
+                  height={156}
+                  className="rounded-[12px] bg-[#1C0626] p-2 border border-[#FAD4C8]/20"
+                />
+                <span className="font-tabular text-[11px] text-[#CBB2CE]">
+                  {locale === "de" ? "Mit iPhone-Kamera scannen" : "Scan with iPhone camera"}
+                </span>
               </div>
             )}
 
-            <SculptedPeachGlazeButton href={APP_STORE_URL} external fullWidth>
-              <Smartphone className="h-4 w-4" />
-              <span>{locale === "de" ? "Im App Store öffnen" : "Download on App Store"}</span>
-              <ExternalLink className="h-3.5 w-3.5" />
-            </SculptedPeachGlazeButton>
+            <a
+              href={APP_STORE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#FAD4C8]/30 bg-[#1C0626]/65 px-4 py-3 text-sm font-medium text-[#FFF6F3] hover:border-[#FAD4C8]/65 transition-colors"
+            >
+              <span>{locale === "de" ? "Im App Store öffnen" : "Open App Store"}</span>
+              <ExternalLink className="h-3.5 w-3.5 text-[#FAD4C8]" />
+            </a>
           </FrostedIridescentCard>
 
-          {/* 2 & 3. Universal Link + 6-Char Pairing Code */}
           <FrostedIridescentCard padding="md" className="flex flex-col justify-between gap-5">
-            <div className="space-y-3">
-              <span className="font-tabular text-xs text-[#FAD4C8]">STEP 02 & 03</span>
-              <h2 className="font-editorial text-2xl text-[#FFF6F3]">
-                {locale === "de" ? "1-Tap iOS Freischaltung" : "1-Tap iOS Activation"}
-              </h2>
+            <div className="space-y-4">
+              <div className="space-y-2">
+                <span className="font-tabular text-[11px] uppercase tracking-[0.14em] text-[#FAD4C8]">
+                  {locale === "de" ? "Schritt 2 · 1-Tap Aktivierung" : "Step 2 · 1-Tap Activation"}
+                </span>
+                <h2 className="font-editorial text-2xl text-[#FFF6F3]">
+                  {locale === "de" ? "In Mirrie öffnen" : "Activate in Mirrie"}
+                </h2>
+              </div>
 
-              <a
-                href={universalLink}
-                data-testid="universal-unlock-link"
-                className="w-full inline-flex items-center justify-center gap-2 rounded-full border border-[#FAD4C8]/50 bg-[#E89382]/22 px-4 py-3 text-sm font-semibold text-[#FFF6F3] hover:bg-[#E89382]/32 transition-colors"
-              >
-                <Sparkles className="h-4 w-4 text-[#FAD4C8]" />
-                <span>{locale === "de" ? "In Mirrie App öffnen" : "Open & Unlock in Mirrie"}</span>
-              </a>
+              <SculptedPeachGlazeButton href={universalLink} fullWidth size="md" data-testid="universal-link-btn">
+                <Smartphone className="h-4 w-4" />
+                <span>{locale === "de" ? "Mirrie Pro auf iPhone öffnen" : "Open & Activate in Mirrie"}</span>
+              </SculptedPeachGlazeButton>
             </div>
 
-            <div className="rounded-2xl border border-[#FAD4C8]/30 bg-[#1C0626]/80 p-4 space-y-2.5">
+            <div className="border-t border-[#FAD4C8]/14 pt-4 space-y-2.5">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] uppercase tracking-[0.14em] text-[#CBB2CE]">
+                <span className="font-tabular text-[11px] uppercase tracking-[0.12em] text-[#CBB2CE]">
                   {locale === "de" ? "6-Stelliger Kopplungscode" : "6-Character Pairing Code"}
                 </span>
                 <button
                   type="button"
                   onClick={handleCopy}
                   data-testid="copy-pairing-code-btn"
-                  className="inline-flex items-center gap-1 rounded-full border border-[#FAD4C8]/30 px-2.5 py-1 text-[11px] text-[#FAD4C8] hover:border-[#FAD4C8]/70 cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-full border border-[#FAD4C8]/28 px-2.5 py-1 text-[11px] text-[#FAD4C8] hover:border-[#FAD4C8]/65 cursor-pointer"
                 >
                   {copied ? <Check className="h-3 w-3 text-[#B8EAD8]" /> : <Copy className="h-3 w-3" />}
                   <span>{copied ? (locale === "de" ? "Kopiert" : "Copied") : (locale === "de" ? "Kopieren" : "Copy")}</span>
@@ -140,7 +144,7 @@ export function WelcomeBridge({
 
               <p
                 data-testid="pairing-code-value"
-                className="font-tabular text-3xl font-semibold tracking-[0.18em] text-[#FAD4C8] text-center py-1"
+                className="font-tabular text-3xl font-semibold tracking-[0.18em] text-[#FAD4C8] text-center py-2"
               >
                 {pairingCode}
               </p>

@@ -20,9 +20,9 @@
   --color-plum-muted: var(--plum-muted);
   --color-glaze-amber: var(--glaze-amber-caution);
   --color-glaze-safe: var(--glaze-iridescent-safe);
-  --font-serif: var(--font-instrument-serif), Georgia, serif;
-  --font-sans: var(--font-plus-jakarta-sans), -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-hanken-grotesk), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 html {
@@ -39,11 +39,14 @@ body {
   min-height: 100vh;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 .font-editorial {
   font-family: var(--font-serif);
-  letter-spacing: -0.025em;
+  font-optical-sizing: auto;
+  letter-spacing: -0.02em;
+  font-weight: 400;
   color: var(--pearl-ink);
 }
 
@@ -57,12 +60,12 @@ body {
   position: relative;
   border-radius: 26px;
   background:
-    radial-gradient(115% 85% at 14% 10%, rgba(232, 147, 130, 0.20), transparent 62%),
-    linear-gradient(145deg, rgba(58, 16, 69, 0.54) 0%, rgba(28, 6, 38, 0.76) 100%);
+    radial-gradient(115% 85% at 14% 10%, rgba(232, 147, 130, 0.18), transparent 62%),
+    linear-gradient(145deg, rgba(58, 16, 69, 0.56) 0%, rgba(28, 6, 38, 0.78) 100%);
   backdrop-filter: blur(26px) saturate(140%);
   -webkit-backdrop-filter: blur(26px) saturate(140%);
   box-shadow:
-    7px 16px 36px rgba(11, 1, 16, 0.64),
+    7px 16px 36px rgba(11, 1, 16, 0.62),
     inset 0 1px 0 rgba(250, 212, 200, 0.14);
 }
 
@@ -74,10 +77,10 @@ body {
   padding: 1.25px;
   background: linear-gradient(
     135deg,
-    rgba(250, 212, 200, 0.66) 0%,
+    rgba(250, 212, 200, 0.64) 0%,
     rgba(232, 147, 130, 0.24) 42%,
-    rgba(122, 59, 126, 0.20) 74%,
-    rgba(28, 6, 38, 0.16) 100%
+    rgba(122, 59, 126, 0.18) 74%,
+    rgba(28, 6, 38, 0.14) 100%
   );
   -webkit-mask:
     linear-gradient(#fff 0 0) content-box,
@@ -99,8 +102,8 @@ body {
   box-shadow:
     inset 0 1.5px 1.5px rgba(250, 212, 200, 0.80),
     inset 0 -3px 6px rgba(28, 6, 38, 0.30),
-    0 12px 28px rgba(232, 147, 130, 0.28),
-    4px 10px 24px rgba(11, 1, 16, 0.55);
+    0 12px 28px rgba(232, 147, 130, 0.26),
+    4px 10px 24px rgba(11, 1, 16, 0.52);
   transition: filter 180ms ease, box-shadow 180ms ease;
 }
 
@@ -109,8 +112,8 @@ body {
   box-shadow:
     inset 0 1.5px 2px rgba(250, 212, 200, 0.92),
     inset 0 -3px 6px rgba(28, 6, 38, 0.32),
-    0 14px 34px rgba(232, 147, 130, 0.36),
-    5px 12px 28px rgba(11, 1, 16, 0.62);
+    0 14px 34px rgba(232, 147, 130, 0.34),
+    5px 12px 28px rgba(11, 1, 16, 0.60);
 }
 
 .sculpted-peach-glaze-btn:disabled {
@@ -123,9 +126,9 @@ input[type="range"].glaze-slider {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
-  height: 12px;
+  height: 10px;
   border-radius: 9999px;
-  background: linear-gradient(90deg, rgba(232, 147, 130, 0.85), rgba(250, 212, 200, 0.35));
+  background: linear-gradient(90deg, rgba(232, 147, 130, 0.88), rgba(250, 212, 200, 0.32));
   box-shadow: inset 0 2px 5px rgba(28, 6, 38, 0.65);
   outline: none;
 }
@@ -133,46 +136,46 @@ input[type="range"].glaze-slider {
 input[type="range"].glaze-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   border-radius: 9999px;
   background: radial-gradient(circle at 30% 25%, #FFF6F3 0%, #FAD4C8 28%, #E89382 72%, #A65148 100%);
   border: 1.5px solid rgba(250, 212, 200, 0.9);
   box-shadow:
     0 6px 18px rgba(11, 1, 16, 0.65),
-    0 0 18px rgba(232, 147, 130, 0.45);
+    0 0 18px rgba(232, 147, 130, 0.42);
   cursor: pointer;
 }
 
 input[type="range"].glaze-slider::-moz-range-thumb {
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   border-radius: 9999px;
   background: radial-gradient(circle at 30% 25%, #FFF6F3 0%, #FAD4C8 28%, #E89382 72%, #A65148 100%);
   border: 1.5px solid rgba(250, 212, 200, 0.9);
   box-shadow:
     0 6px 18px rgba(11, 1, 16, 0.65),
-    0 0 18px rgba(232, 147, 130, 0.45);
+    0 0 18px rgba(232, 147, 130, 0.42);
   cursor: pointer;
 }
 
-/* Form controls inside Velvet Plum world */
+/* Form controls inside Velvet Plum world — concentric 14px radius */
 .glaze-input {
   background: rgba(28, 6, 38, 0.72);
-  border: 1px solid rgba(250, 212, 200, 0.24);
+  border: 1px solid rgba(250, 212, 200, 0.22);
   color: #FFF6F3;
-  border-radius: 16px;
+  border-radius: 14px;
   transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 
 .glaze-input::placeholder {
-  color: rgba(203, 178, 206, 0.65);
+  color: rgba(203, 178, 206, 0.62);
 }
 
 .glaze-input:focus {
   outline: none;
   border-color: rgba(250, 212, 200, 0.68);
-  box-shadow: 0 0 0 3px rgba(232, 147, 130, 0.22);
+  box-shadow: 0 0 0 3px rgba(232, 147, 130, 0.20);
 }
 
 select.glaze-input option {

@@ -1,39 +1,39 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Fraunces, Hanken_Grotesk, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { I18nProvider } from "@/lib/i18n";
 import { BRAND_NAME, BRAND_URL } from "@/config/brand";
 
-const instrumentSerif = Instrument_Serif({
+const fraunces = Fraunces({
   subsets: ["latin"],
-  weight: ["400"],
   style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
+  axes: ["opsz"],
+  variable: "--font-fraunces",
   display: "swap",
 });
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const hankenGrotesk = Hanken_Grotesk({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-plus-jakarta-sans",
+  variable: "--font-hanken-grotesk",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const ibmPlexMono = IBM_Plex_Mono({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
-  variable: "--font-jetbrains-mono",
+  variable: "--font-ibm-plex-mono",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(BRAND_URL),
   title: {
-    default: `${BRAND_NAME} — Turn Saved Beauty Videos Into Conflict-Checked Routines`,
+    default: `${BRAND_NAME} — Conflict-Checked Beauty Routines for iOS`,
     template: `%s · ${BRAND_NAME}`,
   },
   description:
-    "Share any skincare, hair, or nail video from TikTok, Instagram Reels, or YouTube Shorts to Mirrie. Get an instant step-by-step routine checked against 60+ active rules and timed down to the second.",
+    "Share any skincare, hair, or nail video from TikTok, Instagram Reels, or YouTube Shorts to Mirrie. Get a step-by-step routine checked against 60+ active rules and timed down to the second.",
   openGraph: {
     title: `${BRAND_NAME} — Sculptural Beauty Routines for iOS`,
     description:
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${BRAND_NAME} — Peach Glaze 3D Beauty Routine Engine`,
+    title: `${BRAND_NAME} — Conflict-Checked Beauty Routines`,
     images: ["/og-peach-glaze.png"],
   },
 };
@@ -59,7 +59,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`dark ${instrumentSerif.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
+      className={`dark ${fraunces.variable} ${hankenGrotesk.variable} ${ibmPlexMono.variable}`}
     >
       <body className="antialiased selection:bg-[#E89382]/35 selection:text-[#FFF6F3]">
         <I18nProvider>{children}</I18nProvider>
