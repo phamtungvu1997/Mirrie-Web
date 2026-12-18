@@ -10,7 +10,13 @@ import { LoviPrimaryButton } from "@/components/lovi/LoviPrimaryButton";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { useI18n } from "@/lib/i18n";
-import { APP_STORE_URL, BRAND_NAME, PLANS, type PlanId } from "@/config/brand";
+import {
+  BRAND_NAME,
+  HAS_LIVE_APP_STORE,
+  LIVE_APP_STORE_URL,
+  PLANS,
+  type PlanId,
+} from "@/config/brand";
 
 interface WelcomeBridgeProps {
   pairingCode: string;
@@ -18,6 +24,8 @@ interface WelcomeBridgeProps {
   planId: string;
   email: string;
   qrDataUrl: string;
+  qrTargetUrl: string;
+  isVerifiedSession?: boolean;
 }
 
 export function WelcomeBridge({
@@ -26,9 +34,11 @@ export function WelcomeBridge({
   planId,
   email,
   qrDataUrl,
+  qrTargetUrl,
 }: WelcomeBridgeProps) {
   const { locale } = useI18n();
   const [copied, setCopied] = useState(false);
+  const [copiedLink, setCopiedLink] = useState(false);
 
   const plan = PLANS[(planId as PlanId) in PLANS ? (planId as PlanId) : "annual_3999"];
   const universalLink = `mirrie://unlock?rc_id=${encodeURIComponent(rcAppUserId)}&code=${encodeURIComponent(pairingCode)}`;
@@ -40,6 +50,16 @@ export function WelcomeBridge({
       setTimeout(() => setCopied(false), 2200);
     } catch {
       setCopied(true);
+    }
+  }
+
+  async function handleCopyLink() {
+    try {
+      await navigator.clipboard.writeText(qrTargetUrl);
+      setCopiedLink(true);
+      setTimeout(() => setCopiedLink(false), 2200);
+    } catch {
+      setCopiedLink(true);
     }
   }
 
@@ -66,75 +86,141 @@ export function WelcomeBridge({
           </h1>
 
           <p className="mx-auto max-w-xl text-sm leading-relaxed text-[#6E6E7C]">
-            {locale === "de"
-              ? <>Dein Abonnement ({plan.nameDe}) für <span className="whitespace-nowrap text-[#18181D]">{email}</span> wurde mit RevenueCat synchronisiert. Verbinde jetzt dein iPhone, um deinen Plan zu starten.</>
-              : <>Your {plan.nameEn} subscription for <span className="whitespace-nowrap text-[#18181D]">{email}</span> is synced with RevenueCat. Connect your iPhone below to start your routine.</>}
+            {locale === "de" ? (
+              <>
+                Dein Zugang ({plan.nameDe}) für{" "}
+                <strong className="font-semibold text-[#18181D] break-all">{email}</strong> ist
+                aktiv. Verbinde jetzt dein iPhone, um deinen persönlichen 4-Nächte-Plan zu starten.
+              </>
+            ) : (
+              <>
+                Your {plan.nameEn} access for{" "}
+                <strong className="font-semibold text-[#18181D] break-all">{email}</strong> is
+                active. Connect your iPhone below to start your personal 4-night plan.
+              </>
+            )}
           </p>
         </LoviCard>
 
-        <div className="grid gap-6 md:grid-cols-2">
-          <LoviCard padding="md" className="flex flex-col justify-between gap-5">
+        <div className="grid gap-5 md:grid-cols-2">
+          {/* Card 1: iPhone Setup / QR */}
+          <LoviCard padding="lg" className="flex flex-col justify-between gap-6">
             <div className="space-y-2">
-              <span className="font-tabular text-xs font-medium text-[#EE8CAE]">
-                {locale === "de" ? "01 · App Store" : "01 · App Store"}
-              </span>
+              <p className="font-tabular text-xs font-medium text-[#C8537B]">
+                {HAS_LIVE_APP_STORE
+                  ? locale === "de"
+                    ? "01 · App Store"
+                    : "01 · App Store"
+                  : locale === "de"
+                  ? "01 · iPhone-Zugang"
+                  : "01 · iPhone Access"}
+              </p>
               <h2 className="font-editorial text-2xl text-[#18181D]">
-                {locale === "de" ? "Mirrie für iPhone laden" : "Download Mirrie on iPhone"}
+                {locale === "de" ? "Auf dem iPhone öffnen" : "Open on your iPhone"}
               </h2>
               <p className="text-xs leading-relaxed text-[#6E6E7C]">
-                {locale === "de"
-                  ? "Installiere Mirrie auf deinem iPhone (iOS 18+), um deinen persönlichen 4-Nächte-Plan zu starten."
-                  : "Install Mirrie on your iPhone (iOS 18+) to start your personalized 4-night cycle."}
+                {HAS_LIVE_APP_STORE
+                  ? locale === "de"
+                    ? "Installiere Mirrie auf deinem iPhone (iOS 18+), um deinen persönlichen 4-Nächte-Plan zu starten."
+                    : "Install Mirrie on your iPhone (iOS 18+) to start your personal 4-night schedule."
+                  : locale === "de"
+                  ? "Scanne den Code mit deiner iPhone-Kamera, um diesen Aktivierungs-Link direkt auf deinem iPhone zu öffnen."
+                  : "Scan with your iPhone camera to open this activation link directly on your iPhone."}
               </p>
             </div>
 
-            {qrDataUrl && (
-              <div className="hidden md:flex flex-col items-center gap-2 py-4 border-t border-b border-[#18181D]/[0.07]">
+            <div className="flex flex-col items-center gap-3 border-y border-[#18181D]/[0.07] py-5">
+              {qrDataUrl ? (
+                // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={qrDataUrl}
-                  alt="Scan with iPhone camera to download Mirrie"
-                  width={156}
-                  height={156}
-                  className="rounded-[16px] bg-white p-2 border border-[#18181D]/[0.07]"
+                  alt={locale === "de" ? "QR-Code für Mirrie auf dem iPhone" : "QR code for Mirrie on iPhone"}
+                  width={160}
+                  height={160}
+                  className="rounded-2xl"
                 />
-                <span className="font-tabular text-[11px] text-[#6E6E7C]">
-                  {locale === "de" ? "Mit iPhone-Kamera scannen" : "Scan with iPhone camera"}
-                </span>
-              </div>
-            )}
-
-            <a
-              href={APP_STORE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="lovi-secondary-btn inline-flex w-full items-center justify-center gap-2 px-4 py-3 text-sm"
-            >
-              <span>{locale === "de" ? "Im App Store öffnen" : "Open App Store"}</span>
-              <ExternalLink className="h-3.5 w-3.5 text-[#6E6E7C]" />
-            </a>
-          </LoviCard>
-
-          <LoviCard padding="md" className="flex flex-col justify-between gap-5">
-            <div className="space-y-4">
-              <div className="space-y-2">
-                <span className="font-tabular text-xs font-medium text-[#5965E8]">
-                  {locale === "de" ? "02 · 1-Tap Aktivierung" : "02 · 1-Tap Activation"}
-                </span>
-                <h2 className="font-editorial text-2xl text-[#18181D]">
-                  {locale === "de" ? "In Mirrie öffnen" : "Activate in Mirrie"}
-                </h2>
-              </div>
-
-              <LoviPrimaryButton href={universalLink} fullWidth size="md" data-testid="universal-link-btn">
-                <Smartphone className="h-4 w-4" />
-                <span>{locale === "de" ? "Mirrie Pro auf iPhone öffnen" : "Open & Activate in Mirrie"}</span>
-              </LoviPrimaryButton>
+              ) : null}
+              <span className="font-tabular text-[11px] text-[#8D8D9B]">
+                {locale === "de" ? "Mit iPhone-Kamera scannen" : "Scan with iPhone camera"}
+              </span>
             </div>
 
-            <div className="border-t border-[#18181D]/[0.07] pt-4 space-y-3">
+            {HAS_LIVE_APP_STORE ? (
+              <a
+                href={LIVE_APP_STORE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="lovi-secondary-btn inline-flex w-full items-center justify-center gap-2 px-5 py-3 text-sm"
+              >
+                <span>{locale === "de" ? "Im App Store öffnen" : "Open App Store"}</span>
+                <ExternalLink className="h-3.5 w-3.5 text-[#6E6E7C]" />
+              </a>
+            ) : (
+              <button
+                type="button"
+                onClick={handleCopyLink}
+                className="lovi-secondary-btn inline-flex w-full items-center justify-center gap-2 px-5 py-3 text-sm cursor-pointer"
+              >
+                {copiedLink ? <Check className="h-3.5 w-3.5 text-[#3FA66C]" /> : <Copy className="h-3.5 w-3.5 text-[#6E6E7C]" />}
+                <span>
+                  {copiedLink
+                    ? locale === "de"
+                      ? "Link kopiert"
+                      : "Link copied"
+                    : locale === "de"
+                    ? "iPhone-Link kopieren"
+                    : "Copy iPhone Unlock Link"}
+                </span>
+              </button>
+            )}
+          </LoviCard>
+
+          {/* Card 2: 1-Tap Activation & Pairing Code */}
+          <LoviCard padding="lg" className="flex flex-col justify-between gap-6">
+            <div className="space-y-4">
+              <div className="space-y-2">
+                <p className="font-tabular text-xs font-medium text-[#5965E8]">
+                  {locale === "de" ? "02 · 1-Tap Aktivierung" : "02 · 1-Tap Activation"}
+                </p>
+                <h2 className="font-editorial text-2xl text-[#18181D]">
+                  {locale === "de" ? "In Mirrie freischalten" : "Unlock inside Mirrie"}
+                </h2>
+                <p className="text-xs leading-relaxed text-[#6E6E7C]">
+                  {locale === "de"
+                    ? "Tippe auf deinem iPhone auf den Button oder gib deinen persönlichen 6-stelligen Kopplungscode in der App ein."
+                    : "Tap the button on your iPhone, or enter your personal 6-character pairing code inside the app."}
+                </p>
+              </div>
+
+              <LoviPrimaryButton href={universalLink} fullWidth size="md">
+                <Smartphone className="h-4 w-4" />
+                <span>{locale === "de" ? "Mirrie Pro auf iPhone öffnen" : "Open Mirrie Pro on iPhone"}</span>
+              </LoviPrimaryButton>
+
+              <ul className="space-y-1.5 pt-1 text-xs text-[#6E6E7C]">
+                <li className="flex items-center gap-2">
+                  <Check className="h-3.5 w-3.5 shrink-0 text-[#3FA66C]" />
+                  <span>
+                    {locale === "de"
+                      ? "Dein 4-Nächte-Plan & alle Wirkstoff-Regeln sind gespeichert"
+                      : "Your 4-night plan & active rules are saved"}
+                  </span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <Check className="h-3.5 w-3.5 shrink-0 text-[#3FA66C]" />
+                  <span>
+                    {locale === "de"
+                      ? "Jederzeit in 2 Klicks online kündbar (§ 312k BGB)"
+                      : "Cancel anytime online in 2 clicks (§ 312k BGB)"}
+                  </span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="space-y-3 border-t border-[#18181D]/[0.07] pt-5">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-medium text-[#6E6E7C]">
-                  {locale === "de" ? "6-Stelliger Kopplungscode" : "6-Character Pairing Code"}
+                  {locale === "de" ? "6-stelliger Kopplungscode" : "6-Character Pairing Code"}
                 </span>
                 <button
                   type="button"

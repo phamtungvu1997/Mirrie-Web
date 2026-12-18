@@ -6,7 +6,6 @@ import {
   getPairDataBySlug,
   buildPairJsonLd,
 } from "@/lib/pairings-catalog";
-import { BRAND_NAME } from "@/config/brand";
 
 export function generateStaticParams() {
   return getAllPairSlugs().map((slug) => ({ slug }));
@@ -22,7 +21,7 @@ export async function generateMetadata({
   if (!data) return { title: "Active Pairing Not Found" };
 
   return {
-    title: `Can You Layer ${data.activeA.nameEn} and ${data.activeB.nameEn}? · ${BRAND_NAME}`,
+    title: `Can You Layer ${data.activeA.nameEn} and ${data.activeB.nameEn}?`,
     description: data.answerFirstVerdictEn,
   };
 }

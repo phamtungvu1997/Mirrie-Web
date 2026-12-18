@@ -23,7 +23,7 @@ import { LoviPrimaryButton } from "@/components/lovi/LoviPrimaryButton";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { useI18n } from "@/lib/i18n";
-import { APP_STORE_URL } from "@/config/brand";
+import { HAS_LIVE_APP_STORE, LIVE_APP_STORE_URL } from "@/config/brand";
 import {
   SKINCARE_ACTIVES,
   evaluateActivePair,
@@ -82,7 +82,7 @@ const PREVIEW_MODES: Record<
     greetingEn: "Calm Evening, Clara",
     greetingDe: "Ruhiger Abend, Clara",
     timerEn: "Retinal Dry-Down · 01:30",
-    timerDe: "Retinal Dry-Down · 01:30",
+    timerDe: "Retinal Einziehzeit · 01:30",
     titleEn: "Night 2 · Retinoid Evening",
     titleDe: "Nacht 2 · Retinoid-Abend",
     steps: [
@@ -114,7 +114,7 @@ const PREVIEW_MODES: Record<
     greetingEn: "At-Home Nail Studio",
     greetingDe: "Nagel-Studio daheim",
     timerEn: "BIAB LED Cure · 00:60",
-    timerDe: "BIAB LED Cure · 00:60",
+    timerDe: "BIAB LED-Aushärtung · 00:60",
     titleEn: "Clean BIAB Gel Set",
     titleDe: "BIAB Gel-Maniküre",
     steps: [
@@ -160,7 +160,7 @@ const VIRAL_PRESETS: {
   {
     id: "biab-nails",
     labelEn: "At-Home BIAB Gel Prep",
-    labelDe: "At-Home BIAB Gel-Prep",
+    labelDe: "BIAB Gel-Maniküre daheim",
     domain: "nails",
     url: "https://youtube.com/shorts/biabPeachGlaze",
     caption: "Dry cuticle prep, nail dehydrator, acid-free primer, rubber base coat, BIAB apex bead 10s flash + 60s full LED cure, no-wipe top coat, cuticle oil",
@@ -308,22 +308,38 @@ export function HomeShowcase() {
               </p>
 
               <div className="flex flex-col sm:flex-row sm:items-center gap-3.5 pt-2">
-                <LoviPrimaryButton href="/start" size="lg" data-testid="hero-start-quiz-cta">
+                <LoviPrimaryButton
+                  href="/start"
+                  size="lg"
+                  data-testid="hero-start-quiz-cta"
+                  className="w-full sm:w-auto"
+                >
                   <span>
                     {locale === "de" ? "45-Sek. Routine-Quiz starten" : "Take 45-Sec Routine Quiz"}
                   </span>
                   <ArrowRight className="h-4 w-4" />
                 </LoviPrimaryButton>
 
-                <a
-                  href={APP_STORE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="lovi-secondary-btn inline-flex items-center justify-center gap-2 px-6 py-4 text-sm sm:text-base"
-                >
-                  <span>{locale === "de" ? "App Store öffnen" : "Download on iOS"}</span>
-                  <ExternalLink className="h-4 w-4 text-[#6E6E7C]" />
-                </a>
+                {HAS_LIVE_APP_STORE ? (
+                  <a
+                    href={LIVE_APP_STORE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="lovi-secondary-btn inline-flex w-full sm:w-auto items-center justify-center gap-2 px-6 py-4 text-sm sm:text-base"
+                  >
+                    <span>{locale === "de" ? "App Store öffnen" : "Download on iOS"}</span>
+                    <ExternalLink className="h-4 w-4 text-[#6E6E7C]" />
+                  </a>
+                ) : (
+                  <a
+                    href="#live-import"
+                    data-testid="hero-check-routine-cta"
+                    className="lovi-secondary-btn inline-flex w-full sm:w-auto items-center justify-center gap-2 px-6 py-4 text-sm sm:text-base"
+                  >
+                    <span>{locale === "de" ? "Routine kostenlos prüfen" : "Check Your Routine Free"}</span>
+                    <ArrowRight className="h-4 w-4 text-[#6E6E7C]" />
+                  </a>
+                )}
               </div>
 
               <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-3 border-t border-[#18181D]/[0.07] text-xs sm:text-sm text-[#6E6E7C]">
@@ -386,6 +402,7 @@ export function HomeShowcase() {
                 <div className="relative mb-3.5 h-[132px] w-full overflow-hidden rounded-[22px] bg-[#F3F3F7]">
                   <video
                     src="/mirrie-onboarding-ritual.mp4"
+                        poster="/mirrie-onboarding-poster.webp"
                     autoPlay
                     loop
                     muted

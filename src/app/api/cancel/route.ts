@@ -5,11 +5,16 @@ import { jsonWithCors, optionsCors } from "@/lib/cors";
 import { ensureDbReady } from "@/db";
 import { webSubscriptions } from "@/db/schema";
 import { normalizePairingCode } from "@/lib/routine-and-ingredient-engine";
+import {
+  CHECKOUT_RECEIPT_COOKIE,
+  decodeCheckoutReceipt,
+  encodeCheckoutReceipt,
+} from "@/lib/checkout-receipt";
 
-const CancelSchema = z.object({
-  action: z.enum(["lookup", "cancel"]),
+const CancelActionSchema = z.object({
+  action: z.enum(["lookup", "confirm"]),
   email: z.string().trim().email().optional(),
-  pairingCode: z.string().trim().optional(),
+  pairingCode: z.string().trim().min(4).max(12).optional(),
   subscriptionId: z.string().trim().optional(),
 });
 
@@ -20,47 +25,72 @@ export async function OPTIONS() {
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const parsed = CancelSchema.safeParse(body);
+    const parsed = CancelActionSchema.safeParse(body);
     if (!parsed.success) {
       return jsonWithCors({ error: "Invalid cancellation request." }, 400);
     }
 
     const db = await ensureDbReady();
+    const cookieReceipt = decodeCheckoutReceipt(req.cookies.get(CHECKOUT_RECEIPT_COOKIE)?.value);
 
     if (parsed.data.action === "lookup") {
       if (!parsed.data.email && !parsed.data.pairingCode) {
         return jsonWithCors({ error: "Enter your subscriber email or 6-character pairing code." }, 400);
       }
 
-      const rows = parsed.data.pairingCode
+      const normalizedCode = parsed.data.pairingCode
+        ? normalizePairingCode(parsed.data.pairingCode)
+        : null;
+      const normalizedEmail = parsed.data.email ? parsed.data.email.toLowerCase() : null;
+
+      const rows = normalizedCode
         ? await db
             .select()
             .from(webSubscriptions)
-            .where(eq(webSubscriptions.pairingCode, normalizePairingCode(parsed.data.pairingCode)))
+            .where(eq(webSubscriptions.pairingCode, normalizedCode))
             .limit(1)
         : await db
             .select()
             .from(webSubscriptions)
-            .where(eq(webSubscriptions.customerEmail, (parsed.data.email ?? "").toLowerCase()))
+            .where(eq(webSubscriptions.customerEmail, normalizedEmail ?? ""))
             .orderBy(desc(webSubscriptions.createdAt))
             .limit(1);
 
       const sub = rows[0];
-      if (!sub) {
-        return jsonWithCors({ found: false, error: "No active Mirrie web subscription found for these details." }, 404);
+      if (sub) {
+        return jsonWithCors({
+          found: true,
+          subscription: {
+            id: sub.id,
+            email: sub.customerEmail,
+            planId: sub.planId,
+            status: sub.status,
+            pairingCode: sub.pairingCode,
+            createdAt: sub.createdAt,
+          },
+        });
       }
 
-      return jsonWithCors({
-        found: true,
-        subscription: {
-          id: sub.id,
-          email: sub.customerEmail,
-          planId: sub.planId,
-          status: sub.status,
-          pairingCode: sub.pairingCode,
-          createdAt: sub.createdAt,
-        },
-      });
+      // Serverless fallback: match signed receipt cookie when ephemeral /tmp SQLite is cold
+      if (
+        cookieReceipt &&
+        ((normalizedCode && normalizePairingCode(cookieReceipt.pairingCode) === normalizedCode) ||
+          (normalizedEmail && cookieReceipt.email.toLowerCase() === normalizedEmail))
+      ) {
+        return jsonWithCors({
+          found: true,
+          subscription: {
+            id: cookieReceipt.id,
+            email: cookieReceipt.email,
+            planId: cookieReceipt.planId,
+            status: cookieReceipt.status,
+            pairingCode: cookieReceipt.pairingCode,
+            createdAt: cookieReceipt.createdAt,
+          },
+        });
+      }
+
+      return jsonWithCors({ found: false, error: "No active Mirrie web subscription found for these details." }, 404);
     }
 
     // Step 2: Confirm cancellation (§ 312k BGB)
@@ -74,22 +104,59 @@ export async function POST(req: NextRequest) {
       .where(eq(webSubscriptions.id, parsed.data.subscriptionId))
       .limit(1);
 
-    if (!found[0]) {
-      return jsonWithCors({ error: "Subscription not found." }, 404);
+    if (found[0]) {
+      await db
+        .update(webSubscriptions)
+        .set({ status: "canceled" })
+        .where(eq(webSubscriptions.id, found[0].id));
+
+      const res = jsonWithCors({
+        ok: true,
+        canceled: true,
+        canceledAt: new Date().toISOString(),
+        subscriptionId: found[0].id,
+        email: found[0].customerEmail,
+      });
+
+      if (cookieReceipt && cookieReceipt.id === found[0].id) {
+        res.cookies.set(
+          CHECKOUT_RECEIPT_COOKIE,
+          encodeCheckoutReceipt({ ...cookieReceipt, status: "canceled" }),
+          {
+            httpOnly: true,
+            sameSite: "lax",
+            secure: process.env.NODE_ENV === "production",
+            path: "/",
+            maxAge: 60 * 60 * 24 * 30,
+          }
+        );
+      }
+      return res;
     }
 
-    await db
-      .update(webSubscriptions)
-      .set({ status: "canceled" })
-      .where(eq(webSubscriptions.id, found[0].id));
+    if (cookieReceipt && cookieReceipt.id === parsed.data.subscriptionId) {
+      const res = jsonWithCors({
+        ok: true,
+        canceled: true,
+        canceledAt: new Date().toISOString(),
+        subscriptionId: cookieReceipt.id,
+        email: cookieReceipt.email,
+      });
+      res.cookies.set(
+        CHECKOUT_RECEIPT_COOKIE,
+        encodeCheckoutReceipt({ ...cookieReceipt, status: "canceled" }),
+        {
+          httpOnly: true,
+          sameSite: "lax",
+          secure: process.env.NODE_ENV === "production",
+          path: "/",
+          maxAge: 60 * 60 * 24 * 30,
+        }
+      );
+      return res;
+    }
 
-    return jsonWithCors({
-      ok: true,
-      canceled: true,
-      canceledAt: new Date().toISOString(),
-      subscriptionId: found[0].id,
-      email: found[0].customerEmail,
-    });
+    return jsonWithCors({ error: "Subscription not found." }, 404);
   } catch (err) {
     console.error("[api/cancel]", err);
     return jsonWithCors({ error: "Cancellation request failed." }, 500);

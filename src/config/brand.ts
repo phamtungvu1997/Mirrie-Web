@@ -4,7 +4,9 @@ export const BRAND_URL = "https://mirrie.app";
 export const APP_GROUP_ID = "group.studio.surface.mirrie";
 export const APPLE_BUNDLE_ID = "studio.surface.mirrie";
 export const APPLE_TEAM_ID = process.env.APPLE_TEAM_ID || "TEAMID";
-export const APP_STORE_URL = "https://apps.apple.com/app/mirrie-beauty-routines/id6740000000";
+export const LIVE_APP_STORE_URL = process.env.NEXT_PUBLIC_APP_STORE_URL?.trim() || "";
+export const HAS_LIVE_APP_STORE = LIVE_APP_STORE_URL.length > 0;
+export const APP_STORE_URL = LIVE_APP_STORE_URL || "https://mirrie-web.vercel.app/start";
 export const SUPPORT_EMAIL = "hello@mirrie.app";
 
 export const LEGAL_ENTITY = {
@@ -12,7 +14,7 @@ export const LEGAL_ENTITY = {
   representative: "Vu Pham",
   street: "Torstraße 112",
   city: "10119 Berlin",
-  country: "Germany",
+  country: "Deutschland",
   email: "legal@mirrie.app",
   vatNote: "USt-IdNr. gemäß § 27a UStG: DE364918204",
   registerNote: "Amtsgericht Charlottenburg (Berlin)",

@@ -7,7 +7,7 @@ import { Footer } from "@/components/Footer";
 import { BRAND_NAME } from "@/config/brand";
 
 export const metadata: Metadata = {
-  title: `Impressum · ${BRAND_NAME}`,
+  title: "Impressum",
 };
 
 export default function ImpressumPage() {
@@ -28,7 +28,7 @@ export default function ImpressumPage() {
             <p>Surface Studio GmbH (in Gründung)</p>
             <p>Vertreten durch: Vu Pham</p>
             <p>Torstraße 112</p>
-            <p>10119 Berlin, Germany</p>
+            <p>10119 Berlin, Deutschland</p>
           </section>
 
           <section className="py-5 space-y-1">
@@ -45,7 +45,7 @@ export default function ImpressumPage() {
           <section className="pt-5 space-y-1">
             <h2 className="text-base font-semibold text-[#18181D]">Kosmetischer Hinweis</h2>
             <p>
-              Mirrie bietet ausschließlich kosmetische Routinenplanung und Formulierungs-Layering-Hinweise an und ersetzt keine ärztliche oder dermatologische Beratung.
+              Mirrie bietet ausschließlich kosmetische Routinenplanung und Hinweise zur Wirkstoff-Kombination an und ersetzt keine ärztliche oder dermatologische Beratung.
             </p>
           </section>
         </LoviCard>

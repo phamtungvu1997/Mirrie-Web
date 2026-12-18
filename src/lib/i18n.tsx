@@ -24,6 +24,12 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
       const saved = window.localStorage.getItem("mirrie_locale");
       if (saved === "de" || saved === "en") {
         setLocaleState(saved);
+        document.documentElement.lang = saved;
+        return;
+      }
+      if (typeof navigator !== "undefined" && navigator.language.toLowerCase().startsWith("de")) {
+        setLocaleState("de");
+        document.documentElement.lang = "de";
       }
     } catch {
       // Ignore storage errors
@@ -34,6 +40,7 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
     setLocaleState(next);
     try {
       window.localStorage.setItem("mirrie_locale", next);
+      document.documentElement.lang = next;
     } catch {
       // Ignore storage errors
     }

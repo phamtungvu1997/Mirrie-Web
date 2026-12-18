@@ -101,7 +101,7 @@ export interface ExtractedRoutineResult {
 export const COSMETIC_DISCLAIMER_EN =
   "Cosmetic routine scheduling and formulation layering guidance only — not medical or dermatological advice.";
 export const COSMETIC_DISCLAIMER_DE =
-  "Ausschließlich kosmetische Routinenplanung und Formulierungs-Layering-Hinweise — keine medizinische oder dermatologische Beratung.";
+  "Ausschließlich kosmetische Routinenplanung und Hinweise zur Wirkstoff-Kombination — keine medizinische oder dermatologische Beratung.";
 
 // 64 cosmetic skincare actives synchronized with MirrieCore
 export const SKINCARE_ACTIVES: SkincareActive[] = [

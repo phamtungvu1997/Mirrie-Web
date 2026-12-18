@@ -149,6 +149,11 @@ function ConversationalPrompt({
   );
 }
 
+function formatEur(amount: number, locale: "en" | "de", decimals = 2): string {
+  const formatted = decimals === 0 ? String(Math.round(amount)) : amount.toFixed(decimals);
+  return locale === "de" ? `${formatted.replace(".", ",")} €` : `€${formatted}`;
+}
+
 export function QuizFunnel() {
   const { locale, toggleLocale } = useI18n();
   const router = useRouter();
@@ -275,6 +280,7 @@ export function QuizFunnel() {
           quizSessionId: quizSessionId ?? undefined,
           email: email.trim(),
           planId,
+          freeTrialEnabled,
           withdrawalWaiverAccepted: true,
           locale,
         }),
@@ -386,6 +392,7 @@ export function QuizFunnel() {
               <div className="relative h-48 sm:h-52 w-full overflow-hidden rounded-[26px] border border-[#18181D]/[0.06] bg-[#F3F3F7] shadow-[0_10px_28px_rgba(23,23,27,0.06)]">
                 <video
                   src="/mirrie-onboarding-ritual.mp4"
+                      poster="/mirrie-onboarding-poster.webp"
                   autoPlay
                   loop
                   muted
@@ -790,7 +797,7 @@ export function QuizFunnel() {
                     {locale === "de" ? "Geschätzter Regalwert" : "Estimated shelf value"}
                   </span>
                   <span className="font-tabular text-xl font-semibold text-[#5965E8]">
-                    €{estimatedWasteEur}
+                    {formatEur(estimatedWasteEur, locale, 0)}
                   </span>
                 </div>
               </LoviCard>
@@ -857,8 +864,8 @@ export function QuizFunnel() {
                 </h1>
                 <p className="text-sm text-[#6E6E7C]">
                   {locale === "de"
-                    ? `Nutzt deine ${shelfBottleCount} Produkte (~€${estimatedWasteEur}) ohne Konflikte.`
-                    : `Organizes your ${shelfBottleCount} bottles (~€${estimatedWasteEur}) without clashes.`}
+                    ? `Nutzt deine ${shelfBottleCount} Produkte (ca. ${formatEur(estimatedWasteEur, "de", 0)}) ohne Konflikte.`
+                    : `Organizes your ${shelfBottleCount} bottles (~${formatEur(estimatedWasteEur, "en", 0)}) without clashes.`}
                 </p>
               </div>
 
@@ -886,7 +893,13 @@ export function QuizFunnel() {
                     {locale === "de" ? "3 Tage kostenlos testen" : "Free Trial Enabled"}
                   </p>
                   <p className="text-xs text-[#6E6E7C]">
-                    {locale === "de" ? "Heute €0 · Erinnerung an Tag 2" : "€0 due today · Reminder on Day 2"}
+                    {freeTrialEnabled
+                      ? locale === "de"
+                        ? "Heute 0 € · Erinnerung an Tag 2"
+                        : "€0 due today · Reminder on Day 2"
+                      : locale === "de"
+                      ? "Direktstart heute · Jederzeit in 2 Klicks kündbar"
+                      : "Billed today · Cancel anytime in 2 clicks"}
                   </p>
                 </div>
                 <button
@@ -913,7 +926,7 @@ export function QuizFunnel() {
                     <span className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-[#5965E8]" />
                     <p className="text-[#18181D]">
                       <strong className="font-semibold">
-                        {locale === "de" ? "Heute (€0):" : "Today (€0):"}
+                        {locale === "de" ? "Heute (0 €):" : "Today (€0):"}
                       </strong>{" "}
                       <span className="text-[#6E6E7C]">
                         {locale === "de"
@@ -943,7 +956,7 @@ export function QuizFunnel() {
                       </strong>{" "}
                       <span className="text-[#6E6E7C]">
                         {locale === "de"
-                          ? "Verlängert sich nur, wenn du nicht in 2 Klicks online kündigst."
+                          ? "Verlängert sich nur, wenn du nicht vorher in 2 Klicks online kündigst."
                           : "Renews only if you haven't canceled online in 2 clicks."}
                       </span>
                     </p>
@@ -990,19 +1003,27 @@ export function QuizFunnel() {
                               )}
                             </div>
                             <p className="text-xs text-[#6E6E7C]">
-                              {isAnnual
+                              {freeTrialEnabled
+                                ? isAnnual
+                                  ? locale === "de"
+                                    ? "3 Tage gratis, dann 39,99 €/Jahr"
+                                    : "3-day free trial, then €39.99/year"
+                                  : locale === "de"
+                                  ? "3 Tage gratis, dann 5,99 €/Woche"
+                                  : "3-day free trial, then €5.99/week"
+                                : isAnnual
                                 ? locale === "de"
-                                  ? "3 Tage gratis, dann €39,99/Jahr"
-                                  : "3-day free trial, then €39.99/year"
+                                  ? "39,99 €/Jahr · heute fällig"
+                                  : "€39.99/year · billed today"
                                 : locale === "de"
-                                ? "3 Tage gratis, dann €5,99/Woche"
-                                : "3-day free trial, then €5.99/week"}
+                                ? "5,99 €/Woche · heute fällig"
+                                : "€5.99/week · billed today"}
                             </p>
                           </div>
                         </div>
                         <div className="text-right shrink-0">
                           <p className="font-tabular text-base font-semibold text-[#18181D]">
-                            €{p.weeklyEquivalentEur.toFixed(2)}
+                            {formatEur(p.weeklyEquivalentEur, locale)}
                           </p>
                           <p className="text-[11px] text-[#6E6E7C]">
                             {locale === "de" ? "/ Woche" : "/ week"}
@@ -1066,16 +1087,26 @@ export function QuizFunnel() {
                     <>
                       <Lock className="h-4 w-4" />
                       <span>
-                        {locale === "de" ? "3 Tage kostenlos starten" : "Start 3-Day Free Trial"}
+                        {freeTrialEnabled
+                          ? locale === "de"
+                            ? "3 Tage kostenlos starten"
+                            : "Start 3-Day Free Trial"
+                          : locale === "de"
+                          ? "Mirrie Pro jetzt aktivieren"
+                          : "Continue to Mirrie Pro"}
                       </span>
                     </>
                   )}
                 </LoviPrimaryButton>
 
                 <p className="text-center text-[11px] text-[#8D8D9B]">
-                  {locale === "de"
-                    ? "Jederzeit in 2 Klicks kündbar unter /cancel · Keine versteckten Gebühren"
-                    : "Cancel anytime in 2 clicks at /cancel · No hidden fees"}
+                  <Link href="/cancel" className="underline hover:text-[#18181D] transition-colors">
+                    {locale === "de"
+                      ? "Jederzeit in 2 Klicks online kündbar"
+                      : "Cancel anytime in 2 clicks"}
+                  </Link>
+                  {" · "}
+                  {locale === "de" ? "Keine versteckten Gebühren" : "No hidden fees"}
                 </p>
               </form>
             </motion.div>
