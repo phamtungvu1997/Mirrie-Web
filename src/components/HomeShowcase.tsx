@@ -946,8 +946,8 @@ export function HomeShowcase() {
                 {
                   qEn: "Does my web subscription sync directly to the iOS app?",
                   qDe: "Wird mein Web-Abo direkt mit der iOS-App synchronisiert?",
-                  aEn: "Yes. Right after checkout you receive a 1-tap iPhone activation link and a 6-character pairing code synced with RevenueCat, so Mirrie Pro is active immediately.",
-                  aDe: "Ja. Direkt nach dem Abschluss erhältst du einen 1-Tap-Aktivierungslink für dein iPhone sowie einen 6-stelligen Kopplungscode über RevenueCat.",
+                  aEn: "Yes. Right after checkout you receive a 1-tap iPhone activation link and a 6-character pairing code so Mirrie Pro activates on your iPhone immediately.",
+                  aDe: "Ja. Direkt nach dem Abschluss erhältst du einen 1-Tap-Aktivierungslink für dein iPhone sowie einen 6-stelligen Kopplungscode für deine iPhone-App.",
                 },
                 {
                   qEn: "How easy is it to cancel?",

@@ -1,10 +1,9 @@
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { QuizFunnel } from "@/components/QuizFunnel";
-import { BRAND_NAME } from "@/config/brand";
 
 export const metadata: Metadata = {
-  title: `Build Your Routine · ${BRAND_NAME}`,
+  title: "Build Your Routine",
   description: "45-second personalized skincare, hair wash-day, and nail routine builder.",
 };
 

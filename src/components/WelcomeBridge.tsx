@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import QRCode from "qrcode";
 import Link from "next/link";
 import { Check, Copy, ExternalLink, Smartphone } from "lucide-react";
 import { MorningAuraCanvas } from "@/components/lovi/MorningAuraCanvas";
@@ -35,10 +36,46 @@ export function WelcomeBridge({
   email,
   qrDataUrl,
   qrTargetUrl,
+  isVerifiedSession = false,
 }: WelcomeBridgeProps) {
   const { locale } = useI18n();
   const [copied, setCopied] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
+  const [clientQrTargetUrl, setClientQrTargetUrl] = useState(qrTargetUrl);
+  const [clientQrDataUrl, setClientQrDataUrl] = useState(qrDataUrl);
+
+  // On preview deployments the server-rendered QR points at the production origin.
+  // Re-point it to the current origin on the client so the QR and copied link match this deployment.
+  useEffect(() => {
+    if (HAS_LIVE_APP_STORE) return;
+    const origin =
+      typeof window !== "undefined"
+        ? window.location.origin
+        : process.env.NEXT_PUBLIC_SITE_URL || "https://mirrie-web.vercel.app";
+    let path = "";
+    try {
+      const parsed = new URL(qrTargetUrl);
+      path = parsed.pathname + parsed.search + parsed.hash;
+    } catch {
+      return;
+    }
+    const nextTarget = origin + path;
+    if (nextTarget === qrTargetUrl) return;
+    setClientQrTargetUrl(nextTarget);
+    let cancelled = false;
+    QRCode.toDataURL(nextTarget, {
+      margin: 1,
+      width: 160,
+      color: { dark: "#18181D", light: "#FFFFFF" },
+    })
+      .then((url) => {
+        if (!cancelled) setClientQrDataUrl(url);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [qrTargetUrl]);
 
   const plan = PLANS[(planId as PlanId) in PLANS ? (planId as PlanId) : "annual_3999"];
   const universalLink = `mirrie://unlock?rc_id=${encodeURIComponent(rcAppUserId)}&code=${encodeURIComponent(pairingCode)}`;
@@ -55,7 +92,7 @@ export function WelcomeBridge({
 
   async function handleCopyLink() {
     try {
-      await navigator.clipboard.writeText(qrTargetUrl);
+      await navigator.clipboard.writeText(clientQrTargetUrl);
       setCopiedLink(true);
       setTimeout(() => setCopiedLink(false), 2200);
     } catch {
@@ -74,19 +111,32 @@ export function WelcomeBridge({
             <MirriePearlOrb size="md" />
           </div>
 
-          <div className="mx-auto inline-flex items-center gap-2 rounded-full bg-[#ECF9F1] px-3.5 py-1.5 font-tabular text-xs font-medium text-[#3FA66C]">
-            <Check className="h-3.5 w-3.5" />
-            <span>
-              {locale === "de" ? "Mirrie Pro ist aktiv" : "Mirrie Pro Active"}
-            </span>
-          </div>
+          {isVerifiedSession ? (
+            <div className="mx-auto inline-flex items-center gap-2 rounded-full bg-[#ECF9F1] px-3.5 py-1.5 font-tabular text-xs font-medium text-[#3FA66C]">
+              <Check className="h-3.5 w-3.5" />
+              <span>
+                {locale === "de" ? "Mirrie Pro ist aktiv" : "Mirrie Pro Active"}
+              </span>
+            </div>
+          ) : (
+            <div className="mx-auto inline-flex items-center gap-2 rounded-full bg-[#F3F3F7] px-3.5 py-1.5 font-tabular text-xs font-medium text-[#6E6E7C]">
+              <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-[#8D8D9B]" />
+              <span>{locale === "de" ? "Vorschau-Ansicht" : "Preview Session"}</span>
+            </div>
+          )}
 
           <h1 className="font-editorial text-4xl sm:text-5xl leading-[1.08] text-[#18181D]">
             {locale === "de" ? "Willkommen bei Mirrie." : "Welcome to Mirrie Pro."}
           </h1>
 
           <p className="mx-auto max-w-xl text-sm leading-relaxed text-[#6E6E7C]">
-            {locale === "de" ? (
+            {!isVerifiedSession ? (
+              locale === "de" ? (
+                "Vorschau deiner iPhone-Aktivierung nach dem Checkout. Starte das Routine-Quiz für deinen persönlichen Kopplungscode."
+              ) : (
+                "Preview of your post-checkout iPhone activation screen. Complete the routine quiz to receive your personal pairing code."
+              )
+            ) : locale === "de" ? (
               <>
                 Dein Zugang ({plan.nameDe}) für{" "}
                 <strong className="font-semibold text-[#18181D] break-all">{email}</strong> ist
@@ -130,10 +180,10 @@ export function WelcomeBridge({
             </div>
 
             <div className="flex flex-col items-center gap-3 border-y border-[#18181D]/[0.07] py-5">
-              {qrDataUrl ? (
+              {clientQrDataUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
-                  src={qrDataUrl}
+                  src={clientQrDataUrl}
                   alt={locale === "de" ? "QR-Code für Mirrie auf dem iPhone" : "QR code for Mirrie on iPhone"}
                   width={160}
                   height={160}
@@ -169,7 +219,7 @@ export function WelcomeBridge({
                       : "Link copied"
                     : locale === "de"
                     ? "iPhone-Link kopieren"
-                    : "Copy iPhone Unlock Link"}
+                    : "Copy iPhone Link"}
                 </span>
               </button>
             )}
@@ -183,7 +233,7 @@ export function WelcomeBridge({
                   {locale === "de" ? "02 · 1-Tap Aktivierung" : "02 · 1-Tap Activation"}
                 </p>
                 <h2 className="font-editorial text-2xl text-[#18181D]">
-                  {locale === "de" ? "In Mirrie freischalten" : "Unlock inside Mirrie"}
+                  {locale === "de" ? "In Mirrie freischalten" : "Activate inside Mirrie"}
                 </h2>
                 <p className="text-xs leading-relaxed text-[#6E6E7C]">
                   {locale === "de"

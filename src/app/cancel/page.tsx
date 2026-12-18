@@ -18,6 +18,31 @@ interface LookedUpSubscription {
   createdAt: string;
 }
 
+
+function formatPlanLabel(planId: string, locale: string): string {
+  const key = planId.trim().toLowerCase();
+  if (key === "annual_3999") return locale === "de" ? "Mirrie Pro Jahresabo" : "Mirrie Pro Annual";
+  if (key === "weekly_599" || key === "weekly_trial_599") return locale === "de" ? "Mirrie Pro Wochenabo" : "Mirrie Pro Weekly";
+  return planId;
+}
+
+function formatStatusLabel(status: string, locale: string): string {
+  const key = status.trim().toUpperCase();
+  if (key === "TRIALING") return locale === "de" ? "3-Tage-Testphase" : "3-Day Free Trial";
+  if (key === "ACTIVE") return locale === "de" ? "Aktiv" : "Active";
+  if (key === "CANCELED" || key === "CANCELLED") return locale === "de" ? "Gekündigt" : "Canceled";
+  return status;
+}
+
+function formatCanceledAt(iso: string, locale: string): string {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return iso;
+  return new Intl.DateTimeFormat(locale === "de" ? "de-DE" : "en-US", {
+    dateStyle: "medium",
+    timeStyle: "short",
+  }).format(date);
+}
+
 export default function CancelSubscriptionPage() {
   const { locale } = useI18n();
   const [identifier, setIdentifier] = useState("");
@@ -141,21 +166,21 @@ export default function CancelSubscriptionPage() {
           {foundSub && (
             <div className="border-t border-[#18181D]/[0.08] pt-5 space-y-3">
               <div className="flex justify-between text-xs">
-                <span className="text-[#6E6E7C]">Email</span>
+                <span className="text-[#6E6E7C]">{locale === "de" ? "E-Mail" : "Email"}</span>
                 <span className="font-medium text-[#18181D]">{foundSub.email}</span>
               </div>
               <div className="flex justify-between text-xs">
                 <span className="text-[#6E6E7C]">Plan</span>
-                <span className="font-tabular text-[#18181D]">{foundSub.planId}</span>
+                <span className="font-medium text-[#18181D]">{formatPlanLabel(foundSub.planId, locale)}</span>
               </div>
               <div className="flex justify-between text-xs">
                 <span className="text-[#6E6E7C]">Status</span>
-                <span className="font-tabular uppercase text-[#3FA66C] font-semibold">
-                  {foundSub.status}
+                <span className="font-medium text-[#3FA66C]">
+                  {formatStatusLabel(foundSub.status, locale)}
                 </span>
               </div>
 
-              {foundSub.status !== "canceled" ? (
+              {foundSub.status.toLowerCase() !== "canceled" ? (
                 <button
                   type="button"
                   onClick={handleConfirmCancel}
@@ -180,8 +205,8 @@ export default function CancelSubscriptionPage() {
               </div>
               <p className="text-[#6E6E7C]">
                 {locale === "de"
-                  ? `Dein Vertrag wurde am ${canceledAt} erfolgreich gekündigt. Es erfolgen keine weiteren Abbuchungen.`
-                  : `Your subscription was canceled at ${canceledAt}. No further renewals will be billed.`}
+                  ? `Dein Vertrag wurde am ${formatCanceledAt(canceledAt, locale)} erfolgreich gekündigt. Es erfolgen keine weiteren Abbuchungen.`
+                  : `Your subscription was canceled at ${formatCanceledAt(canceledAt, locale)}. No further renewals will be billed.`}
               </p>
             </div>
           )}
