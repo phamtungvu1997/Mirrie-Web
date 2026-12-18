@@ -95,7 +95,7 @@ export default function CancelSubscriptionPage() {
           <h1 className="font-editorial text-4xl sm:text-5xl">
             {locale === "de" ? "Verträge hier kündigen" : "Cancel Subscription in 2 Clicks"}
           </h1>
-          <p className="text-sm text-[#CBB2CE] leading-relaxed">
+          <p className="text-sm text-[#C9B8B3] leading-relaxed">
             {locale === "de"
               ? "Gib deine Abonnement-E-Mail oder deinen 6-stelligen Kopplungscode ein, um dein Mirrie Web-Abo sofort online zu beenden."
               : "Enter your subscriber email or 6-character pairing code to look up and cancel your Mirrie web subscription online in two steps."}
@@ -104,7 +104,7 @@ export default function CancelSubscriptionPage() {
 
         <FrostedIridescentCard padding="lg" className="space-y-5">
           <form onSubmit={handleLookup} className="space-y-3.5">
-            <label htmlFor="cancel-identifier" className="block text-xs font-medium text-[#CBB2CE]">
+            <label htmlFor="cancel-identifier" className="block text-xs font-medium text-[#C9B8B3]">
               {locale === "de" ? "E-Mail-Adresse oder 6-stelliger Code (z. B. M7K-9P2)" : "Subscriber Email or 6-Character Pairing Code"}
             </label>
             <input
@@ -135,17 +135,17 @@ export default function CancelSubscriptionPage() {
           )}
 
           {foundSub && !canceledAt && (
-            <div className="rounded-2xl border border-[#FAD4C8]/30 bg-[#1C0626]/75 p-4 space-y-3">
+            <div className="rounded-2xl border border-[#FAD4C8]/30 bg-[#0D0709]/75 p-4 space-y-3">
               <div className="flex justify-between text-xs">
-                <span className="text-[#CBB2CE]">Email</span>
-                <span className="text-[#FFF6F3] font-medium">{foundSub.email}</span>
+                <span className="text-[#C9B8B3]">Email</span>
+                <span className="text-[#FFF7F4] font-medium">{foundSub.email}</span>
               </div>
               <div className="flex justify-between text-xs">
-                <span className="text-[#CBB2CE]">Plan</span>
+                <span className="text-[#C9B8B3]">Plan</span>
                 <span className="font-tabular text-[#FAD4C8]">{foundSub.planId}</span>
               </div>
               <div className="flex justify-between text-xs">
-                <span className="text-[#CBB2CE]">Status</span>
+                <span className="text-[#C9B8B3]">Status</span>
                 <span className="font-tabular uppercase text-[#B8EAD8]">{foundSub.status}</span>
               </div>
 
@@ -154,7 +154,7 @@ export default function CancelSubscriptionPage() {
                   type="button"
                   onClick={handleConfirmCancel}
                   disabled={loading}
-                  className="mt-2 w-full rounded-full border border-[#F4AE78]/65 bg-[#F4AE78]/20 py-3 text-sm font-semibold text-[#FFF6F3] hover:bg-[#F4AE78]/30 transition-colors cursor-pointer"
+                  className="mt-2 w-full rounded-full border border-[#F4AE78]/65 bg-[#F4AE78]/20 py-3 text-sm font-semibold text-[#FFF7F4] hover:bg-[#F4AE78]/30 transition-colors cursor-pointer"
                 >
                   {locale === "de" ? "Schritt 2: Jetzt kündigen" : "Step 2: Confirm Cancellation Now"}
                 </button>
@@ -166,7 +166,7 @@ export default function CancelSubscriptionPage() {
 
           {canceledAt && (
             <div className="rounded-2xl border border-[#B8EAD8]/45 bg-[#B8EAD8]/12 p-4 space-y-1.5 text-xs text-[#B8EAD8]">
-              <div className="flex items-center gap-2 font-semibold text-sm text-[#FFF6F3]">
+              <div className="flex items-center gap-2 font-semibold text-sm text-[#FFF7F4]">
                 <Check className="h-4 w-4 text-[#B8EAD8]" />
                 <span>{locale === "de" ? "Kündigung bestätigt" : "Cancellation Confirmed"}</span>
               </div>

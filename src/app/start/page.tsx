@@ -12,7 +12,7 @@ export default function StartPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen flex items-center justify-center bg-[#1C0626] text-[#FAD4C8] font-tabular text-sm">
+        <div className="min-h-screen flex items-center justify-center bg-[#0D0709] text-[#FAD4C8] font-tabular text-sm">
           Loading Mirrie Studio…
         </div>
       }

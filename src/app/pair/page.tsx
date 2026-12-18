@@ -58,7 +58,7 @@ export default function PairHubPage() {
           <h1 className="font-editorial text-4xl sm:text-6xl leading-[1.06]">
             Can You Layer These Actives Tonight?
           </h1>
-          <p className="text-sm sm:text-base text-[#CBB2CE] leading-relaxed">
+          <p className="text-sm sm:text-base text-[#C9B8B3] leading-relaxed">
             Deterministic cosmetic formulation guidance synchronized 1:1 with MirrieCore on iOS. Select any pair to inspect pH windows, dry-down timers, and 4-night skin-cycle placement.
           </p>
         </div>
@@ -68,10 +68,10 @@ export default function PairHubPage() {
             <section key={group.key} className="space-y-5">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#FAD4C8]/14 pb-4">
                 <div>
-                  <p className="font-tabular text-[11px] uppercase tracking-[0.14em] text-[#CBB2CE]">
+                  <p className="font-tabular text-[11px] uppercase tracking-[0.14em] text-[#C9B8B3]">
                     {group.eyebrow}
                   </p>
-                  <h2 className="font-editorial text-3xl text-[#FFF6F3] mt-1">
+                  <h2 className="font-editorial text-3xl text-[#FFF7F4] mt-1">
                     {group.heading}
                   </h2>
                 </div>
@@ -94,10 +94,10 @@ export default function PairHubPage() {
                         </span>
                         <ArrowRight className="h-3.5 w-3.5 text-[#FAD4C8]/60 transition-transform group-hover:translate-x-0.5 group-hover:text-[#FAD4C8]" />
                       </div>
-                      <h3 className="font-editorial text-[22px] leading-snug text-[#FFF6F3] group-hover:text-[#FAD4C8] transition-colors">
+                      <h3 className="font-editorial text-[22px] leading-snug text-[#FFF7F4] group-hover:text-[#FAD4C8] transition-colors">
                         {item.activeA.nameEn} + {item.activeB.nameEn}
                       </h3>
-                      <p className="text-xs leading-relaxed text-[#CBB2CE] line-clamp-2">
+                      <p className="text-xs leading-relaxed text-[#C9B8B3] line-clamp-2">
                         {item.answerFirstVerdictEn}
                       </p>
                     </div>
@@ -110,10 +110,10 @@ export default function PairHubPage() {
 
         <FrostedIridescentCard padding="lg" className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div className="space-y-1">
-            <h2 className="font-editorial text-3xl text-[#FFF6F3]">
+            <h2 className="font-editorial text-3xl text-[#FFF7F4]">
               Want Mirrie to check your whole vanity shelf?
             </h2>
-            <p className="text-sm text-[#CBB2CE]">
+            <p className="text-sm text-[#C9B8B3]">
               Take the 45-second routine quiz and get a conflict-free 4-night schedule built around your bottles.
             </p>
           </div>

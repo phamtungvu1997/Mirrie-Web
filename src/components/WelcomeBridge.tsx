@@ -60,7 +60,7 @@ export function WelcomeBridge({
             {locale === "de" ? "Willkommen bei Mirrie Pro." : "Welcome to Mirrie Pro."}
           </h1>
 
-          <p className="mx-auto max-w-xl text-sm leading-relaxed text-[#CBB2CE]">
+          <p className="mx-auto max-w-xl text-sm leading-relaxed text-[#C9B8B3]">
             {locale === "de"
               ? `Dein Abonnement (${plan.nameDe}) für ${email} wurde mit RevenueCat synchronisiert. Verbinde jetzt dein iPhone, um Mirrie Pro zu aktivieren.`
               : `Your ${plan.nameEn} subscription for ${email} is synced with RevenueCat. Connect your iPhone below to activate Mirrie Pro.`}
@@ -73,10 +73,10 @@ export function WelcomeBridge({
               <span className="font-tabular text-[11px] uppercase tracking-[0.14em] text-[#FAD4C8]">
                 {locale === "de" ? "Schritt 1 · App Store" : "Step 1 · App Store"}
               </span>
-              <h2 className="font-editorial text-2xl text-[#FFF6F3]">
+              <h2 className="font-editorial text-2xl text-[#FFF7F4]">
                 {locale === "de" ? "Mirrie für iOS laden" : "Download Mirrie on iOS"}
               </h2>
-              <p className="text-xs leading-relaxed text-[#CBB2CE]">
+              <p className="text-xs leading-relaxed text-[#C9B8B3]">
                 {locale === "de"
                   ? "Installiere Mirrie auf deinem iPhone (iOS 18+)."
                   : "Install Mirrie on your iPhone (iOS 18+) to start your personalized 4-night cycle."}
@@ -90,9 +90,9 @@ export function WelcomeBridge({
                   alt="Scan with iPhone camera to download Mirrie"
                   width={156}
                   height={156}
-                  className="rounded-[12px] bg-[#1C0626] p-2 border border-[#FAD4C8]/20"
+                  className="rounded-[12px] bg-[#0D0709] p-2 border border-[#FAD4C8]/20"
                 />
-                <span className="font-tabular text-[11px] text-[#CBB2CE]">
+                <span className="font-tabular text-[11px] text-[#C9B8B3]">
                   {locale === "de" ? "Mit iPhone-Kamera scannen" : "Scan with iPhone camera"}
                 </span>
               </div>
@@ -102,7 +102,7 @@ export function WelcomeBridge({
               href={APP_STORE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#FAD4C8]/30 bg-[#1C0626]/65 px-4 py-3 text-sm font-medium text-[#FFF6F3] hover:border-[#FAD4C8]/65 transition-colors"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#FAD4C8]/30 bg-[#0D0709]/65 px-4 py-3 text-sm font-medium text-[#FFF7F4] hover:border-[#FAD4C8]/65 transition-colors"
             >
               <span>{locale === "de" ? "Im App Store öffnen" : "Open App Store"}</span>
               <ExternalLink className="h-3.5 w-3.5 text-[#FAD4C8]" />
@@ -115,7 +115,7 @@ export function WelcomeBridge({
                 <span className="font-tabular text-[11px] uppercase tracking-[0.14em] text-[#FAD4C8]">
                   {locale === "de" ? "Schritt 2 · 1-Tap Aktivierung" : "Step 2 · 1-Tap Activation"}
                 </span>
-                <h2 className="font-editorial text-2xl text-[#FFF6F3]">
+                <h2 className="font-editorial text-2xl text-[#FFF7F4]">
                   {locale === "de" ? "In Mirrie öffnen" : "Activate in Mirrie"}
                 </h2>
               </div>
@@ -128,7 +128,7 @@ export function WelcomeBridge({
 
             <div className="border-t border-[#FAD4C8]/14 pt-4 space-y-2.5">
               <div className="flex items-center justify-between">
-                <span className="font-tabular text-[11px] uppercase tracking-[0.12em] text-[#CBB2CE]">
+                <span className="font-tabular text-[11px] uppercase tracking-[0.12em] text-[#C9B8B3]">
                   {locale === "de" ? "6-Stelliger Kopplungscode" : "6-Character Pairing Code"}
                 </span>
                 <button
@@ -149,7 +149,7 @@ export function WelcomeBridge({
                 {pairingCode}
               </p>
 
-              <p className="text-[11px] leading-relaxed text-[#CBB2CE]">
+              <p className="text-[11px] leading-relaxed text-[#C9B8B3]">
                 {locale === "de"
                   ? `Hast du ${BRAND_NAME} direkt vom Homescreen geöffnet? Tippe auf der Paywall auf „Bereits im Web abonniert?“ und gib ${pairingCode} ein.`
                   : `Opened ${BRAND_NAME} from your Home Screen? Tap "Already Subscribed" on the paywall and enter ${pairingCode}.`}
@@ -158,7 +158,7 @@ export function WelcomeBridge({
           </FrostedIridescentCard>
         </div>
 
-        <div className="text-center text-xs text-[#CBB2CE]">
+        <div className="text-center text-xs text-[#C9B8B3]">
           <Link href="/cancel" className="hover:text-[#FAD4C8] underline">
             {locale === "de" ? "Abo verwalten oder in 2 Klicks kündigen (§ 312k BGB)" : "Manage or cancel online in 2 clicks (§ 312k BGB)"}
           </Link>

@@ -38,19 +38,19 @@ void main() {
   // Flip Y so (0,0) is top-left studio light origin
   vec2 st = vec2(uv.x, 1.0 - uv.y);
 
-  // Diagonal velvety plum (#3A1045) -> dark aubergine (#1C0626)
-  vec3 plumDeep = vec3(0.2275, 0.0627, 0.2706);
-  vec3 aubergineDark = vec3(0.1098, 0.0235, 0.1490);
+  // Diagonal smoked obsidian-espresso velvet (#1B1013 -> #0D0709)
+  vec3 obsidianCocoa = vec3(0.106, 0.063, 0.075);
+  vec3 espressoDark = vec3(0.051, 0.027, 0.035);
   vec3 peachGlaze = vec3(0.9098, 0.5765, 0.5098);
   vec3 specularRose = vec3(0.9804, 0.8314, 0.7843);
 
   float diag = clamp(st.x * 0.56 + st.y * 0.62, 0.0, 1.0);
-  vec3 base = mix(plumDeep, aubergineDark, smoothstep(0.0, 1.0, diag));
+  vec3 base = mix(obsidianCocoa, espressoDark, smoothstep(0.0, 1.0, diag));
 
   // Subtle top-left (-45 deg) subsurface peach studio light falloff
   vec2 lightOrigin = vec2(0.14, 0.10) + (u_pointer - 0.5) * 0.06;
   float dist = length((st - lightOrigin) * vec2(1.15, 0.95));
-  float subsurface = exp(-dist * 2.15) * (0.12 + 0.09 * u_keyLightWarmth);
+  float subsurface = exp(-dist * 2.15) * (0.11 + 0.08 * u_keyLightWarmth);
 
   // Gentle breathing caustic refraction
   float caustic = sin(st.x * 4.2 + u_time * 0.35) * cos(st.y * 3.6 - u_time * 0.28);
@@ -196,7 +196,7 @@ export function VelvetStudioShaderCanvas({
       className={`pointer-events-none fixed inset-0 -z-10 overflow-hidden ${className}`}
       style={{
         background:
-          "radial-gradient(62% 52% at 14% 10%, rgba(232, 147, 130, 0.16), transparent 64%), linear-gradient(135deg, #3A1045 0%, #260A33 48%, #1C0626 100%)",
+          "radial-gradient(62% 52% at 14% 10%, rgba(232, 147, 130, 0.11), transparent 64%), linear-gradient(135deg, #1B1013 0%, #140C0E 48%, #0D0709 100%)",
       }}
     >
       <canvas ref={canvasRef} className="h-full w-full block" />

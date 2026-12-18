@@ -3,10 +3,10 @@
 :root {
   --glaze-peach: #E89382;
   --glaze-specular: #FAD4C8;
-  --plum-deep: #3A1045;
-  --aubergine-dark: #1C0626;
-  --pearl-ink: #FFF6F3;
-  --plum-muted: #CBB2CE;
+  --obsidian-cocoa: #1B1013;
+  --espresso-dark: #0D0709;
+  --pearl-ink: #FFF7F4;
+  --champagne-taupe: #C9B8B3;
   --glaze-amber-caution: #F4AE78;
   --glaze-iridescent-safe: #B8EAD8;
 }
@@ -14,10 +14,10 @@
 @theme inline {
   --color-glaze-peach: var(--glaze-peach);
   --color-glaze-specular: var(--glaze-specular);
-  --color-plum-deep: var(--plum-deep);
-  --color-aubergine-dark: var(--aubergine-dark);
+  --color-obsidian-cocoa: var(--obsidian-cocoa);
+  --color-espresso-dark: var(--espresso-dark);
   --color-pearl-ink: var(--pearl-ink);
-  --color-plum-muted: var(--plum-muted);
+  --color-champagne-taupe: var(--champagne-taupe);
   --color-glaze-amber: var(--glaze-amber-caution);
   --color-glaze-safe: var(--glaze-iridescent-safe);
   --font-serif: var(--font-fraunces), Georgia, serif;
@@ -27,14 +27,14 @@
 
 html {
   color-scheme: dark;
-  background-color: #1C0626;
-  color: #FFF6F3;
+  background-color: #0D0709;
+  color: #FFF7F4;
   scroll-behavior: smooth;
 }
 
 body {
-  background: linear-gradient(135deg, #3A1045 0%, #260A33 48%, #1C0626 100%);
-  color: #FFF6F3;
+  background: linear-gradient(135deg, #1B1013 0%, #140C0E 48%, #0D0709 100%);
+  color: #FFF7F4;
   font-family: var(--font-sans);
   min-height: 100vh;
   overflow-x: hidden;
@@ -56,17 +56,18 @@ body {
 }
 
 /* Frosted Iridescent Card — 1:1 optical match with MirrieCore frostedIridescentRim */
+/* Frosted smoked-glass card — warm obsidian-espresso glass, zero purple */
 .frosted-iridescent-card {
   position: relative;
   border-radius: 26px;
   background:
-    radial-gradient(115% 85% at 14% 10%, rgba(232, 147, 130, 0.18), transparent 62%),
-    linear-gradient(145deg, rgba(58, 16, 69, 0.56) 0%, rgba(28, 6, 38, 0.78) 100%);
+    radial-gradient(110% 80% at 14% 8%, rgba(232, 147, 130, 0.13), transparent 60%),
+    linear-gradient(145deg, rgba(31, 19, 22, 0.78) 0%, rgba(14, 8, 10, 0.88) 100%);
   backdrop-filter: blur(26px) saturate(140%);
   -webkit-backdrop-filter: blur(26px) saturate(140%);
   box-shadow:
-    7px 16px 36px rgba(11, 1, 16, 0.62),
-    inset 0 1px 0 rgba(250, 212, 200, 0.14);
+    7px 16px 36px rgba(5, 2, 3, 0.72),
+    inset 0 1px 0 rgba(250, 212, 200, 0.12);
 }
 
 .frosted-iridescent-card::before {
@@ -77,10 +78,10 @@ body {
   padding: 1.25px;
   background: linear-gradient(
     135deg,
-    rgba(250, 212, 200, 0.64) 0%,
-    rgba(232, 147, 130, 0.24) 42%,
-    rgba(122, 59, 126, 0.18) 74%,
-    rgba(28, 6, 38, 0.14) 100%
+    rgba(250, 212, 200, 0.52) 0%,
+    rgba(232, 147, 130, 0.22) 45%,
+    rgba(255, 246, 243, 0.08) 78%,
+    rgba(14, 8, 10, 0.15) 100%
   );
   -webkit-mask:
     linear-gradient(#fff 0 0) content-box,
@@ -97,13 +98,13 @@ body {
   background:
     radial-gradient(80% 90% at 25% 20%, rgba(250, 212, 200, 0.35), rgba(232, 147, 130, 0.92)),
     linear-gradient(145deg, #F0A393 0%, #E89382 55%, #D67A69 100%);
-  color: #1C0626;
+  color: #0D0709;
   font-weight: 600;
   box-shadow:
     inset 0 1.5px 1.5px rgba(250, 212, 200, 0.80),
-    inset 0 -3px 6px rgba(28, 6, 38, 0.30),
+    inset 0 -3px 6px rgba(14, 8, 10, 0.30),
     0 12px 28px rgba(232, 147, 130, 0.26),
-    4px 10px 24px rgba(11, 1, 16, 0.52);
+    4px 10px 24px rgba(5, 2, 3, 0.52);
   transition: filter 180ms ease, box-shadow 180ms ease;
 }
 
@@ -111,9 +112,9 @@ body {
   filter: brightness(1.05);
   box-shadow:
     inset 0 1.5px 2px rgba(250, 212, 200, 0.92),
-    inset 0 -3px 6px rgba(28, 6, 38, 0.32),
+    inset 0 -3px 6px rgba(14, 8, 10, 0.32),
     0 14px 34px rgba(232, 147, 130, 0.34),
-    5px 12px 28px rgba(11, 1, 16, 0.60);
+    5px 12px 28px rgba(5, 2, 3, 0.60);
 }
 
 .sculpted-peach-glaze-btn:disabled {
@@ -129,7 +130,7 @@ input[type="range"].glaze-slider {
   height: 10px;
   border-radius: 9999px;
   background: linear-gradient(90deg, rgba(232, 147, 130, 0.88), rgba(250, 212, 200, 0.32));
-  box-shadow: inset 0 2px 5px rgba(28, 6, 38, 0.65);
+  box-shadow: inset 0 2px 5px rgba(14, 8, 10, 0.65);
   outline: none;
 }
 
@@ -139,10 +140,10 @@ input[type="range"].glaze-slider::-webkit-slider-thumb {
   width: 28px;
   height: 28px;
   border-radius: 9999px;
-  background: radial-gradient(circle at 30% 25%, #FFF6F3 0%, #FAD4C8 28%, #E89382 72%, #A65148 100%);
+  background: radial-gradient(circle at 30% 25%, #FFF7F4 0%, #FAD4C8 28%, #E89382 72%, #A65148 100%);
   border: 1.5px solid rgba(250, 212, 200, 0.9);
   box-shadow:
-    0 6px 18px rgba(11, 1, 16, 0.65),
+    0 6px 18px rgba(5, 2, 3, 0.65),
     0 0 18px rgba(232, 147, 130, 0.42);
   cursor: pointer;
 }
@@ -151,25 +152,25 @@ input[type="range"].glaze-slider::-moz-range-thumb {
   width: 28px;
   height: 28px;
   border-radius: 9999px;
-  background: radial-gradient(circle at 30% 25%, #FFF6F3 0%, #FAD4C8 28%, #E89382 72%, #A65148 100%);
+  background: radial-gradient(circle at 30% 25%, #FFF7F4 0%, #FAD4C8 28%, #E89382 72%, #A65148 100%);
   border: 1.5px solid rgba(250, 212, 200, 0.9);
   box-shadow:
-    0 6px 18px rgba(11, 1, 16, 0.65),
+    0 6px 18px rgba(5, 2, 3, 0.65),
     0 0 18px rgba(232, 147, 130, 0.42);
   cursor: pointer;
 }
 
-/* Form controls inside Velvet Plum world — concentric 14px radius */
+/* Form controls inside smoked obsidian-espresso world — concentric 14px radius */
 .glaze-input {
-  background: rgba(28, 6, 38, 0.72);
+  background: rgba(14, 8, 10, 0.72);
   border: 1px solid rgba(250, 212, 200, 0.22);
-  color: #FFF6F3;
+  color: #FFF7F4;
   border-radius: 14px;
   transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 
 .glaze-input::placeholder {
-  color: rgba(203, 178, 206, 0.62);
+  color: rgba(201, 184, 179, 0.62);
 }
 
 .glaze-input:focus {
@@ -179,6 +180,6 @@ input[type="range"].glaze-slider::-moz-range-thumb {
 }
 
 select.glaze-input option {
-  background-color: #1C0626;
-  color: #FFF6F3;
+  background-color: #0D0709;
+  color: #FFF7F4;
 }

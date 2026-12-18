@@ -51,7 +51,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#3A1045",
+  themeColor: "#1B1013",
   colorScheme: "dark",
 };
 
@@ -61,7 +61,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="en"
       className={`dark ${fraunces.variable} ${hankenGrotesk.variable} ${ibmPlexMono.variable}`}
     >
-      <body className="antialiased selection:bg-[#E89382]/35 selection:text-[#FFF6F3]">
+      <body className="antialiased selection:bg-[#E89382]/35 selection:text-[#FFF7F4]">
         <I18nProvider>{children}</I18nProvider>
       </body>
     </html>

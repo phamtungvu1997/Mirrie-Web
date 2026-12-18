@@ -98,7 +98,7 @@ export function QuizFunnel() {
             sensitivityLevel,
             ownedActives,
             shelfBottleCount,
-            estimatedWasteEur,
+            estimatedShelfWasteEur: estimatedWasteEur,
           }),
         });
         const data = (await res.json()) as {
@@ -195,14 +195,14 @@ export function QuizFunnel() {
       <VelvetStudioShaderCanvas keyLightWarmth={0.3 + step * 0.08} />
 
       {/* Distraction-Free Progress Header */}
-      <header className="sticky top-0 z-30 bg-[#23092F]/82 backdrop-blur-xl border-b border-[#FAD4C8]/12">
+      <header className="sticky top-0 z-30 bg-[#140C0E]/82 backdrop-blur-xl border-b border-[#FAD4C8]/12">
         <div className="mx-auto max-w-lg px-4 pt-3 pb-3">
           <div className="flex items-center justify-between mb-2.5">
             {step > 1 && step < 7 ? (
               <button
                 type="button"
                 onClick={() => setStep((s) => Math.max(1, s - 1))}
-                className="inline-flex items-center gap-1.5 text-xs text-[#CBB2CE] hover:text-[#FFF6F3] cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-xs text-[#C9B8B3] hover:text-[#FFF7F4] cursor-pointer"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 <span>{locale === "de" ? "Zurück" : "Back"}</span>
@@ -210,7 +210,7 @@ export function QuizFunnel() {
             ) : (
               <Link href="/" className="flex items-center gap-2">
                 <Image src="/mirrie-icon-glaze.webp" alt={BRAND_NAME} width={26} height={26} className="rounded-[8px] border border-[#FAD4C8]/40" />
-                <span className="font-editorial text-lg text-[#FFF6F3]">{BRAND_NAME}</span>
+                <span className="font-editorial text-lg text-[#FFF7F4]">{BRAND_NAME}</span>
               </Link>
             )}
             <span className="font-tabular text-xs text-[#FAD4C8]" data-testid="quiz-step-indicator">
@@ -218,7 +218,7 @@ export function QuizFunnel() {
             </span>
           </div>
 
-          <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#1C0626]/90">
+          <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#0D0709]/90">
             <motion.div
               className="h-full rounded-full"
               style={{
@@ -279,7 +279,7 @@ export function QuizFunnel() {
                   <div className="space-y-3.5">
                     <div className="border-l-2 border-[#F4AE78] bg-[#F4AE78]/[0.07] rounded-r-[14px] px-3.5 py-3 flex items-start gap-2.5">
                       <AlertTriangle className="h-4 w-4 shrink-0 text-[#F4AE78] mt-0.5" />
-                      <p className="text-xs text-[#FFF6F3]/95 leading-relaxed">
+                      <p className="text-xs text-[#FFF7F4]/95 leading-relaxed">
                         {locale === "de"
                           ? "7% Glykolsäure + 0.5% Retinol am selben Abend belasten deine Hautbarriere."
                           : "7% Glycolic Acid + 0.5% Retinol stacked in one PM session risks stinging and barrier stress."}
@@ -301,11 +301,11 @@ export function QuizFunnel() {
                   <div className="divide-y divide-[#FAD4C8]/10 text-xs">
                     <div className="py-2 flex items-center justify-between gap-2">
                       <span className="font-tabular text-[#FAD4C8]">Night 1</span>
-                      <span className="text-[#FFF6F3]">7% Glycolic Acid (Exfoliation)</span>
+                      <span className="text-[#FFF7F4]">7% Glycolic Acid (Exfoliation)</span>
                     </div>
                     <div className="py-2 flex items-center justify-between gap-2">
                       <span className="font-tabular text-[#FAD4C8]">Night 2</span>
-                      <span className="text-[#FFF6F3]">0.5% Retinol + 90s Timer</span>
+                      <span className="text-[#FFF7F4]">0.5% Retinol + 90s Timer</span>
                     </div>
                     <div className="py-2 flex items-center justify-between gap-2">
                       <span className="font-tabular text-[#B8EAD8]">Nights 3–4</span>
@@ -335,7 +335,7 @@ export function QuizFunnel() {
                 <h1 className="font-editorial text-3xl sm:text-4xl leading-[1.1]">
                   {locale === "de" ? "Welche Bereiche möchtest du ordnen?" : "Which domains should Mirrie organize?"}
                 </h1>
-                <p className="mt-2 text-sm text-[#CBB2CE]">
+                <p className="mt-2 text-sm text-[#C9B8B3]">
                   {locale === "de" ? "Mehrfachauswahl möglich." : "Select all that sit on your vanity shelf."}
                 </p>
               </div>
@@ -351,22 +351,22 @@ export function QuizFunnel() {
                       className={`w-full text-left rounded-[20px] p-4 border transition-all flex items-center gap-4 cursor-pointer ${
                         selected
                           ? "border-[#FAD4C8]/80 bg-[#E89382]/18 shadow-[0_8px_24px_rgba(232,147,130,0.18)]"
-                          : "border-[#FAD4C8]/16 bg-[#1C0626]/60 hover:border-[#FAD4C8]/40"
+                          : "border-[#FAD4C8]/16 bg-[#0D0709]/60 hover:border-[#FAD4C8]/40"
                       }`}
                     >
                       <Sculpted3DIconOrb variant={opt.orb} size={40} />
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm font-semibold text-[#FFF6F3]">
+                        <p className="text-sm font-semibold text-[#FFF7F4]">
                           {locale === "de" ? opt.labelDe : opt.labelEn}
                         </p>
-                        <p className="text-xs text-[#CBB2CE] mt-0.5">
+                        <p className="text-xs text-[#C9B8B3] mt-0.5">
                           {locale === "de" ? opt.subDe : opt.subEn}
                         </p>
                       </div>
                       <span
                         className={`h-5 w-5 rounded-full flex items-center justify-center border shrink-0 ${
                           selected
-                            ? "bg-[#E89382] border-[#FAD4C8] text-[#1C0626]"
+                            ? "bg-[#E89382] border-[#FAD4C8] text-[#0D0709]"
                             : "border-[#FAD4C8]/30"
                         }`}
                       >
@@ -410,18 +410,18 @@ export function QuizFunnel() {
                       className={`w-full text-left rounded-[18px] p-4 border transition-all flex items-center justify-between gap-3 cursor-pointer ${
                         selected
                           ? "border-[#FAD4C8]/80 bg-[#E89382]/18"
-                          : "border-[#FAD4C8]/16 bg-[#1C0626]/60 hover:border-[#FAD4C8]/40"
+                          : "border-[#FAD4C8]/16 bg-[#0D0709]/60 hover:border-[#FAD4C8]/40"
                       }`}
                     >
                       <div>
-                        <p className="text-sm font-semibold text-[#FFF6F3]">
+                        <p className="text-sm font-semibold text-[#FFF7F4]">
                           {locale === "de" ? opt.labelDe : opt.labelEn}
                         </p>
-                        <p className="text-xs text-[#CBB2CE] mt-0.5">
+                        <p className="text-xs text-[#C9B8B3] mt-0.5">
                           {locale === "de" ? opt.subDe : opt.subEn}
                         </p>
                       </div>
-                      <span className={`h-5 w-5 rounded-full flex items-center justify-center border shrink-0 ${selected ? "bg-[#E89382] border-[#FAD4C8] text-[#1C0626]" : "border-[#FAD4C8]/30"}`}>
+                      <span className={`h-5 w-5 rounded-full flex items-center justify-center border shrink-0 ${selected ? "bg-[#E89382] border-[#FAD4C8] text-[#0D0709]" : "border-[#FAD4C8]/30"}`}>
                         {selected && <Check className="h-3 w-3" />}
                       </span>
                     </button>
@@ -462,18 +462,18 @@ export function QuizFunnel() {
                       className={`w-full text-left rounded-[18px] p-4 border transition-all flex items-center justify-between gap-3 cursor-pointer ${
                         selected
                           ? "border-[#FAD4C8]/80 bg-[#E89382]/18"
-                          : "border-[#FAD4C8]/16 bg-[#1C0626]/60 hover:border-[#FAD4C8]/40"
+                          : "border-[#FAD4C8]/16 bg-[#0D0709]/60 hover:border-[#FAD4C8]/40"
                       }`}
                     >
                       <div>
-                        <p className="text-sm font-semibold text-[#FFF6F3]">
+                        <p className="text-sm font-semibold text-[#FFF7F4]">
                           {locale === "de" ? opt.labelDe : opt.labelEn}
                         </p>
-                        <p className="text-xs text-[#CBB2CE] mt-0.5">
+                        <p className="text-xs text-[#C9B8B3] mt-0.5">
                           {locale === "de" ? opt.subDe : opt.subEn}
                         </p>
                       </div>
-                      <span className={`h-5 w-5 rounded-full flex items-center justify-center border shrink-0 ${selected ? "bg-[#E89382] border-[#FAD4C8] text-[#1C0626]" : "border-[#FAD4C8]/30"}`}>
+                      <span className={`h-5 w-5 rounded-full flex items-center justify-center border shrink-0 ${selected ? "bg-[#E89382] border-[#FAD4C8] text-[#0D0709]" : "border-[#FAD4C8]/30"}`}>
                         {selected && <Check className="h-3 w-3" />}
                       </span>
                     </button>
@@ -501,7 +501,7 @@ export function QuizFunnel() {
                 <h1 className="font-editorial text-3xl sm:text-4xl leading-[1.1]">
                   {locale === "de" ? "Welche Wirkstoffe stehen bereits in deinem Bad?" : "Which actives are already sitting in your bathroom?"}
                 </h1>
-                <p className="mt-2 text-sm text-[#CBB2CE]">
+                <p className="mt-2 text-sm text-[#C9B8B3]">
                   {locale === "de" ? "Mirrie trennt Konflikte automatisch auf passende Nächte." : "Mirrie separates clashes onto alternating nights automatically."}
                 </p>
               </div>
@@ -516,8 +516,8 @@ export function QuizFunnel() {
                       onClick={() => toggleActive(a.id)}
                       className={`rounded-full px-3.5 py-2 text-xs font-medium border transition-all cursor-pointer ${
                         selected
-                          ? "border-[#FAD4C8]/85 bg-[#E89382]/22 text-[#FFF6F3]"
-                          : "border-[#FAD4C8]/18 bg-[#1C0626]/60 text-[#CBB2CE] hover:border-[#FAD4C8]/45"
+                          ? "border-[#FAD4C8]/85 bg-[#E89382]/22 text-[#FFF7F4]"
+                          : "border-[#FAD4C8]/18 bg-[#0D0709]/60 text-[#C9B8B3] hover:border-[#FAD4C8]/45"
                       }`}
                     >
                       {selected ? "✓ " : ""}
@@ -547,14 +547,14 @@ export function QuizFunnel() {
                 <h1 className="font-editorial text-3xl sm:text-4xl leading-[1.1]">
                   {locale === "de" ? "Wie viele halbvolle Flakons stehen in deinem Schrank?" : "How many half-used bottles are sitting on your vanity?"}
                 </h1>
-                <p className="mt-2 text-sm text-[#CBB2CE]">
+                <p className="mt-2 text-sm text-[#C9B8B3]">
                   {locale === "de" ? "Schiebe den Regler für deinen geschätzten Regal-Wert." : "Slide to estimate the unused product value sitting on your shelf."}
                 </p>
               </div>
 
               <FrostedIridescentCard padding="lg" className="space-y-6 text-center">
                 <div>
-                  <p className="font-tabular text-xs uppercase tracking-[0.14em] text-[#CBB2CE]">
+                  <p className="font-tabular text-xs uppercase tracking-[0.14em] text-[#C9B8B3]">
                     {locale === "de" ? "Geschätzter Regal-Wert" : "Estimated Unused Shelf Value"}
                   </p>
                   <p className="font-tabular text-5xl font-semibold text-[#FAD4C8] mt-2">
@@ -575,7 +575,7 @@ export function QuizFunnel() {
                   aria-label="Vanity shelf bottle count"
                 />
 
-                <div className="flex justify-between font-tabular text-[11px] text-[#CBB2CE]">
+                <div className="flex justify-between font-tabular text-[11px] text-[#C9B8B3]">
                   <span>2 {locale === "de" ? "Flakons" : "bottles"} (€48)</span>
                   <span>25 {locale === "de" ? "Flakons" : "bottles"} (€600)</span>
                 </div>
@@ -603,16 +603,16 @@ export function QuizFunnel() {
                 className="mx-auto h-36 w-36 rounded-full"
                 style={{
                   background:
-                    "radial-gradient(circle at 30% 25%, #FFF6F3 0%, #FAD4C8 24%, #E89382 62%, rgba(58,16,69,0.85) 100%)",
+                    "radial-gradient(circle at 30% 25%, #FFF7F4 0%, #FAD4C8 24%, #E89382 62%, rgba(31,19,22,0.85) 100%)",
                   boxShadow:
                     "0 0 60px rgba(232, 147, 130, 0.42), inset 0 2px 6px rgba(255, 246, 243, 0.85)",
                 }}
               />
               <div>
-                <h1 className="font-editorial text-3xl text-[#FFF6F3]">
+                <h1 className="font-editorial text-3xl text-[#FFF7F4]">
                   {locale === "de" ? "Stelle deinen 4-Nächte-Zyklus zusammen…" : "Assembling your 4-night glaze cycle…"}
                 </h1>
-                <p className="mt-2 text-sm text-[#CBB2CE]">
+                <p className="mt-2 text-sm text-[#C9B8B3]">
                   {locale === "de"
                     ? "Prüfe 60+ Wirkstoff-Regeln, AM SPF Hinweise & Regal-Treffer."
                     : "Checking 60+ active rules, AM SPF guardrails & vanity shelf matches."}
@@ -645,7 +645,7 @@ export function QuizFunnel() {
               <FrostedIridescentCard padding="md" className="space-y-4">
                 <div className="flex items-center justify-between border-b border-[#FAD4C8]/14 pb-3.5">
                   <div>
-                    <p className="text-xs text-[#CBB2CE]">
+                    <p className="text-xs text-[#C9B8B3]">
                       {locale === "de" ? "Geschätzter geretteter Wert" : "Rescuable Vanity Value"}
                     </p>
                     <p className="font-tabular text-2xl font-semibold text-[#FAD4C8] mt-0.5">
@@ -663,7 +663,7 @@ export function QuizFunnel() {
                       <span className="font-tabular text-[11px] text-[#FAD4C8] shrink-0">
                         {n.label}
                       </span>
-                      <span className="text-xs text-[#FFF6F3] leading-snug sm:text-right">
+                      <span className="text-xs text-[#FFF7F4] leading-snug sm:text-right">
                         {n.focus}
                       </span>
                     </div>
@@ -679,8 +679,8 @@ export function QuizFunnel() {
                 <div className="relative grid grid-cols-3 gap-3 pt-1">
                   <div className="pointer-events-none absolute top-[9px] left-4 right-4 h-px bg-[#FAD4C8]/25" />
                   <div className="relative space-y-1">
-                    <span className="block h-2.5 w-2.5 rounded-full bg-[#E89382] ring-4 ring-[#1C0626]" />
-                    <p className="font-tabular text-xs font-semibold text-[#FFF6F3] pt-1">
+                    <span className="block h-2.5 w-2.5 rounded-full bg-[#E89382] ring-4 ring-[#0D0709]" />
+                    <p className="font-tabular text-xs font-semibold text-[#FFF7F4] pt-1">
                       {locale === "de" ? "Heute" : "Today"}
                     </p>
                     <p className="text-[11px] leading-snug text-[#B8EAD8]">
@@ -688,20 +688,20 @@ export function QuizFunnel() {
                     </p>
                   </div>
                   <div className="relative space-y-1">
-                    <span className="block h-2.5 w-2.5 rounded-full bg-[#FAD4C8]/75 ring-4 ring-[#1C0626]" />
-                    <p className="font-tabular text-xs font-semibold text-[#FFF6F3] pt-1">
+                    <span className="block h-2.5 w-2.5 rounded-full bg-[#FAD4C8]/75 ring-4 ring-[#0D0709]" />
+                    <p className="font-tabular text-xs font-semibold text-[#FFF7F4] pt-1">
                       {locale === "de" ? "Tag 2" : "Day 2"}
                     </p>
-                    <p className="text-[11px] leading-snug text-[#CBB2CE]">
+                    <p className="text-[11px] leading-snug text-[#C9B8B3]">
                       {locale === "de" ? "E-Mail-Erinnerung" : "Email Reminder"}
                     </p>
                   </div>
                   <div className="relative space-y-1">
-                    <span className="block h-2.5 w-2.5 rounded-full bg-[#CBB2CE]/60 ring-4 ring-[#1C0626]" />
-                    <p className="font-tabular text-xs font-semibold text-[#FFF6F3] pt-1">
+                    <span className="block h-2.5 w-2.5 rounded-full bg-[#C9B8B3]/60 ring-4 ring-[#0D0709]" />
+                    <p className="font-tabular text-xs font-semibold text-[#FFF7F4] pt-1">
                       {locale === "de" ? "Tag 3" : "Day 3"}
                     </p>
-                    <p className="text-[11px] leading-snug text-[#CBB2CE]">
+                    <p className="text-[11px] leading-snug text-[#C9B8B3]">
                       {locale === "de" ? "Verlängerung · 2-Klick kündbar" : "Auto-renews · 2-click cancel"}
                     </p>
                   </div>
@@ -722,21 +722,21 @@ export function QuizFunnel() {
                       className={`w-full text-left rounded-[20px] p-4 border transition-all flex items-center justify-between gap-3 cursor-pointer ${
                         selected
                           ? "border-[#FAD4C8]/85 bg-[#E89382]/18 shadow-[0_10px_28px_rgba(232,147,130,0.20)]"
-                          : "border-[#FAD4C8]/16 bg-[#1C0626]/65 hover:border-[#FAD4C8]/40"
+                          : "border-[#FAD4C8]/16 bg-[#0D0709]/65 hover:border-[#FAD4C8]/40"
                       }`}
                     >
                       <div>
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="text-sm font-semibold text-[#FFF6F3]">
+                          <span className="text-sm font-semibold text-[#FFF7F4]">
                             {locale === "de" ? plan.nameDe : plan.nameEn}
                           </span>
                           {id === "annual_3999" && (
-                            <span className="rounded-full bg-[#FAD4C8] px-2 py-0.5 font-tabular text-[10px] font-semibold text-[#1C0626]">
+                            <span className="rounded-full bg-[#FAD4C8] px-2 py-0.5 font-tabular text-[10px] font-semibold text-[#0D0709]">
                               {locale === "de" ? "Bester Wert" : "Best Value"}
                             </span>
                           )}
                         </div>
-                        <p className="font-tabular text-xs text-[#CBB2CE] mt-1">
+                        <p className="font-tabular text-xs text-[#C9B8B3] mt-1">
                           {id === "annual_3999"
                             ? `€${plan.priceEur.toFixed(2)}/${locale === "de" ? "Jahr" : "yr"} · ~€${plan.weeklyEquivalentEur.toFixed(2)}/${locale === "de" ? "Wo." : "wk"}`
                             : locale === "de"
@@ -744,7 +744,7 @@ export function QuizFunnel() {
                             : `3-Day Free Trial, then €${plan.priceEur.toFixed(2)}/wk`}
                         </p>
                       </div>
-                      <span className={`h-5 w-5 rounded-full flex items-center justify-center border shrink-0 ${selected ? "bg-[#E89382] border-[#FAD4C8] text-[#1C0626]" : "border-[#FAD4C8]/30"}`}>
+                      <span className={`h-5 w-5 rounded-full flex items-center justify-center border shrink-0 ${selected ? "bg-[#E89382] border-[#FAD4C8] text-[#0D0709]" : "border-[#FAD4C8]/30"}`}>
                         {selected && <Check className="h-3 w-3" />}
                       </span>
                     </button>
@@ -755,7 +755,7 @@ export function QuizFunnel() {
               {/* Email + § 356 Abs. 5 BGB Consent + Checkout CTA */}
               <form onSubmit={handleCheckoutSubmit} className="space-y-3.5">
                 <div>
-                  <label htmlFor="checkout-email" className="block text-xs font-medium text-[#CBB2CE] mb-1.5">
+                  <label htmlFor="checkout-email" className="block text-xs font-medium text-[#C9B8B3] mb-1.5">
                     {locale === "de" ? "E-Mail für deinen iOS-Aktivierungscode" : "Email for your iOS activation code"}
                   </label>
                   <input
@@ -770,7 +770,7 @@ export function QuizFunnel() {
                   />
                 </div>
 
-                <label className="flex items-start gap-2.5 rounded-[16px] border border-[#FAD4C8]/18 bg-[#1C0626]/65 p-3.5 text-[11px] leading-relaxed text-[#CBB2CE] cursor-pointer">
+                <label className="flex items-start gap-2.5 rounded-[16px] border border-[#FAD4C8]/18 bg-[#0D0709]/65 p-3.5 text-[11px] leading-relaxed text-[#C9B8B3] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={waiverAccepted}
@@ -808,7 +808,7 @@ export function QuizFunnel() {
                   </span>
                 </SculptedPeachGlazeButton>
 
-                <div className="flex items-center justify-center gap-2 text-[11px] text-[#CBB2CE]/80">
+                <div className="flex items-center justify-center gap-2 text-[11px] text-[#C9B8B3]/80">
                   <ShieldCheck className="h-3.5 w-3.5 text-[#B8EAD8] shrink-0" />
                   <span>
                     {locale === "de"
@@ -822,11 +822,11 @@ export function QuizFunnel() {
         </AnimatePresence>
 
         {/* Quiz Footer with EN|DE Toggle */}
-        <footer className="mt-8 pt-4 border-t border-[#FAD4C8]/12 flex items-center justify-between text-[11px] text-[#CBB2CE]/75">
+        <footer className="mt-8 pt-4 border-t border-[#FAD4C8]/12 flex items-center justify-between text-[11px] text-[#C9B8B3]/75">
           <button
             type="button"
             onClick={toggleLocale}
-            className="font-tabular rounded-full border border-[#FAD4C8]/25 bg-[#1C0626]/65 px-3 py-1 text-[#FAD4C8] cursor-pointer"
+            className="font-tabular rounded-full border border-[#FAD4C8]/25 bg-[#0D0709]/65 px-3 py-1 text-[#FAD4C8] cursor-pointer"
           >
             {locale === "en" ? "EN | DE" : "DE | EN"}
           </button>

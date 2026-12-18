@@ -226,7 +226,7 @@ export function HomeShowcase() {
                   : "Turn saved beauty videos into routines you actually follow."}
               </h1>
 
-              <p className="max-w-xl text-base leading-relaxed text-[#CBB2CE] sm:text-[17px]">
+              <p className="max-w-xl text-base leading-relaxed text-[#C9B8B3] sm:text-[17px]">
                 {locale === "de"
                   ? "Teile jedes Skincare-, Hair- oder Nail-Video von TikTok, Reels oder Shorts an Mirrie. Du erhältst sofort eine klare Schrittfolge — geprüft gegen 60+ Wirkstoff-Regeln und sekundengenau getimed."
                   : "Share any skincare, hair, or nail video from TikTok, Reels, or Shorts to Mirrie. Get a clear step-by-step routine—checked against 60+ active rules and timed down to the second."}
@@ -242,14 +242,14 @@ export function HomeShowcase() {
                   href={APP_STORE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#FAD4C8]/30 bg-[#23092F]/55 px-5 py-3.5 text-sm font-medium text-[#FFF6F3] backdrop-blur-md transition-colors hover:border-[#FAD4C8]/65 hover:bg-[#3A1045]/60"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#FAD4C8]/30 bg-[#140C0E]/55 px-5 py-3.5 text-sm font-medium text-[#FFF7F4] backdrop-blur-md transition-colors hover:border-[#FAD4C8]/65 hover:bg-[#1B1013]/60"
                 >
                   <span>{locale === "de" ? "Im App Store laden" : "Download on App Store"}</span>
                   <ExternalLink className="h-3.5 w-3.5 text-[#FAD4C8]" />
                 </a>
               </div>
 
-              <div className="pt-2 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-[#CBB2CE]/90 border-t border-[#FAD4C8]/12 max-w-xl">
+              <div className="pt-2 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-[#C9B8B3]/90 border-t border-[#FAD4C8]/12 max-w-xl">
                 <span className="font-tabular text-[#FAD4C8]">€120–€350 / yr</span>
                 <span>
                   {locale === "de"
@@ -274,8 +274,8 @@ export function HomeShowcase() {
                       onClick={() => setPreviewMode(mode)}
                       className={`rounded-full px-3 py-1.5 text-xs font-medium transition-all cursor-pointer ${
                         active
-                          ? "bg-[#E89382] text-[#1C0626] font-semibold shadow-[0_6px_18px_rgba(232,147,130,0.30)]"
-                          : "text-[#CBB2CE] hover:text-[#FFF6F3] bg-[#23092F]/50 border border-[#FAD4C8]/16"
+                          ? "bg-[#E89382] text-[#0D0709] font-semibold shadow-[0_6px_18px_rgba(232,147,130,0.30)]"
+                          : "text-[#C9B8B3] hover:text-[#FFF7F4] bg-[#140C0E]/50 border border-[#FAD4C8]/16"
                       }`}
                     >
                       {locale === "de" ? item.labelDe : item.labelEn}
@@ -284,10 +284,10 @@ export function HomeShowcase() {
                 })}
               </div>
 
-              <div className="relative w-full max-w-[332px] rounded-[42px] p-[9px] bg-gradient-to-br from-[#FAD4C8]/45 via-[#3A1045]/75 to-[#1C0626]/95 shadow-[12px_28px_64px_rgba(11,1,16,0.82)]">
-                <div className="relative overflow-hidden rounded-[33px] bg-gradient-to-b from-[#300D3C] via-[#22072D] to-[#170420] px-5 pt-4 pb-6 border border-[#FAD4C8]/15">
+              <div className="relative w-full max-w-[332px] rounded-[42px] p-[9px] bg-gradient-to-br from-[#FAD4C8]/45 via-[#1B1013]/75 to-[#0D0709]/95 shadow-[12px_28px_64px_rgba(5,2,3,0.82)]">
+                <div className="relative overflow-hidden rounded-[33px] bg-gradient-to-b from-[#1F1316] via-[#160D0F] to-[#0d0709] px-5 pt-4 pb-6 border border-[#FAD4C8]/15">
                   {/* Dynamic Island */}
-                  <div className="mx-auto mb-5 flex items-center justify-between rounded-full bg-[#0E0314] px-3.5 py-1.5 border border-[#FAD4C8]/15 shadow-inner">
+                  <div className="mx-auto mb-5 flex items-center justify-between rounded-full bg-[#080405] px-3.5 py-1.5 border border-[#FAD4C8]/15 shadow-inner">
                     <span className="h-2 w-2 rounded-full bg-[#E89382] shadow-[0_0_8px_#E89382]" />
                     <span className="font-tabular text-[10px] tracking-tight text-[#FAD4C8]">
                       {locale === "de" ? activePreview.islandDe : activePreview.islandEn}
@@ -304,10 +304,10 @@ export function HomeShowcase() {
                     >
                       <div className="flex items-center justify-between pb-4 border-b border-[#FAD4C8]/12">
                         <div>
-                          <p className="font-tabular text-[10px] uppercase tracking-[0.14em] text-[#CBB2CE]">
+                          <p className="font-tabular text-[10px] uppercase tracking-[0.14em] text-[#C9B8B3]">
                             {locale === "de" ? "Aktive Session" : "Active Session"}
                           </p>
-                          <h3 className="font-editorial text-[22px] leading-snug text-[#FFF6F3] mt-0.5">
+                          <h3 className="font-editorial text-[22px] leading-snug text-[#FFF7F4] mt-0.5">
                             {locale === "de" ? activePreview.titleDe : activePreview.titleEn}
                           </h3>
                         </div>
@@ -321,19 +321,19 @@ export function HomeShowcase() {
                         {activePreview.steps.map((step, idx) => (
                           <div key={step.name} className="flex items-center justify-between gap-3 py-3.5">
                             <div className="min-w-0">
-                              <p className="text-[13px] font-medium text-[#FFF6F3] leading-snug">
+                              <p className="text-[13px] font-medium text-[#FFF7F4] leading-snug">
                                 <span className="font-tabular text-[11px] text-[#FAD4C8]/75 mr-2">0{idx + 1}</span>
                                 {step.name}
                               </p>
-                              <p className="font-tabular text-[11px] text-[#CBB2CE] mt-0.5 pl-6">
+                              <p className="font-tabular text-[11px] text-[#C9B8B3] mt-0.5 pl-6">
                                 {step.conc} · {step.dose}
                               </p>
                             </div>
                             <span
                               className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border ${
                                 step.done
-                                  ? "border-[#FAD4C8] bg-[#E89382] text-[#1C0626]"
-                                  : "border-[#FAD4C8]/25 text-[#CBB2CE]/60"
+                                  ? "border-[#FAD4C8] bg-[#E89382] text-[#0D0709]"
+                                  : "border-[#FAD4C8]/25 text-[#C9B8B3]/60"
                               }`}
                             >
                               {step.done ? <Check className="h-3.5 w-3.5" /> : <Clock className="h-3 w-3" />}
@@ -371,7 +371,7 @@ export function HomeShowcase() {
                   : "Break down any TikTok, Reel, or INCI list"}
               </h2>
             </div>
-            <p className="max-w-sm text-sm leading-relaxed text-[#CBB2CE]">
+            <p className="max-w-sm text-sm leading-relaxed text-[#C9B8B3]">
               {locale === "de"
                 ? "Dieselbe deterministische Engine wie in Mirrie auf iOS — direkt im Browser testbar."
                 : "The exact deterministic engine running inside Mirrie on iOS, testable right here."}
@@ -391,8 +391,8 @@ export function HomeShowcase() {
                     onClick={() => handlePresetClick(preset)}
                     className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-all cursor-pointer ${
                       selected
-                        ? "bg-[#E89382]/22 border border-[#FAD4C8]/70 text-[#FFF6F3]"
-                        : "border border-[#FAD4C8]/18 bg-[#1C0626]/55 text-[#CBB2CE] hover:border-[#FAD4C8]/45 hover:text-[#FFF6F3]"
+                        ? "bg-[#E89382]/22 border border-[#FAD4C8]/70 text-[#FFF7F4]"
+                        : "border border-[#FAD4C8]/18 bg-[#0D0709]/55 text-[#C9B8B3] hover:border-[#FAD4C8]/45 hover:text-[#FFF7F4]"
                     }`}
                   >
                     {locale === "de" ? preset.labelDe : preset.labelEn}
@@ -436,7 +436,7 @@ export function HomeShowcase() {
                   <p className="font-tabular text-[11px] uppercase tracking-[0.14em] text-[#FAD4C8]/85">
                     {routine.domain.toUpperCase()} · {routine.steps.length} {locale === "de" ? "Schritte" : "Steps"} · {routine.shelfMatchCount} {locale === "de" ? "im Regal" : "Shelf Matches"}
                   </p>
-                  <h3 className="font-editorial text-2xl sm:text-3xl text-[#FFF6F3] mt-1">
+                  <h3 className="font-editorial text-2xl sm:text-3xl text-[#FFF7F4] mt-1">
                     {routine.title}
                   </h3>
                 </div>
@@ -473,7 +473,7 @@ export function HomeShowcase() {
                         <AlertTriangle className="h-4 w-4 shrink-0" />
                         <span>{conflict.title}</span>
                       </div>
-                      <p className="mt-1 text-xs leading-relaxed text-[#FFF6F3]/90">{conflict.detail}</p>
+                      <p className="mt-1 text-xs leading-relaxed text-[#FFF7F4]/90">{conflict.detail}</p>
                       <p className="mt-1.5 text-xs text-[#FAD4C8]">→ {conflict.fixSummary}</p>
                     </div>
                   ))}
@@ -502,8 +502,8 @@ export function HomeShowcase() {
                       <p className="font-tabular text-[11px] uppercase tracking-[0.12em] text-[#FAD4C8]">
                         {night.label}
                       </p>
-                      <p className="text-sm font-medium text-[#FFF6F3] leading-snug">{night.focus}</p>
-                      <ul className="space-y-1 text-xs text-[#CBB2CE] pt-1">
+                      <p className="text-sm font-medium text-[#FFF7F4] leading-snug">{night.focus}</p>
+                      <ul className="space-y-1 text-xs text-[#C9B8B3] pt-1">
                         {night.steps.map((s) => (
                           <li key={s}>· {s}</li>
                         ))}
@@ -520,14 +520,14 @@ export function HomeShowcase() {
                           <span className="font-tabular text-[11px] tracking-[0.12em] text-[#FAD4C8]/85">
                             STEP 0{step.order}
                           </span>
-                          <span className="font-tabular text-[11px] text-[#CBB2CE]">
+                          <span className="font-tabular text-[11px] text-[#C9B8B3]">
                             {step.timerLabel}
                           </span>
                         </div>
-                        <h4 className="mt-1 text-[15px] font-semibold text-[#FFF6F3]">{step.name}</h4>
-                        <p className="mt-1 text-xs leading-relaxed text-[#CBB2CE]">{step.notes}</p>
+                        <h4 className="mt-1 text-[15px] font-semibold text-[#FFF7F4]">{step.name}</h4>
+                        <p className="mt-1 text-xs leading-relaxed text-[#C9B8B3]">{step.notes}</p>
                       </div>
-                      <div className="flex items-center justify-between pt-1 font-tabular text-[11px] text-[#CBB2CE]/80">
+                      <div className="flex items-center justify-between pt-1 font-tabular text-[11px] text-[#C9B8B3]/80">
                         <span>{step.dosage}{step.concentration ? ` · ${step.concentration}` : ""}</span>
                         {step.shelfMatched && (
                           <span className="text-[#B8EAD8]">
@@ -540,7 +540,7 @@ export function HomeShowcase() {
                 </div>
               )}
 
-              <p className="text-[11px] text-[#CBB2CE]/70">{routine.cosmeticDisclaimer}</p>
+              <p className="text-[11px] text-[#C9B8B3]/70">{routine.cosmeticDisclaimer}</p>
             </div>
           </FrostedIridescentCard>
         </section>
@@ -561,7 +561,7 @@ export function HomeShowcase() {
           <FrostedIridescentCard padding="lg" className="space-y-6">
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="active-a" className="block text-xs font-medium text-[#CBB2CE] mb-2">
+                <label htmlFor="active-a" className="block text-xs font-medium text-[#C9B8B3] mb-2">
                   {locale === "de" ? "Wirkstoff A" : "Active A"}
                 </label>
                 <select
@@ -579,7 +579,7 @@ export function HomeShowcase() {
               </div>
 
               <div>
-                <label htmlFor="active-b" className="block text-xs font-medium text-[#CBB2CE] mb-2">
+                <label htmlFor="active-b" className="block text-xs font-medium text-[#C9B8B3] mb-2">
                   {locale === "de" ? "Wirkstoff B" : "Active B"}
                 </label>
                 <select
@@ -614,17 +614,17 @@ export function HomeShowcase() {
 
                 <Link
                   href={`/pair/${pairSlug}`}
-                  className="font-tabular text-xs text-[#FAD4C8] hover:text-[#FFF6F3] transition-colors inline-flex items-center gap-1"
+                  className="font-tabular text-xs text-[#FAD4C8] hover:text-[#FFF7F4] transition-colors inline-flex items-center gap-1"
                 >
                   <span>{locale === "de" ? "Vollständigen Layering-Guide öffnen" : "Inspect full layering guide"}</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
 
-              <h3 className="font-editorial text-2xl sm:text-3xl text-[#FFF6F3]">
+              <h3 className="font-editorial text-2xl sm:text-3xl text-[#FFF7F4]">
                 {locale === "de" ? pairVerdict.titleDe : pairVerdict.titleEn}
               </h3>
-              <p className="text-sm leading-relaxed text-[#CBB2CE] max-w-3xl">
+              <p className="text-sm leading-relaxed text-[#C9B8B3] max-w-3xl">
                 {locale === "de" ? pairVerdict.reasonDe : pairVerdict.reasonEn}
               </p>
               <p className="text-xs text-[#FAD4C8] flex items-center gap-2 pt-1">
@@ -656,10 +656,10 @@ export function HomeShowcase() {
                 <span className="font-tabular text-xs text-[#FAD4C8]/75">01</span>
               </div>
               <div className="space-y-2.5">
-                <h3 className="font-editorial text-3xl text-[#FFF6F3]">
+                <h3 className="font-editorial text-3xl text-[#FFF7F4]">
                   {locale === "de" ? "1-Tap TikTok Share Sheet" : "1-Tap Share Sheet Import"}
                 </h3>
-                <p className="text-sm leading-relaxed text-[#CBB2CE]">
+                <p className="text-sm leading-relaxed text-[#C9B8B3]">
                   {locale === "de"
                     ? "Tippe in TikTok, Reels oder Shorts auf Teilen → Mirrie. Über die gemeinsame App Group landet jeder Schritt sofort in deinem Routine-Deck."
                     : "Tap Share → Mirrie inside TikTok, Reels, or Shorts. Shared App Group storage lands every extracted step directly inside your iOS routine deck."}
@@ -679,12 +679,12 @@ export function HomeShowcase() {
                 </div>
                 <div className="space-y-2 flex-1">
                   <div className="flex items-center justify-between gap-2">
-                    <h3 className="font-editorial text-2xl sm:text-3xl text-[#FFF6F3]">
+                    <h3 className="font-editorial text-2xl sm:text-3xl text-[#FFF7F4]">
                       {locale === "de" ? "Dynamic Island & Lock Screen Timer" : "Dynamic Island & Lock Screen Timers"}
                     </h3>
                     <span className="font-tabular text-xs text-[#FAD4C8]/75">02</span>
                   </div>
-                  <p className="text-sm leading-relaxed text-[#CBB2CE]">
+                  <p className="text-sm leading-relaxed text-[#C9B8B3]">
                     {locale === "de"
                       ? "Live Activities zählen Retinal-Einziehzeiten (90s), Bond-Masken (4m) und BIAB 10s-Flash / 60s-LED-Cures freihändig herunter."
                       : "Live Activities count down Retinal dry-downs (90s), hair bond masks (4m), and BIAB 10s flash / 60s full LED cures completely hands-free."}
@@ -698,12 +698,12 @@ export function HomeShowcase() {
                 </div>
                 <div className="space-y-2 flex-1">
                   <div className="flex items-center justify-between gap-2">
-                    <h3 className="font-editorial text-2xl sm:text-3xl text-[#FFF6F3]">
+                    <h3 className="font-editorial text-2xl sm:text-3xl text-[#FFF7F4]">
                       {locale === "de" ? "Vanity Shelf & PAO-Verfallsringe" : "Vanity Shelf & PAO Expiry Rings"}
                     </h3>
                     <span className="font-tabular text-xs text-[#FAD4C8]/75">03</span>
                   </div>
-                  <p className="text-sm leading-relaxed text-[#CBB2CE]">
+                  <p className="text-sm leading-relaxed text-[#C9B8B3]">
                     {locale === "de"
                       ? "Verfolge 6M/12M Period-After-Opening Ringe und gleiche neue Video-Routinen mit Produkten ab, die bereits bei dir stehen."
                       : "Track 6M and 12M Period-After-Opening rings and automatically match viral videos against bottles you already own—rescuing €120–€350 every year."}
@@ -719,7 +719,7 @@ export function HomeShowcase() {
           <div className="grid gap-10 lg:grid-cols-12">
             <div className="lg:col-span-4 space-y-2">
               <p className="font-tabular text-xs uppercase tracking-[0.14em] text-[#FAD4C8]/85">FAQ</p>
-              <h2 className="font-editorial text-3xl sm:text-4xl text-[#FFF6F3]">
+              <h2 className="font-editorial text-3xl sm:text-4xl text-[#FFF7F4]">
                 {locale === "de" ? "Häufige Fragen" : "Common Questions"}
               </h2>
             </div>
@@ -731,7 +731,7 @@ export function HomeShowcase() {
                     ? "Wie aktiviert mein Web-Abo die iOS-App?"
                     : "How does my Web subscription activate the iOS app?"}
                 </h3>
-                <p className="text-sm leading-relaxed text-[#CBB2CE]">
+                <p className="text-sm leading-relaxed text-[#C9B8B3]">
                   {locale === "de"
                     ? "Direkt nach dem Checkout erhältst du einen 1-Tap Universal Link und einen 6-stelligen Kopplungscode (z. B. M7K-9P2), der über RevenueCat sofort Pro aktiviert."
                     : "Immediately after checkout you receive a 1-tap Universal Link plus a 6-character pairing code (e.g. M7K-9P2) synced to RevenueCat for instant Pro access."}
@@ -743,7 +743,7 @@ export function HomeShowcase() {
                     ? "Kann ich mein Abo jederzeit online kündigen?"
                     : "Can I cancel online in 2 clicks?"}
                 </h3>
-                <p className="text-sm leading-relaxed text-[#CBB2CE]">
+                <p className="text-sm leading-relaxed text-[#C9B8B3]">
                   {locale === "de"
                     ? "Ja. Über unseren gesetzlichen § 312k BGB Kündigungs-Flow unter /cancel kannst du dein Abo jederzeit in zwei Klicks beenden."
                     : "Yes. Our § 312k BGB cancellation flow at /cancel lets you look up and cancel any web subscription in two clicks."}
@@ -757,12 +757,12 @@ export function HomeShowcase() {
             className="flex flex-col sm:flex-row sm:items-center justify-between gap-6"
           >
             <div className="space-y-1.5">
-              <h2 className="font-editorial text-3xl sm:text-4xl text-[#FFF6F3]">
+              <h2 className="font-editorial text-3xl sm:text-4xl text-[#FFF7F4]">
                 {locale === "de"
                   ? "Bereit für deinen konfliktfreien 4-Nächte-Zyklus?"
                   : "Ready for a calmer, conflict-free 4-night cycle?"}
               </h2>
-              <p className="text-sm text-[#CBB2CE]">
+              <p className="text-sm text-[#C9B8B3]">
                 {locale === "de"
                   ? "Dauert 45 Sekunden — abgestimmt auf deine vorhandenen Produkte."
                   : "Takes 45 seconds — calibrated around the bottles already on your shelf."}

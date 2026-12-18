@@ -66,7 +66,7 @@ export default async function PairDetailPage({
       <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-10 sm:px-6 space-y-10">
         <Link
           href="/pair"
-          className="inline-flex items-center gap-1.5 text-xs text-[#CBB2CE] hover:text-[#FAD4C8] transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs text-[#C9B8B3] hover:text-[#FAD4C8] transition-colors"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>All Active Pairings</span>
@@ -87,7 +87,7 @@ export default async function PairDetailPage({
               {isClash ? <AlertTriangle className="h-3.5 w-3.5" /> : <ShieldCheck className="h-3.5 w-3.5" />}
               <span>{interaction.severity}</span>
             </span>
-            <span className="font-tabular text-xs text-[#CBB2CE]">
+            <span className="font-tabular text-xs text-[#C9B8B3]">
               {activeA.typicalConcentration} · {activeB.typicalConcentration}
             </span>
           </div>
@@ -100,7 +100,7 @@ export default async function PairDetailPage({
             <p className="font-tabular text-[11px] uppercase tracking-[0.14em] text-[#FAD4C8]/85">
               Cosmetic Verdict
             </p>
-            <p className="text-sm sm:text-base leading-relaxed text-[#FFF6F3]">
+            <p className="text-sm sm:text-base leading-relaxed text-[#FFF7F4]">
               {data.answerFirstVerdictEn}
             </p>
           </div>
@@ -112,7 +112,7 @@ export default async function PairDetailPage({
             <p className="font-tabular text-[11px] uppercase tracking-[0.14em] text-[#FAD4C8]/85">
               Formulation &amp; Timing
             </p>
-            <h2 className="font-editorial text-3xl text-[#FFF6F3]">
+            <h2 className="font-editorial text-3xl text-[#FFF7F4]">
               Layering Specification
             </h2>
           </div>
@@ -120,7 +120,7 @@ export default async function PairDetailPage({
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-sm">
               <thead className="hidden sm:table-header-group">
-                <tr className="border-b border-[#FAD4C8]/18 font-tabular text-[11px] uppercase tracking-[0.14em] text-[#CBB2CE]">
+                <tr className="border-b border-[#FAD4C8]/18 font-tabular text-[11px] uppercase tracking-[0.14em] text-[#C9B8B3]">
                   <th className="py-3 pr-4 font-medium">Attribute</th>
                   <th className="py-3 font-medium">Cosmetic Layering Guidance</th>
                 </tr>
@@ -131,7 +131,7 @@ export default async function PairDetailPage({
                     <td className="block sm:table-cell sm:py-3.5 sm:pr-6 sm:w-[38%] font-medium text-[#FAD4C8] align-top">
                       {row.attributeEn}
                     </td>
-                    <td className="block sm:table-cell pt-1 sm:py-3.5 text-[#FFF6F3]/90 leading-relaxed">
+                    <td className="block sm:table-cell pt-1 sm:py-3.5 text-[#FFF7F4]/90 leading-relaxed">
                       {row.valueEn}
                     </td>
                   </tr>
@@ -139,7 +139,7 @@ export default async function PairDetailPage({
               </tbody>
             </table>
           </div>
-          <p className="text-[11px] text-[#CBB2CE]/75 pt-1">{COSMETIC_DISCLAIMER_EN}</p>
+          <p className="text-[11px] text-[#C9B8B3]/75 pt-1">{COSMETIC_DISCLAIMER_EN}</p>
         </FrostedIridescentCard>
 
         {/* Inline Non-Overlapping Action Bar launching /start pre-loaded with these two actives */}
@@ -148,10 +148,10 @@ export default async function PairDetailPage({
           className="flex flex-col sm:flex-row sm:items-center justify-between gap-4"
         >
           <div className="space-y-0.5">
-            <p className="text-sm font-medium text-[#FFF6F3]">
+            <p className="text-sm font-medium text-[#FFF7F4]">
               Auto-schedule <span className="text-[#FAD4C8]">{activeA.nameEn}</span> &amp; <span className="text-[#FAD4C8]">{activeB.nameEn}</span>
             </p>
-            <p className="text-xs text-[#CBB2CE]">
+            <p className="text-xs text-[#C9B8B3]">
               Pre-load both actives into your personalized 4-night skin-cycling calendar.
             </p>
           </div>
@@ -167,12 +167,12 @@ export default async function PairDetailPage({
 
         {/* Open Editorial FAQ — zero nested boxes */}
         <section className="space-y-5 pt-2">
-          <h2 className="font-editorial text-3xl text-[#FFF6F3]">Frequently Asked Questions</h2>
+          <h2 className="font-editorial text-3xl text-[#FFF7F4]">Frequently Asked Questions</h2>
           <div className="divide-y divide-[#FAD4C8]/12 border-t border-b border-[#FAD4C8]/12">
             {data.faqs.map((faq) => (
               <div key={faq.qEn} className="py-5 space-y-1.5">
                 <h3 className="text-sm font-semibold text-[#FAD4C8]">{faq.qEn}</h3>
-                <p className="text-sm leading-relaxed text-[#CBB2CE]">{faq.aEn}</p>
+                <p className="text-sm leading-relaxed text-[#C9B8B3]">{faq.aEn}</p>
               </div>
             ))}
           </div>

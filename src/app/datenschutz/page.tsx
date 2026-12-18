@@ -24,7 +24,7 @@ export default function DatenschutzPage() {
           <h1 className="font-editorial text-4xl sm:text-5xl">Datenschutzerklärung</h1>
         </div>
 
-        <FrostedIridescentCard padding="lg" className="divide-y divide-[#FAD4C8]/12 text-sm leading-relaxed text-[#CBB2CE]">
+        <FrostedIridescentCard padding="lg" className="divide-y divide-[#FAD4C8]/12 text-sm leading-relaxed text-[#C9B8B3]">
           <section className="pb-5 space-y-1.5">
             <h2 className="text-base font-semibold text-[#FAD4C8]">1. Verantwortlicher (Art. 4 Abs. 7 DSGVO)</h2>
             <p>Surface Studio GmbH (in Gründung), Torstraße 112, 10119 Berlin, Germany · Kontakt: legal@mirrie.app</p>
@@ -33,14 +33,14 @@ export default function DatenschutzPage() {
           <section className="py-5 space-y-1.5">
             <h2 className="text-base font-semibold text-[#FAD4C8]">2. Verarbeitung von Quiz- &amp; Routinedaten</h2>
             <p>
-              Deine Angaben aus dem Routine-Quiz (Domains, Kosmetik-Wirkstoffe, Regal-Umfang) sowie extrahierte Videolinks werden ausschließlich zur Berechnung deines persönlichen Mirrie-Zeitplans und zur Freischaltung der iOS-App (App Group <span className="font-tabular text-[#FFF6F3]">group.studio.surface.mirrie</span>) gemäß Art. 6 Abs. 1 lit. b DSGVO verarbeitet.
+              Deine Angaben aus dem Routine-Quiz (Domains, Kosmetik-Wirkstoffe, Regal-Umfang) sowie extrahierte Videolinks werden ausschließlich zur Berechnung deines persönlichen Mirrie-Zeitplans und zur Freischaltung der iOS-App (App Group <span className="font-tabular text-[#FFF7F4]">group.studio.surface.mirrie</span>) gemäß Art. 6 Abs. 1 lit. b DSGVO verarbeitet.
             </p>
           </section>
 
           <section className="py-5 space-y-1.5">
             <h2 className="text-base font-semibold text-[#FAD4C8]">3. Zahlungsabwicklung &amp; iOS-Synchronisation</h2>
             <p>
-              Web-Abonnements werden über Stripe verarbeitet und mittels anonymer App-User-ID (<span className="font-tabular text-[#FFF6F3]">mir_rc_...</span>) sowie eines 6-stelligen Kopplungscodes mit RevenueCat synchronisiert.
+              Web-Abonnements werden über Stripe verarbeitet und mittels anonymer App-User-ID (<span className="font-tabular text-[#FFF7F4]">mir_rc_...</span>) sowie eines 6-stelligen Kopplungscodes mit RevenueCat synchronisiert.
             </p>
           </section>
 

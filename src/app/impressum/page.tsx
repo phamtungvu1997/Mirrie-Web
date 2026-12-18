@@ -24,7 +24,7 @@ export default function ImpressumPage() {
           <h1 className="font-editorial text-4xl sm:text-5xl">Impressum</h1>
         </div>
 
-        <FrostedIridescentCard padding="lg" className="divide-y divide-[#FAD4C8]/12 text-sm leading-relaxed text-[#CBB2CE]">
+        <FrostedIridescentCard padding="lg" className="divide-y divide-[#FAD4C8]/12 text-sm leading-relaxed text-[#C9B8B3]">
           <section className="pb-5 space-y-1">
             <h2 className="text-base font-semibold text-[#FAD4C8]">Angaben gemäß § 5 DDG</h2>
             <p>Surface Studio GmbH (in Gründung)</p>
