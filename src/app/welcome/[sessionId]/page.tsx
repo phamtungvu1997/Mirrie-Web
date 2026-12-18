@@ -33,7 +33,7 @@ export default async function WelcomeSessionPage({
     qrDataUrl = await QRCode.toDataURL(APP_STORE_URL, {
       margin: 1,
       width: 160,
-      color: { dark: "#FAD4C8", light: "#0D0709" },
+      color: { dark: "#18181D", light: "#FFFFFF" },
     });
   } catch {
     qrDataUrl = "";

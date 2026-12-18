@@ -5,15 +5,15 @@ import { BRAND_NAME } from "@/config/brand";
 
 export const metadata: Metadata = {
   title: `Build Your Routine · ${BRAND_NAME}`,
-  description: "45-second personalized skincare, hair wash-day, and nail routine builder in Peach Glaze 3D.",
+  description: "45-second personalized skincare, hair wash-day, and nail routine builder.",
 };
 
 export default function StartPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen flex items-center justify-center bg-[#0D0709] text-[#FAD4C8] font-tabular text-sm">
-          Loading Mirrie Studio…
+        <div className="min-h-screen flex items-center justify-center bg-[#F7F7FA] text-[#6E6E7C] font-tabular text-sm">
+          Preparing your routine…
         </div>
       }
     >

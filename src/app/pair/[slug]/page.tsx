@@ -3,9 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowLeft, ArrowRight, ShieldCheck, AlertTriangle } from "lucide-react";
-import { VelvetStudioShaderCanvas } from "@/components/peach-glaze/VelvetStudioShaderCanvas";
-import { FrostedIridescentCard } from "@/components/peach-glaze/FrostedIridescentCard";
-import { SculptedPeachGlazeButton } from "@/components/peach-glaze/SculptedPeachGlazeButton";
+import { MorningAuraCanvas } from "@/components/lovi/MorningAuraCanvas";
+import { LoviCard } from "@/components/lovi/LoviCard";
+import { LoviPrimaryButton } from "@/components/lovi/LoviPrimaryButton";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import {
@@ -52,7 +52,7 @@ export default async function PairDetailPage({
 
   return (
     <div className="relative min-h-screen flex flex-col">
-      <VelvetStudioShaderCanvas keyLightWarmth={isClash ? 0.35 : 0.65} />
+      <MorningAuraCanvas warmth={isClash ? 0.45 : 0.72} />
       <Navbar />
 
       {jsonLdBlocks.map((schemaObj, index) => (
@@ -63,75 +63,70 @@ export default async function PairDetailPage({
         />
       ))}
 
-      <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-10 sm:px-6 space-y-10">
+      <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-10 sm:px-6 space-y-8">
         <Link
           href="/pair"
-          className="inline-flex items-center gap-1.5 text-xs text-[#C9B8B3] hover:text-[#FAD4C8] transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#6E6E7C] hover:text-[#18181D] transition-colors"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>All Active Pairings</span>
         </Link>
 
-        {/* Verdict Card — single frosted frame, hairline divider, zero nested box */}
-        <FrostedIridescentCard padding="lg" className="space-y-5">
+        {/* Answer-First Verdict Card */}
+        <LoviCard padding="lg" className="space-y-5">
           <div className="flex flex-wrap items-center gap-3">
             <span
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-tabular text-xs font-semibold uppercase tracking-wider ${
+              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-tabular text-xs font-semibold ${
                 isClash
-                  ? "border-[#F4AE78]/55 bg-[#F4AE78]/14 text-[#F4AE78]"
+                  ? "bg-[#FFF0EE] text-[#D96052]"
                   : isCaution
-                  ? "border-[#FAD4C8]/45 bg-[#E89382]/14 text-[#FAD4C8]"
-                  : "border-[#B8EAD8]/50 bg-[#B8EAD8]/12 text-[#B8EAD8]"
+                  ? "bg-[#FBF2E0] text-[#9A6218]"
+                  : "bg-[#ECF9F1] text-[#3FA66C]"
               }`}
             >
               {isClash ? <AlertTriangle className="h-3.5 w-3.5" /> : <ShieldCheck className="h-3.5 w-3.5" />}
-              <span>{interaction.severity}</span>
+              <span>
+                {isClash ? "Separate nights" : isCaution ? "Space out" : "Calm match"}
+              </span>
             </span>
-            <span className="font-tabular text-xs text-[#C9B8B3]">
+            <span className="font-tabular text-xs text-[#6E6E7C]">
               {activeA.typicalConcentration} · {activeB.typicalConcentration}
             </span>
           </div>
 
-          <h1 className="font-editorial text-4xl sm:text-5xl leading-[1.06]">
+          <h1 className="font-editorial text-4xl sm:text-5xl leading-[1.08] text-[#18181D]">
             {activeA.nameEn} + {activeB.nameEn}
           </h1>
 
-          <div className="border-t border-[#FAD4C8]/14 pt-5 space-y-1.5">
-            <p className="font-tabular text-[11px] uppercase tracking-[0.14em] text-[#FAD4C8]/85">
-              Cosmetic Verdict
-            </p>
-            <p className="text-sm sm:text-base leading-relaxed text-[#FFF7F4]">
+          <div className="rounded-[20px] bg-[#F3F3F7] p-5 space-y-1.5">
+            <p className="text-xs font-semibold text-[#5965E8]">Quick Verdict</p>
+            <p className="text-sm sm:text-base leading-relaxed text-[#18181D]">
               {data.answerFirstVerdictEn}
             </p>
           </div>
-        </FrostedIridescentCard>
+        </LoviCard>
 
         {/* Machine-Readable Layering Specification Table */}
-        <FrostedIridescentCard padding="lg" className="space-y-5">
-          <div className="space-y-1">
-            <p className="font-tabular text-[11px] uppercase tracking-[0.14em] text-[#FAD4C8]/85">
-              Formulation &amp; Timing
-            </p>
-            <h2 className="font-editorial text-3xl text-[#FFF7F4]">
-              Layering Specification
-            </h2>
-          </div>
+        <LoviCard padding="lg" className="space-y-5">
+          <h2 className="font-editorial text-2xl sm:text-3xl text-[#18181D]">
+            Layering specification
+          </h2>
 
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-sm">
               <thead className="hidden sm:table-header-group">
-                <tr className="border-b border-[#FAD4C8]/18 font-tabular text-[11px] uppercase tracking-[0.14em] text-[#C9B8B3]">
+                <tr className="border-b border-[#18181D]/[0.08] text-xs font-medium text-[#6E6E7C]">
                   <th className="py-3 pr-4 font-medium">Attribute</th>
-                  <th className="py-3 font-medium">Cosmetic Layering Guidance</th>
+                  <th className="py-3 font-medium">Cosmetic layering guidance</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#FAD4C8]/10">
+              <tbody className="divide-y divide-[#18181D]/[0.07]">
                 {data.eavRows.map((row) => (
                   <tr key={row.attributeEn} className="block sm:table-row py-3.5 sm:py-0">
-                    <td className="block sm:table-cell sm:py-3.5 sm:pr-6 sm:w-[38%] font-medium text-[#FAD4C8] align-top">
+                    <td className="block sm:table-cell sm:py-3.5 sm:pr-6 sm:w-[38%] font-semibold text-[#18181D] align-top">
                       {row.attributeEn}
                     </td>
-                    <td className="block sm:table-cell pt-1 sm:py-3.5 text-[#FFF7F4]/90 leading-relaxed">
+                    <td className="block sm:table-cell pt-1 sm:py-3.5 text-[#6E6E7C] leading-relaxed">
                       {row.valueEn}
                     </td>
                   </tr>
@@ -139,40 +134,42 @@ export default async function PairDetailPage({
               </tbody>
             </table>
           </div>
-          <p className="text-[11px] text-[#C9B8B3]/75 pt-1">{COSMETIC_DISCLAIMER_EN}</p>
-        </FrostedIridescentCard>
+          <p className="text-xs text-[#8D8D9B] pt-1">{COSMETIC_DISCLAIMER_EN}</p>
+        </LoviCard>
 
-        {/* Inline Non-Overlapping Action Bar launching /start pre-loaded with these two actives */}
-        <FrostedIridescentCard
+        {/* Inline Action Bar (Zero Floating Overlap) */}
+        <LoviCard
           padding="md"
           className="flex flex-col sm:flex-row sm:items-center justify-between gap-4"
         >
           <div className="space-y-0.5">
-            <p className="text-sm font-medium text-[#FFF7F4]">
-              Auto-schedule <span className="text-[#FAD4C8]">{activeA.nameEn}</span> &amp; <span className="text-[#FAD4C8]">{activeB.nameEn}</span>
+            <p className="text-sm font-semibold text-[#18181D]">
+              Schedule {activeA.nameEn} &amp; {activeB.nameEn} automatically
             </p>
-            <p className="text-xs text-[#C9B8B3]">
-              Pre-load both actives into your personalized 4-night skin-cycling calendar.
+            <p className="text-xs text-[#6E6E7C]">
+              Pre-load both actives into your personalized 4-night routine calendar.
             </p>
           </div>
-          <SculptedPeachGlazeButton
+          <LoviPrimaryButton
             href={`/start?actives=${encodeURIComponent(`${activeA.id},${activeB.id}`)}`}
             size="md"
             className="shrink-0"
           >
             <span>Build Cycle</span>
             <ArrowRight className="h-4 w-4" />
-          </SculptedPeachGlazeButton>
-        </FrostedIridescentCard>
+          </LoviPrimaryButton>
+        </LoviCard>
 
-        {/* Open Editorial FAQ — zero nested boxes */}
-        <section className="space-y-5 pt-2">
-          <h2 className="font-editorial text-3xl text-[#FFF7F4]">Frequently Asked Questions</h2>
-          <div className="divide-y divide-[#FAD4C8]/12 border-t border-b border-[#FAD4C8]/12">
+        {/* Calm Editorial FAQ */}
+        <section className="space-y-4 pt-2">
+          <h2 className="font-editorial text-2xl sm:text-3xl text-[#18181D]">
+            Frequently asked questions
+          </h2>
+          <div className="divide-y divide-[#18181D]/[0.08] border-t border-b border-[#18181D]/[0.08]">
             {data.faqs.map((faq) => (
               <div key={faq.qEn} className="py-5 space-y-1.5">
-                <h3 className="text-sm font-semibold text-[#FAD4C8]">{faq.qEn}</h3>
-                <p className="text-sm leading-relaxed text-[#C9B8B3]">{faq.aEn}</p>
+                <h3 className="text-sm font-semibold text-[#18181D]">{faq.qEn}</h3>
+                <p className="text-sm leading-relaxed text-[#6E6E7C]">{faq.aEn}</p>
               </div>
             ))}
           </div>

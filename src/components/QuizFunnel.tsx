@@ -5,32 +5,110 @@ import Link from "next/link";
 import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import { motion, AnimatePresence } from "motion/react";
-import { ArrowLeft, ArrowRight, Check, AlertTriangle, ShieldCheck, Lock, RefreshCw } from "lucide-react";
-import { VelvetStudioShaderCanvas } from "@/components/peach-glaze/VelvetStudioShaderCanvas";
-import { FrostedIridescentCard } from "@/components/peach-glaze/FrostedIridescentCard";
-import { SculptedPeachGlazeButton } from "@/components/peach-glaze/SculptedPeachGlazeButton";
-import { Sculpted3DIconOrb, type OrbVariant } from "@/components/peach-glaze/Sculpted3DIconOrb";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  AlertTriangle,
+  ShieldCheck,
+  Lock,
+  RefreshCw,
+  Droplets,
+  Wind,
+  Hand,
+} from "lucide-react";
+import { MorningAuraCanvas } from "@/components/lovi/MorningAuraCanvas";
+import { MirriePearlOrb } from "@/components/lovi/MirriePearlOrb";
+import { LoviCard } from "@/components/lovi/LoviCard";
+import { LoviPrimaryButton } from "@/components/lovi/LoviPrimaryButton";
+import { SlideToCommit } from "@/components/lovi/SlideToCommit";
 import { useI18n } from "@/lib/i18n";
 import { BRAND_NAME, PLANS, type PlanId } from "@/config/brand";
 import { buildFourNightCycle, type BeautyDomain, type NightCyclePlan } from "@/lib/routine-and-ingredient-engine";
 
-const DOMAIN_OPTIONS: { id: BeautyDomain; orb: OrbVariant; labelEn: string; labelDe: string; subEn: string; subDe: string }[] = [
-  { id: "skincare", orb: "droplet", labelEn: "Skincare Cycling", labelDe: "Skincare-Cycling", subEn: "AM/PM actives, clash checks & SPF", subDe: "AM/PM Wirkstoffe, Konflikt-Check & SPF" },
-  { id: "hair", orb: "hair-wave", labelEn: "Hair Wash-Day", labelDe: "Hair Wash-Day", subEn: "Scalp oils, bond masks & heat timers", subDe: "Kopfhaut-Öle, Bond-Masken & Timer" },
-  { id: "nails", orb: "nail-dome", labelEn: "At-Home Nails", labelDe: "At-Home Nägel", subEn: "BIAB apex prep & 10s/60s LED cures", subDe: "BIAB Apex-Prep & 10s/60s LED-Cures" },
+const DOMAIN_OPTIONS: {
+  id: BeautyDomain;
+  labelEn: string;
+  labelDe: string;
+  subEn: string;
+  subDe: string;
+}[] = [
+  {
+    id: "skincare",
+    labelEn: "Skincare Cycling",
+    labelDe: "Skincare-Cycling",
+    subEn: "AM/PM actives, conflict checks & SPF",
+    subDe: "AM/PM Wirkstoffe, Konflikt-Check & SPF",
+  },
+  {
+    id: "hair",
+    labelEn: "Hair Wash-Day",
+    labelDe: "Hair Wash-Day",
+    subEn: "Scalp oils, bond masks & wait timers",
+    subDe: "Kopfhaut-Öle, Bond-Masken & Timer",
+  },
+  {
+    id: "nails",
+    labelEn: "At-Home Nails",
+    labelDe: "At-Home Nägel",
+    subEn: "BIAB apex prep & 10s/60s LED cures",
+    subDe: "BIAB Apex-Prep & 10s/60s LED-Cures",
+  },
 ];
 
 const GOAL_OPTIONS = [
-  { id: "glass-skin", labelEn: "Glass-Skin Finish", labelDe: "Glass-Skin Finish", subEn: "Luminous texture without irritation", subDe: "Strahlende Textur ohne Reizung" },
-  { id: "barrier-calm", labelEn: "Barrier Calm & Recovery", labelDe: "Barriere-Ruhe & Erholung", subEn: "End stinging, flaking & redness", subDe: "Schluss mit Brennen & Rötungen" },
-  { id: "pore-clarity", labelEn: "Pore Clarity & Balance", labelDe: "Porenklärung & Balance", subEn: "Keep BHA & retinoids conflict-free", subDe: "BHA & Retinoide sauber trennen" },
-  { id: "firm-glow", labelEn: "Even Tone & Bounce", labelDe: "Ebenmäßiger Teint & Spannkraft", subEn: "Peptides, Vitamin C & SPF harmony", subDe: "Peptide, Vitamin C & SPF im Einklang" },
+  {
+    id: "glass-skin",
+    labelEn: "Clear, Even Texture",
+    labelDe: "Klare, ebenmäßige Textur",
+    subEn: "Smooth skin finish without over-exfoliating",
+    subDe: "Glatte Textur ohne Überreizung",
+  },
+  {
+    id: "barrier-calm",
+    labelEn: "Barrier Calm & Recovery",
+    labelDe: "Barriere-Ruhe & Erholung",
+    subEn: "End stinging, flaking, and redness",
+    subDe: "Schluss mit Brennen, Trockenheit & Rötungen",
+  },
+  {
+    id: "pore-clarity",
+    labelEn: "Pore Clarity & Balance",
+    labelDe: "Porenklärung & Balance",
+    subEn: "Keep BHA and retinoids cleanly spaced",
+    subDe: "BHA & Retinoide sauber trennen",
+  },
+  {
+    id: "firm-glow",
+    labelEn: "Even Tone & Bounce",
+    labelDe: "Ebenmäßiger Teint & Spannkraft",
+    subEn: "Peptides, Vitamin C, and daily SPF harmony",
+    subDe: "Peptide, Vitamin C & SPF im Einklang",
+  },
 ];
 
 const SENSITIVITY_OPTIONS = [
-  { id: "resilient", labelEn: "Resilient", labelDe: "Robust", subEn: "Handles actives well when paced", subDe: "Verträgt Wirkstoffe bei gutem Rhythmus" },
-  { id: "combination", labelEn: "Combination / Seasonal", labelDe: "Mischhaut / Saisonal", subEn: "Occasionally tight around nose or cheeks", subDe: "Gelegentlich trocken an Wangen oder Nase" },
-  { id: "reactive", labelEn: "Reactive / Easily Stung", labelDe: "Reaktiv / Schnell gereizt", subEn: "Needs ceramide buffering & extra recovery", subDe: "Braucht Ceramid-Puffer & Erholungsnächte" },
+  {
+    id: "resilient",
+    labelEn: "Resilient",
+    labelDe: "Robust",
+    subEn: "Handles actives well when evenly paced",
+    subDe: "Verträgt Wirkstoffe bei gutem Rhythmus",
+  },
+  {
+    id: "combination",
+    labelEn: "Combination / Seasonal",
+    labelDe: "Mischhaut / Saisonal",
+    subEn: "Occasionally tight around nose or cheeks",
+    subDe: "Gelegentlich trocken an Wangen oder Nase",
+  },
+  {
+    id: "reactive",
+    labelEn: "Reactive / Easily Stung",
+    labelDe: "Reaktiv / Schnell gereizt",
+    subEn: "Needs ceramide buffering & extra recovery nights",
+    subDe: "Braucht Ceramid-Puffer & Erholungsnächte",
+  },
 ];
 
 const ACTIVE_CHOICES = [
@@ -45,6 +123,32 @@ const ACTIVE_CHOICES = [
   { id: "ceramides", label: "Ceramides & Barrier Cream" },
 ];
 
+function DomainIcon({ id }: { id: BeautyDomain }) {
+  if (id === "skincare") return <Droplets className="h-5 w-5" />;
+  if (id === "hair") return <Wind className="h-5 w-5" />;
+  return <Hand className="h-5 w-5" />;
+}
+
+function ConversationalPrompt({
+  question,
+  subtitle,
+}: {
+  question: string;
+  subtitle?: string;
+}) {
+  return (
+    <div className="flex items-start gap-3.5">
+      <MirriePearlOrb size="sm" className="mt-1" />
+      <div className="flex-1 rounded-[24px] rounded-tl-[8px] border border-[#18181D]/[0.055] bg-white px-5 py-4 shadow-[0_6px_20px_rgba(23,23,27,0.04)] space-y-1">
+        <h1 className="font-editorial text-2xl sm:text-[1.75rem] leading-[1.15] text-[#18181D]">
+          {question}
+        </h1>
+        {subtitle && <p className="text-xs sm:text-sm leading-relaxed text-[#6E6E7C]">{subtitle}</p>}
+      </div>
+    </div>
+  );
+}
+
 export function QuizFunnel() {
   const { locale, toggleLocale } = useI18n();
   const router = useRouter();
@@ -55,12 +159,18 @@ export function QuizFunnel() {
   const [selectedDomains, setSelectedDomains] = useState<BeautyDomain[]>(["skincare", "hair"]);
   const [primaryGoal, setPrimaryGoal] = useState("glass-skin");
   const [sensitivityLevel, setSensitivityLevel] = useState("combination");
-  const [ownedActives, setOwnedActives] = useState<string[]>(["retinol", "glycolic-acid", "niacinamide", "ceramides"]);
+  const [ownedActives, setOwnedActives] = useState<string[]>([
+    "retinol",
+    "glycolic-acid",
+    "niacinamide",
+    "ceramides",
+  ]);
   const [shelfBottleCount, setShelfBottleCount] = useState(9);
 
   const [quizSessionId, setQuizSessionId] = useState<string | null>(null);
   const [recommendedSchedule, setRecommendedSchedule] = useState<NightCyclePlan[]>([]);
 
+  const [freeTrialEnabled, setFreeTrialEnabled] = useState(true);
   const [planId, setPlanId] = useState<PlanId>("annual_3999");
   const [email, setEmail] = useState("");
   const [waiverAccepted, setWaiverAccepted] = useState(false);
@@ -142,7 +252,9 @@ export function QuizFunnel() {
     e.preventDefault();
     setCheckoutError(null);
     if (!email.trim() || !email.includes("@")) {
-      setCheckoutError(locale === "de" ? "Bitte gib eine gültige E-Mail-Adresse ein." : "Please enter a valid email address.");
+      setCheckoutError(
+        locale === "de" ? "Bitte gib eine gültige E-Mail-Adresse ein." : "Please enter a valid email address."
+      );
       return;
     }
     if (!waiverAccepted) {
@@ -185,45 +297,58 @@ export function QuizFunnel() {
   }
 
   const progressPct = Math.round((step / 8) * 100);
-  const scheduleToDisplay =
-    recommendedSchedule.length > 0
-      ? recommendedSchedule
-      : buildFourNightCycle(ownedActives, locale);
+  const scheduleToDisplay = buildFourNightCycle(ownedActives, locale);
 
   return (
     <div className="relative min-h-screen flex flex-col">
-      <VelvetStudioShaderCanvas keyLightWarmth={0.3 + step * 0.08} />
+      <MorningAuraCanvas warmth={0.4 + step * 0.07} />
 
-      {/* Distraction-Free Progress Header */}
-      <header className="sticky top-0 z-30 bg-[#140C0E]/82 backdrop-blur-xl border-b border-[#FAD4C8]/12">
-        <div className="mx-auto max-w-lg px-4 pt-3 pb-3">
-          <div className="flex items-center justify-between mb-2.5">
+      {/* Calm Distraction-Free Progress Header */}
+      <header className="sticky top-0 z-30 bg-[#F7F7FA]/85 backdrop-blur-xl border-b border-[#18181D]/[0.06]">
+        <div className="mx-auto max-w-lg px-4 pt-3.5 pb-3">
+          <div className="flex items-center justify-between mb-3">
             {step > 1 && step < 7 ? (
               <button
                 type="button"
                 onClick={() => setStep((s) => Math.max(1, s - 1))}
-                className="inline-flex items-center gap-1.5 text-xs text-[#C9B8B3] hover:text-[#FFF7F4] cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-medium text-[#6E6E7C] border border-[#18181D]/[0.06] hover:text-[#18181D] cursor-pointer"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 <span>{locale === "de" ? "Zurück" : "Back"}</span>
               </button>
             ) : (
               <Link href="/" className="flex items-center gap-2">
-                <Image src="/mirrie-icon-glaze.webp" alt={BRAND_NAME} width={26} height={26} className="rounded-[8px] border border-[#FAD4C8]/40" />
-                <span className="font-editorial text-lg text-[#FFF7F4]">{BRAND_NAME}</span>
+                <Image
+                  src="/mirrie-icon-glaze.webp"
+                  alt={BRAND_NAME}
+                  width={26}
+                  height={26}
+                  className="rounded-[8px] border border-[#18181D]/[0.08]"
+                />
+                <span className="font-editorial text-lg text-[#18181D]">{BRAND_NAME}</span>
               </Link>
             )}
-            <span className="font-tabular text-xs text-[#FAD4C8]" data-testid="quiz-step-indicator">
-              {step} / 8
-            </span>
+
+            <div className="flex items-center gap-2.5">
+              <button
+                type="button"
+                onClick={toggleLocale}
+                aria-label="Switch language"
+                className="rounded-full border border-[#18181D]/[0.08] bg-white px-2.5 py-1 font-tabular text-[11px] font-medium text-[#6E6E7C] hover:text-[#18181D] cursor-pointer"
+              >
+                {locale.toUpperCase()}
+              </button>
+              <span className="font-tabular text-xs font-medium text-[#6E6E7C]" data-testid="quiz-step-indicator">
+                {step} / 8
+              </span>
+            </div>
           </div>
 
-          <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#0D0709]/90">
+          <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#18181D]/[0.07]">
             <motion.div
               className="h-full rounded-full"
               style={{
-                background: "linear-gradient(90deg, #E89382 0%, #FAD4C8 100%)",
-                boxShadow: "0 0 12px rgba(232, 147, 130, 0.65)",
+                background: "linear-gradient(90deg, #5965E8 0%, #EE8CAE 100%)",
               }}
               animate={{ width: `${progressPct}%` }}
               transition={{ type: "spring", stiffness: 280, damping: 28 }}
@@ -232,97 +357,134 @@ export function QuizFunnel() {
         </div>
       </header>
 
-      {/* Mobile-First Quiz Stage */}
-      <main className="mx-auto w-full max-w-lg flex-1 px-4 py-7 flex flex-col justify-between">
+      {/* Mobile-First Conversational Stage */}
+      <main className="mx-auto w-full max-w-lg flex-1 px-4 py-6 flex flex-col justify-between">
         <AnimatePresence mode="wait">
-          {/* STEP 1: Interactive Clash -> 4-Night Fix Demo */}
+          {/* STEP 1: Live Ritual Film + Viral Routine Rescue Preview */}
           {step === 1 && (
             <motion.div
               key="step-1"
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
-              className="space-y-6"
+              className="space-y-5"
             >
-              <div className="space-y-1.5">
-                <p className="font-tabular text-xs uppercase tracking-[0.14em] text-[#FAD4C8]/85">
-                  {locale === "de" ? "Live-Vorschau" : "Live Preview"}
-                </p>
-                <h1 className="font-editorial text-3xl sm:text-4xl leading-[1.1]">
-                  {locale === "de"
-                    ? "So entschärft Mirrie virale TikTok-Routinen."
-                    : "Watch Mirrie rescue a viral TikTok routine."}
-                </h1>
-              </div>
+              <ConversationalPrompt
+                question={
+                  locale === "de"
+                    ? "Lass uns deine Pflege beruhigen."
+                    : "Let's bring calm to your routine."
+                }
+                subtitle={
+                  locale === "de"
+                    ? "Sieh dir kurz an, wie Mirrie reizende Kombinationen aus einem Video in 4 sanfte Nächte verwandelt."
+                    : "Watch how Mirrie turns a clashing saved video into a gentle 4-night rhythm."
+                }
+              />
 
-              <FrostedIridescentCard padding="md" className="space-y-4">
-                <div className="flex items-center justify-between text-xs pb-3 border-b border-[#FAD4C8]/12">
-                  <span className="font-tabular text-[#FAD4C8]">tiktok.com/@glassskin.pm</span>
+              {/* Autoplaying Filmed Skincare Ritual Loop */}
+              <div className="relative h-48 sm:h-52 w-full overflow-hidden rounded-[26px] border border-[#18181D]/[0.06] bg-[#F3F3F7] shadow-[0_10px_28px_rgba(23,23,27,0.06)]">
+                <video
+                  src="/mirrie-onboarding-ritual.mp4"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  className="h-full w-full object-cover object-center"
+                />
+                <div
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    background:
+                      "linear-gradient(180deg, rgba(24,24,29,0.02) 35%, rgba(24,24,29,0.44) 100%)",
+                  }}
+                />
+                <div className="absolute inset-x-4 bottom-3.5 flex items-center justify-between text-white">
+                  <span className="font-tabular text-xs font-medium text-white/90">
+                    tiktok.com/@glassskin.pm
+                  </span>
                   <span
-                    className={`rounded-full px-2.5 py-0.5 font-tabular text-[11px] ${
-                      demoFixed
-                        ? "bg-[#B8EAD8]/12 text-[#B8EAD8] border border-[#B8EAD8]/35"
-                        : "bg-[#F4AE78]/12 text-[#F4AE78] border border-[#F4AE78]/40"
+                    className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${
+                      demoFixed ? "bg-[#ECF9F1] text-[#3FA66C]" : "bg-[#FFF0EE] text-[#D96052]"
                     }`}
                   >
                     {demoFixed
                       ? locale === "de"
-                        ? "Gelöst · 4 Nächte"
-                        : "Fixed · 4-Night"
+                        ? "Entschärft · 4 Nächte"
+                        : "Calm · 4 Nights"
                       : locale === "de"
-                      ? "Konflikt erkannt"
-                      : "Clash Detected"}
+                      ? "1 Konflikt erkannt"
+                      : "1 Clash Found"}
                   </span>
                 </div>
+              </div>
 
+              <LoviCard padding="md" className="space-y-4">
                 {!demoFixed ? (
                   <div className="space-y-3.5">
-                    <div className="border-l-2 border-[#F4AE78] bg-[#F4AE78]/[0.07] rounded-r-[14px] px-3.5 py-3 flex items-start gap-2.5">
-                      <AlertTriangle className="h-4 w-4 shrink-0 text-[#F4AE78] mt-0.5" />
-                      <p className="text-xs text-[#FFF7F4]/95 leading-relaxed">
+                    <div className="flex items-start gap-2.5 rounded-[18px] bg-[#FFF0EE] p-3.5 text-xs leading-relaxed text-[#18181D]">
+                      <AlertTriangle className="h-4 w-4 shrink-0 text-[#D96052] mt-0.5" />
+                      <span>
                         {locale === "de"
-                          ? "7% Glykolsäure + 0.5% Retinol am selben Abend belasten deine Hautbarriere."
-                          : "7% Glycolic Acid + 0.5% Retinol stacked in one PM session risks stinging and barrier stress."}
-                      </p>
+                          ? "7% Glykolsäure + 0.5% Retinol am selben Abend belasten deine Hautbarriere unnötig."
+                          : "7% Glycolic Acid + 0.5% Retinol on the same night stresses your skin barrier."}
+                      </span>
                     </div>
                     <button
                       type="button"
                       onClick={() => setDemoFixed(true)}
-                      data-testid="step1-demo-fix-btn"
-                      className="w-full inline-flex items-center justify-center gap-2 rounded-[14px] border border-[#FAD4C8]/35 bg-[#E89382]/18 py-2.5 text-xs font-semibold text-[#FAD4C8] hover:bg-[#E89382]/28 transition-colors cursor-pointer"
+                      className="w-full rounded-full border border-[#5965E8]/25 bg-[#EBE9FB]/60 py-2.5 text-xs font-semibold text-[#5965E8] hover:bg-[#EBE9FB] transition-colors cursor-pointer"
                     >
-                      <RefreshCw className="h-3.5 w-3.5" />
-                      <span>
-                        {locale === "de" ? "4-Nächte-Glaze-Fix testen" : "Run 4-Night Glaze Fix"}
-                      </span>
+                      {locale === "de" ? "Mit 1 Tippen beruhigen" : "Tap to space into 4 calm nights"}
                     </button>
                   </div>
                 ) : (
-                  <div className="divide-y divide-[#FAD4C8]/10 text-xs">
-                    <div className="py-2 flex items-center justify-between gap-2">
-                      <span className="font-tabular text-[#FAD4C8]">Night 1</span>
-                      <span className="text-[#FFF7F4]">7% Glycolic Acid (Exfoliation)</span>
+                  <div className="space-y-2.5">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-[#3FA66C]">
+                      <ShieldCheck className="h-4 w-4" />
+                      <span>
+                        {locale === "de"
+                          ? "Sauber auf 4 ruhige Nächte verteilt:"
+                          : "Spaced into 4 calm nights:"}
+                      </span>
                     </div>
-                    <div className="py-2 flex items-center justify-between gap-2">
-                      <span className="font-tabular text-[#FAD4C8]">Night 2</span>
-                      <span className="text-[#FFF7F4]">0.5% Retinol + 90s Timer</span>
-                    </div>
-                    <div className="py-2 flex items-center justify-between gap-2">
-                      <span className="font-tabular text-[#B8EAD8]">Nights 3–4</span>
-                      <span className="text-[#B8EAD8]">Ceramide &amp; Squalane Recovery</span>
+                    <div className="divide-y divide-[#18181D]/[0.06] text-xs">
+                      <div className="flex justify-between py-2">
+                        <span className="font-semibold text-[#18181D]">
+                          {locale === "de" ? "Nacht 1 · Peeling" : "Night 1 · Exfoliate"}
+                        </span>
+                        <span className="text-[#6E6E7C]">7% Glycolic + Ceramides</span>
+                      </div>
+                      <div className="flex justify-between py-2">
+                        <span className="font-semibold text-[#18181D]">
+                          {locale === "de" ? "Nacht 2 · Retinoid" : "Night 2 · Retinoid"}
+                        </span>
+                        <span className="text-[#6E6E7C]">0.5% Retinol + Niacinamide</span>
+                      </div>
+                      <div className="flex justify-between py-2">
+                        <span className="font-semibold text-[#18181D]">
+                          {locale === "de" ? "Nächte 3–4 · Erholung" : "Nights 3–4 · Recovery"}
+                        </span>
+                        <span className="text-[#6E6E7C]">Hyaluronic + Barrier Cream</span>
+                      </div>
                     </div>
                   </div>
                 )}
-              </FrostedIridescentCard>
+              </LoviCard>
 
-              <SculptedPeachGlazeButton fullWidth size="lg" onClick={() => setStep(2)} data-testid="quiz-next-1">
-                <span>{locale === "de" ? "Meinen Zyklus erstellen" : "Build My Personal Cycle"}</span>
+              <LoviPrimaryButton
+                fullWidth
+                size="lg"
+                onClick={() => setStep(2)}
+                data-testid="quiz-next-btn"
+              >
+                <span>{locale === "de" ? "Meinen Plan erstellen" : "Build my personal plan"}</span>
                 <ArrowRight className="h-4 w-4" />
-              </SculptedPeachGlazeButton>
+              </LoviPrimaryButton>
             </motion.div>
           )}
 
-          {/* STEP 2: Beauty Domains */}
+          {/* STEP 2: Domains */}
           {step === 2 && (
             <motion.div
               key="step-2"
@@ -331,14 +493,16 @@ export function QuizFunnel() {
               exit={{ opacity: 0, y: -8 }}
               className="space-y-6"
             >
-              <div>
-                <h1 className="font-editorial text-3xl sm:text-4xl leading-[1.1]">
-                  {locale === "de" ? "Welche Bereiche möchtest du ordnen?" : "Which domains should Mirrie organize?"}
-                </h1>
-                <p className="mt-2 text-sm text-[#C9B8B3]">
-                  {locale === "de" ? "Mehrfachauswahl möglich." : "Select all that sit on your vanity shelf."}
-                </p>
-              </div>
+              <ConversationalPrompt
+                question={
+                  locale === "de"
+                    ? "Welche Routinen möchtest du ordnen?"
+                    : "Which routines would you like to organize?"
+                }
+                subtitle={
+                  locale === "de" ? "Du kannst mehrere auswählen." : "Select as many as fit your week."
+                }
+              />
 
               <div className="space-y-3">
                 {DOMAIN_OPTIONS.map((opt) => {
@@ -348,43 +512,56 @@ export function QuizFunnel() {
                       key={opt.id}
                       type="button"
                       onClick={() => toggleDomain(opt.id)}
-                      className={`w-full text-left rounded-[20px] p-4 border transition-all flex items-center gap-4 cursor-pointer ${
+                      className={`w-full flex items-center justify-between gap-4 rounded-[26px] bg-white p-5 text-left transition-all cursor-pointer border ${
                         selected
-                          ? "border-[#FAD4C8]/80 bg-[#E89382]/18 shadow-[0_8px_24px_rgba(232,147,130,0.18)]"
-                          : "border-[#FAD4C8]/16 bg-[#0D0709]/60 hover:border-[#FAD4C8]/40"
+                          ? "border-[#5965E8] shadow-[0_8px_24px_rgba(89,101,232,0.12)]"
+                          : "border-[#18181D]/[0.06] shadow-[0_4px_16px_rgba(23,23,27,0.03)] hover:border-[#5965E8]/35"
                       }`}
                     >
-                      <Sculpted3DIconOrb variant={opt.orb} size={40} />
-                      <div className="flex-1 min-w-0">
-                        <p className="text-sm font-semibold text-[#FFF7F4]">
-                          {locale === "de" ? opt.labelDe : opt.labelEn}
-                        </p>
-                        <p className="text-xs text-[#C9B8B3] mt-0.5">
-                          {locale === "de" ? opt.subDe : opt.subEn}
-                        </p>
+                      <div className="flex items-center gap-3.5">
+                        <span
+                          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl transition-colors ${
+                            selected ? "bg-[#EBE9FB] text-[#5965E8]" : "bg-[#F3F3F7] text-[#6E6E7C]"
+                          }`}
+                        >
+                          <DomainIcon id={opt.id} />
+                        </span>
+                        <div>
+                          <p className="text-sm sm:text-base font-semibold text-[#18181D]">
+                            {locale === "de" ? opt.labelDe : opt.labelEn}
+                          </p>
+                          <p className="text-xs text-[#6E6E7C]">
+                            {locale === "de" ? opt.subDe : opt.subEn}
+                          </p>
+                        </div>
                       </div>
                       <span
-                        className={`h-5 w-5 rounded-full flex items-center justify-center border shrink-0 ${
+                        className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition-colors ${
                           selected
-                            ? "bg-[#E89382] border-[#FAD4C8] text-[#0D0709]"
-                            : "border-[#FAD4C8]/30"
+                            ? "border-[#5965E8] bg-[#5965E8] text-white"
+                            : "border-[#18181D]/20 bg-white"
                         }`}
                       >
-                        {selected && <Check className="h-3 w-3" />}
+                        {selected && <Check className="h-3.5 w-3.5 stroke-[2.5]" />}
                       </span>
                     </button>
                   );
                 })}
               </div>
 
-              <SculptedPeachGlazeButton fullWidth size="lg" onClick={() => setStep(3)} data-testid="quiz-next-2">
+              <LoviPrimaryButton
+                fullWidth
+                size="lg"
+                onClick={() => setStep(3)}
+                data-testid="quiz-next-btn"
+              >
                 <span>{locale === "de" ? "Weiter" : "Continue"}</span>
                 <ArrowRight className="h-4 w-4" />
-              </SculptedPeachGlazeButton>
+              </LoviPrimaryButton>
             </motion.div>
           )}
 
-          {/* STEP 3: Primary Finish & Barrier Goal */}
+          {/* STEP 3: Goal */}
           {step === 3 && (
             <motion.div
               key="step-3"
@@ -393,13 +570,15 @@ export function QuizFunnel() {
               exit={{ opacity: 0, y: -8 }}
               className="space-y-6"
             >
-              <div>
-                <h1 className="font-editorial text-3xl sm:text-4xl leading-[1.1]">
-                  {locale === "de" ? "Was ist dein wichtigstes Barriere-Ziel?" : "What is your primary finish & barrier goal?"}
-                </h1>
-              </div>
+              <ConversationalPrompt
+                question={
+                  locale === "de"
+                    ? "Was wünschst du dir für deine Haut?"
+                    : "What is your primary finish & barrier goal?"
+                }
+              />
 
-              <div className="space-y-2.5">
+              <div className="space-y-3">
                 {GOAL_OPTIONS.map((opt) => {
                   const selected = primaryGoal === opt.id;
                   return (
@@ -407,36 +586,47 @@ export function QuizFunnel() {
                       key={opt.id}
                       type="button"
                       onClick={() => setPrimaryGoal(opt.id)}
-                      className={`w-full text-left rounded-[18px] p-4 border transition-all flex items-center justify-between gap-3 cursor-pointer ${
+                      className={`w-full flex items-center justify-between gap-4 rounded-[26px] bg-white p-5 text-left transition-all cursor-pointer border ${
                         selected
-                          ? "border-[#FAD4C8]/80 bg-[#E89382]/18"
-                          : "border-[#FAD4C8]/16 bg-[#0D0709]/60 hover:border-[#FAD4C8]/40"
+                          ? "border-[#5965E8] shadow-[0_8px_24px_rgba(89,101,232,0.12)]"
+                          : "border-[#18181D]/[0.06] shadow-[0_4px_16px_rgba(23,23,27,0.03)] hover:border-[#5965E8]/35"
                       }`}
                     >
-                      <div>
-                        <p className="text-sm font-semibold text-[#FFF7F4]">
+                      <div className="space-y-0.5">
+                        <p className="text-sm sm:text-base font-semibold text-[#18181D]">
                           {locale === "de" ? opt.labelDe : opt.labelEn}
                         </p>
-                        <p className="text-xs text-[#C9B8B3] mt-0.5">
+                        <p className="text-xs text-[#6E6E7C]">
                           {locale === "de" ? opt.subDe : opt.subEn}
                         </p>
                       </div>
-                      <span className={`h-5 w-5 rounded-full flex items-center justify-center border shrink-0 ${selected ? "bg-[#E89382] border-[#FAD4C8] text-[#0D0709]" : "border-[#FAD4C8]/30"}`}>
-                        {selected && <Check className="h-3 w-3" />}
+                      <span
+                        className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition-colors ${
+                          selected
+                            ? "border-[#5965E8] bg-[#5965E8] text-white"
+                            : "border-[#18181D]/20 bg-white"
+                        }`}
+                      >
+                        {selected && <Check className="h-3.5 w-3.5 stroke-[2.5]" />}
                       </span>
                     </button>
                   );
                 })}
               </div>
 
-              <SculptedPeachGlazeButton fullWidth size="lg" onClick={() => setStep(4)} data-testid="quiz-next-3">
+              <LoviPrimaryButton
+                fullWidth
+                size="lg"
+                onClick={() => setStep(4)}
+                data-testid="quiz-next-btn"
+              >
                 <span>{locale === "de" ? "Weiter" : "Continue"}</span>
                 <ArrowRight className="h-4 w-4" />
-              </SculptedPeachGlazeButton>
+              </LoviPrimaryButton>
             </motion.div>
           )}
 
-          {/* STEP 4: Sensitivity & Irritation Threshold */}
+          {/* STEP 4: Sensitivity */}
           {step === 4 && (
             <motion.div
               key="step-4"
@@ -445,13 +635,15 @@ export function QuizFunnel() {
               exit={{ opacity: 0, y: -8 }}
               className="space-y-6"
             >
-              <div>
-                <h1 className="font-editorial text-3xl sm:text-4xl leading-[1.1]">
-                  {locale === "de" ? "Wie empfindlich reagiert deine Haut?" : "How quickly does your skin feel sensitized?"}
-                </h1>
-              </div>
+              <ConversationalPrompt
+                question={
+                  locale === "de"
+                    ? "Wie empfindlich reagiert deine Haut?"
+                    : "How quickly does your skin feel sensitized?"
+                }
+              />
 
-              <div className="space-y-2.5">
+              <div className="space-y-3">
                 {SENSITIVITY_OPTIONS.map((opt) => {
                   const selected = sensitivityLevel === opt.id;
                   return (
@@ -459,36 +651,47 @@ export function QuizFunnel() {
                       key={opt.id}
                       type="button"
                       onClick={() => setSensitivityLevel(opt.id)}
-                      className={`w-full text-left rounded-[18px] p-4 border transition-all flex items-center justify-between gap-3 cursor-pointer ${
+                      className={`w-full flex items-center justify-between gap-4 rounded-[26px] bg-white p-5 text-left transition-all cursor-pointer border ${
                         selected
-                          ? "border-[#FAD4C8]/80 bg-[#E89382]/18"
-                          : "border-[#FAD4C8]/16 bg-[#0D0709]/60 hover:border-[#FAD4C8]/40"
+                          ? "border-[#5965E8] shadow-[0_8px_24px_rgba(89,101,232,0.12)]"
+                          : "border-[#18181D]/[0.06] shadow-[0_4px_16px_rgba(23,23,27,0.03)] hover:border-[#5965E8]/35"
                       }`}
                     >
-                      <div>
-                        <p className="text-sm font-semibold text-[#FFF7F4]">
+                      <div className="space-y-0.5">
+                        <p className="text-sm sm:text-base font-semibold text-[#18181D]">
                           {locale === "de" ? opt.labelDe : opt.labelEn}
                         </p>
-                        <p className="text-xs text-[#C9B8B3] mt-0.5">
+                        <p className="text-xs text-[#6E6E7C]">
                           {locale === "de" ? opt.subDe : opt.subEn}
                         </p>
                       </div>
-                      <span className={`h-5 w-5 rounded-full flex items-center justify-center border shrink-0 ${selected ? "bg-[#E89382] border-[#FAD4C8] text-[#0D0709]" : "border-[#FAD4C8]/30"}`}>
-                        {selected && <Check className="h-3 w-3" />}
+                      <span
+                        className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition-colors ${
+                          selected
+                            ? "border-[#5965E8] bg-[#5965E8] text-white"
+                            : "border-[#18181D]/20 bg-white"
+                        }`}
+                      >
+                        {selected && <Check className="h-3.5 w-3.5 stroke-[2.5]" />}
                       </span>
                     </button>
                   );
                 })}
               </div>
 
-              <SculptedPeachGlazeButton fullWidth size="lg" onClick={() => setStep(5)} data-testid="quiz-next-4">
+              <LoviPrimaryButton
+                fullWidth
+                size="lg"
+                onClick={() => setStep(5)}
+                data-testid="quiz-next-btn"
+              >
                 <span>{locale === "de" ? "Weiter" : "Continue"}</span>
                 <ArrowRight className="h-4 w-4" />
-              </SculptedPeachGlazeButton>
+              </LoviPrimaryButton>
             </motion.div>
           )}
 
-          {/* STEP 5: Actives Currently in Bathroom */}
+          {/* STEP 5: Owned Actives */}
           {step === 5 && (
             <motion.div
               key="step-5"
@@ -497,44 +700,55 @@ export function QuizFunnel() {
               exit={{ opacity: 0, y: -8 }}
               className="space-y-6"
             >
-              <div>
-                <h1 className="font-editorial text-3xl sm:text-4xl leading-[1.1]">
-                  {locale === "de" ? "Welche Wirkstoffe stehen bereits in deinem Bad?" : "Which actives are already sitting in your bathroom?"}
-                </h1>
-                <p className="mt-2 text-sm text-[#C9B8B3]">
-                  {locale === "de" ? "Mirrie trennt Konflikte automatisch auf passende Nächte." : "Mirrie separates clashes onto alternating nights automatically."}
-                </p>
-              </div>
+              <ConversationalPrompt
+                question={
+                  locale === "de"
+                    ? "Welche Wirkstoffe stehen schon in deinem Bad?"
+                    : "Which actives are already on your shelf?"
+                }
+                subtitle={
+                  locale === "de"
+                    ? "Mirrie nutzt genau diese Produkte, statt dir neue aufzudrängen."
+                    : "Mirrie schedules what you already own instead of pushing new bottles."
+                }
+              />
 
-              <div className="flex flex-wrap gap-2">
-                {ACTIVE_CHOICES.map((a) => {
-                  const selected = ownedActives.includes(a.id);
-                  return (
-                    <button
-                      key={a.id}
-                      type="button"
-                      onClick={() => toggleActive(a.id)}
-                      className={`rounded-full px-3.5 py-2 text-xs font-medium border transition-all cursor-pointer ${
-                        selected
-                          ? "border-[#FAD4C8]/85 bg-[#E89382]/22 text-[#FFF7F4]"
-                          : "border-[#FAD4C8]/18 bg-[#0D0709]/60 text-[#C9B8B3] hover:border-[#FAD4C8]/45"
-                      }`}
-                    >
-                      {selected ? "✓ " : ""}
-                      {a.label}
-                    </button>
-                  );
-                })}
-              </div>
+              <LoviCard padding="md">
+                <div className="flex flex-wrap gap-2.5">
+                  {ACTIVE_CHOICES.map((choice) => {
+                    const selected = ownedActives.includes(choice.id);
+                    return (
+                      <button
+                        key={choice.id}
+                        type="button"
+                        onClick={() => toggleActive(choice.id)}
+                        className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-xs sm:text-sm font-medium transition-all cursor-pointer border ${
+                          selected
+                            ? "border-[#5965E8] bg-[#EBE9FB] text-[#5965E8]"
+                            : "border-[#18181D]/[0.08] bg-[#F7F7FA] text-[#6E6E7C] hover:border-[#5965E8]/40 hover:text-[#18181D]"
+                        }`}
+                      >
+                        {selected && <Check className="h-3.5 w-3.5" />}
+                        <span>{choice.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </LoviCard>
 
-              <SculptedPeachGlazeButton fullWidth size="lg" onClick={() => setStep(6)} data-testid="quiz-next-5">
+              <LoviPrimaryButton
+                fullWidth
+                size="lg"
+                onClick={() => setStep(6)}
+                data-testid="quiz-next-btn"
+              >
                 <span>{locale === "de" ? "Weiter" : "Continue"}</span>
                 <ArrowRight className="h-4 w-4" />
-              </SculptedPeachGlazeButton>
+              </LoviPrimaryButton>
             </motion.div>
           )}
 
-          {/* STEP 6: Interactive Vanity-Shelf Waste Slider */}
+          {/* STEP 6: Vanity-Shelf Slider + Slide-to-Commit */}
           {step === 6 && (
             <motion.div
               key="step-6"
@@ -543,220 +757,266 @@ export function QuizFunnel() {
               exit={{ opacity: 0, y: -8 }}
               className="space-y-6"
             >
-              <div>
-                <h1 className="font-editorial text-3xl sm:text-4xl leading-[1.1]">
-                  {locale === "de" ? "Wie viele halbvolle Flakons stehen in deinem Schrank?" : "How many half-used bottles are sitting on your vanity?"}
-                </h1>
-                <p className="mt-2 text-sm text-[#C9B8B3]">
-                  {locale === "de" ? "Schiebe den Regler für deinen geschätzten Regal-Wert." : "Slide to estimate the unused product value sitting on your shelf."}
-                </p>
-              </div>
+              <ConversationalPrompt
+                question={
+                  locale === "de"
+                    ? "Wie viele Flaschen stehen halb genutzt im Schrank?"
+                    : "How many half-used bottles are sitting on your shelf?"
+                }
+              />
 
-              <FrostedIridescentCard padding="lg" className="space-y-6 text-center">
-                <div>
-                  <p className="font-tabular text-xs uppercase tracking-[0.14em] text-[#C9B8B3]">
-                    {locale === "de" ? "Geschätzter Regal-Wert" : "Estimated Unused Shelf Value"}
-                  </p>
-                  <p className="font-tabular text-5xl font-semibold text-[#FAD4C8] mt-2">
-                    €{estimatedWasteEur}
-                  </p>
-                  <p className="font-tabular text-xs text-[#E89382] mt-1.5">
-                    {shelfBottleCount} {locale === "de" ? "Flakons · PAO-Überwachung bereit" : "bottles · PAO expiry tracking ready"}
-                  </p>
+              <LoviCard padding="lg" className="space-y-6">
+                <div className="flex items-baseline justify-between">
+                  <span className="text-sm text-[#6E6E7C]">
+                    {locale === "de" ? "Produkte im Bad" : "Bottles on shelf"}
+                  </span>
+                  <span className="font-tabular text-3xl font-semibold text-[#18181D]">
+                    {shelfBottleCount}
+                  </span>
                 </div>
 
                 <input
                   type="range"
                   min={2}
-                  max={25}
+                  max={30}
                   value={shelfBottleCount}
                   onChange={(e) => setShelfBottleCount(Number(e.target.value))}
-                  className="glaze-slider"
-                  aria-label="Vanity shelf bottle count"
+                  aria-label="Bottles on shelf"
+                  className="lovi-slider"
                 />
 
-                <div className="flex justify-between font-tabular text-[11px] text-[#C9B8B3]">
-                  <span>2 {locale === "de" ? "Flakons" : "bottles"} (€48)</span>
-                  <span>25 {locale === "de" ? "Flakons" : "bottles"} (€600)</span>
+                <div className="rounded-[20px] bg-[#F3F3F7] p-4 flex items-center justify-between">
+                  <span className="text-xs sm:text-sm text-[#6E6E7C]">
+                    {locale === "de" ? "Geschätzter Regalwert" : "Estimated shelf value"}
+                  </span>
+                  <span className="font-tabular text-xl font-semibold text-[#5965E8]">
+                    €{estimatedWasteEur}
+                  </span>
                 </div>
-              </FrostedIridescentCard>
+              </LoviCard>
 
-              <SculptedPeachGlazeButton fullWidth size="lg" onClick={() => setStep(7)} data-testid="quiz-next-6">
-                <span>{locale === "de" ? "Meinen Zeitplan zusammenstellen" : "Assemble My Schedule"}</span>
-                <ArrowRight className="h-4 w-4" />
-              </SculptedPeachGlazeButton>
+              <div className="space-y-2">
+                <SlideToCommit
+                  data-testid="quiz-next-btn"
+                  label={
+                    locale === "de" ? "Wischen für meinen 4-Nächte-Plan" : "Slide to build my calm plan"
+                  }
+                  committedLabel={
+                    locale === "de" ? "Plan wird erstellt…" : "Creating your plan…"
+                  }
+                  onCommit={() => setStep(7)}
+                />
+                <p className="text-center text-[11px] text-[#8D8D9B]">
+                  {locale === "de"
+                    ? "Wischen oder tippen zum Fortfahren"
+                    : "Slide or tap to continue"}
+                </p>
+              </div>
             </motion.div>
           )}
 
-          {/* STEP 7: Pulsing Subsurface Calibration Orb */}
+          {/* STEP 7: Calm Pearl Calibration */}
           {step === 7 && (
             <motion.div
               key="step-7"
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0 }}
-              className="py-12 text-center space-y-6"
+              className="my-auto py-16 flex flex-col items-center text-center space-y-6"
             >
-              <motion.div
-                animate={{ scale: [1, 1.07, 1], opacity: [0.88, 1, 0.88] }}
-                transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-                className="mx-auto h-36 w-36 rounded-full"
-                style={{
-                  background:
-                    "radial-gradient(circle at 30% 25%, #FFF7F4 0%, #FAD4C8 24%, #E89382 62%, rgba(31,19,22,0.85) 100%)",
-                  boxShadow:
-                    "0 0 60px rgba(232, 147, 130, 0.42), inset 0 2px 6px rgba(255, 246, 243, 0.85)",
-                }}
-              />
-              <div>
-                <h1 className="font-editorial text-3xl text-[#FFF7F4]">
-                  {locale === "de" ? "Stelle deinen 4-Nächte-Zyklus zusammen…" : "Assembling your 4-night glaze cycle…"}
-                </h1>
-                <p className="mt-2 text-sm text-[#C9B8B3]">
+              <MirriePearlOrb size="lg" />
+              <div className="space-y-2 max-w-xs">
+                <h2 className="font-editorial text-3xl text-[#18181D]">
+                  {locale === "de" ? "Dein Plan entsteht…" : "Shaping your rhythm…"}
+                </h2>
+                <p className="text-sm text-[#6E6E7C]">
                   {locale === "de"
-                    ? "Prüfe 60+ Wirkstoff-Regeln, AM SPF Hinweise & Regal-Treffer."
-                    : "Checking 60+ active rules, AM SPF guardrails & vanity shelf matches."}
+                    ? "64 Wirkstoff-Regeln werden geprüft und auf 4 sanfte Nächte verteilt."
+                    : "Checking 64 active rules and pacing your bottles across 4 calm nights."}
                 </p>
               </div>
             </motion.div>
           )}
 
-          {/* STEP 8: Personalized Schedule & Luxury Peach Glaze Paywall */}
+          {/* STEP 8: Serene Lovi-Style White Paywall */}
           {step === 8 && (
             <motion.div
               key="step-8"
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              className="space-y-5 pb-6"
-              data-testid="quiz-step-8-paywall"
+              className="space-y-6 pb-8"
             >
-              <div className="space-y-1.5">
-                <p className="font-tabular text-xs tracking-[0.12em] text-[#B8EAD8]">
-                  ✓ {locale === "de" ? "4-Nächte-Zeitplan bereit" : "4-Night Schedule Ready"}
-                </p>
-                <h1 className="font-editorial text-3xl sm:text-4xl leading-[1.1]">
+              <div className="text-center space-y-2">
+                <div className="mx-auto flex justify-center">
+                  <MirriePearlOrb size="sm" />
+                </div>
+                <h1 className="font-editorial text-3xl sm:text-4xl leading-[1.1] text-[#18181D]">
                   {locale === "de"
-                    ? "Aktiviere Mirrie Pro & nutze jedes Produkt im Regal."
-                    : "Activate Mirrie Pro and put every bottle on your shelf to work."}
+                    ? "Dein persönlicher 4-Nächte-Plan ist bereit."
+                    : "Your calm 4-night plan is ready."}
                 </h1>
-              </div>
-
-              {/* Rescued Shelf Value + Clean Hairline 4-Night Schedule (ZERO truncation, ZERO nested boxes) */}
-              <FrostedIridescentCard padding="md" className="space-y-4">
-                <div className="flex items-center justify-between border-b border-[#FAD4C8]/14 pb-3.5">
-                  <div>
-                    <p className="text-xs text-[#C9B8B3]">
-                      {locale === "de" ? "Geschätzter geretteter Wert" : "Rescuable Vanity Value"}
-                    </p>
-                    <p className="font-tabular text-2xl font-semibold text-[#FAD4C8] mt-0.5">
-                      €{estimatedWasteEur}/yr
-                    </p>
-                  </div>
-                  <span className="rounded-full border border-[#B8EAD8]/35 bg-[#B8EAD8]/10 px-3 py-1 font-tabular text-[11px] text-[#B8EAD8]">
-                    {locale === "de" ? "4-Nächte-Zyklus" : "4-Night Cycle"}
-                  </span>
-                </div>
-
-                <div className="divide-y divide-[#FAD4C8]/10">
-                  {scheduleToDisplay.map((n) => (
-                    <div key={n.night} className="py-2.5 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5">
-                      <span className="font-tabular text-[11px] text-[#FAD4C8] shrink-0">
-                        {n.label}
-                      </span>
-                      <span className="text-xs text-[#FFF7F4] leading-snug sm:text-right">
-                        {n.focus}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </FrostedIridescentCard>
-
-              {/* Transparent 3-Node Trial Timeline — hairline connected, ZERO nested boxes */}
-              <FrostedIridescentCard padding="md" className="space-y-3.5">
-                <p className="text-xs font-semibold text-[#FAD4C8]">
-                  {locale === "de" ? "Transparente 3-Tage-Testphase" : "Transparent 3-Day Trial Timeline"}
+                <p className="text-sm text-[#6E6E7C]">
+                  {locale === "de"
+                    ? `Nutzt deine ${shelfBottleCount} Produkte (~€${estimatedWasteEur}) ohne Konflikte.`
+                    : `Organizes your ${shelfBottleCount} bottles (~€${estimatedWasteEur}) without clashes.`}
                 </p>
-                <div className="relative grid grid-cols-3 gap-3 pt-1">
-                  <div className="pointer-events-none absolute top-[9px] left-4 right-4 h-px bg-[#FAD4C8]/25" />
-                  <div className="relative space-y-1">
-                    <span className="block h-2.5 w-2.5 rounded-full bg-[#E89382] ring-4 ring-[#0D0709]" />
-                    <p className="font-tabular text-xs font-semibold text-[#FFF7F4] pt-1">
-                      {locale === "de" ? "Heute" : "Today"}
-                    </p>
-                    <p className="text-[11px] leading-snug text-[#B8EAD8]">
-                      {locale === "de" ? "€0 · Voller Pro-Zugang" : "€0 · Full Pro Access"}
-                    </p>
-                  </div>
-                  <div className="relative space-y-1">
-                    <span className="block h-2.5 w-2.5 rounded-full bg-[#FAD4C8]/75 ring-4 ring-[#0D0709]" />
-                    <p className="font-tabular text-xs font-semibold text-[#FFF7F4] pt-1">
-                      {locale === "de" ? "Tag 2" : "Day 2"}
-                    </p>
-                    <p className="text-[11px] leading-snug text-[#C9B8B3]">
-                      {locale === "de" ? "E-Mail-Erinnerung" : "Email Reminder"}
+              </div>
+
+              {/* Clean Full-Width Hairline 4-Night Ledger (Zero Truncation) */}
+              <LoviCard padding="md" className="divide-y divide-[#18181D]/[0.07]">
+                {scheduleToDisplay.map((night) => (
+                  <div key={night.night} className="py-3 first:pt-0 last:pb-0 flex flex-col gap-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-tabular text-xs font-semibold text-[#5965E8]">
+                        {night.label}
+                      </span>
+                      <span className="text-xs font-semibold text-[#18181D]">{night.focus}</span>
+                    </div>
+                    <p className="text-xs text-[#6E6E7C] leading-relaxed">
+                      {night.steps.join(" · ")}
                     </p>
                   </div>
-                  <div className="relative space-y-1">
-                    <span className="block h-2.5 w-2.5 rounded-full bg-[#C9B8B3]/60 ring-4 ring-[#0D0709]" />
-                    <p className="font-tabular text-xs font-semibold text-[#FFF7F4] pt-1">
-                      {locale === "de" ? "Tag 3" : "Day 3"}
+                ))}
+              </LoviCard>
+
+              {/* Free Trial Enabled Toggle (Lovi Signature Pattern) */}
+              <div className="flex items-center justify-between rounded-[22px] bg-white px-5 py-3.5 border border-[#18181D]/[0.06] shadow-[0_4px_14px_rgba(23,23,27,0.03)]">
+                <div className="space-y-0.5">
+                  <p className="text-sm font-semibold text-[#18181D]">
+                    {locale === "de" ? "3 Tage kostenlos testen" : "Free Trial Enabled"}
+                  </p>
+                  <p className="text-xs text-[#6E6E7C]">
+                    {locale === "de" ? "Heute €0 · Erinnerung an Tag 2" : "€0 due today · Reminder on Day 2"}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={freeTrialEnabled}
+                  onClick={() => setFreeTrialEnabled((v) => !v)}
+                  className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors cursor-pointer ${
+                    freeTrialEnabled ? "bg-[#5965E8]" : "bg-[#18181D]/15"
+                  }`}
+                >
+                  <span
+                    className={`inline-block h-5 w-5 transform rounded-full bg-white shadow-sm transition-transform ${
+                      freeTrialEnabled ? "translate-x-6" : "translate-x-1"
+                    }`}
+                  />
+                </button>
+              </div>
+
+              {/* Hairline 3-Node Trial Timeline */}
+              {freeTrialEnabled && (
+                <div className="rounded-[22px] bg-[#F3F3F7] px-5 py-4 space-y-3 text-xs">
+                  <div className="flex items-start gap-3">
+                    <span className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-[#5965E8]" />
+                    <p className="text-[#18181D]">
+                      <strong className="font-semibold">
+                        {locale === "de" ? "Heute (€0):" : "Today (€0):"}
+                      </strong>{" "}
+                      <span className="text-[#6E6E7C]">
+                        {locale === "de"
+                          ? "Voller Zugang zu Mirrie Pro auf deinem iPhone."
+                          : "Full access to Mirrie Pro on your iPhone."}
+                      </span>
                     </p>
-                    <p className="text-[11px] leading-snug text-[#C9B8B3]">
-                      {locale === "de" ? "Verlängerung · 2-Klick kündbar" : "Auto-renews · 2-click cancel"}
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <span className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-[#EE8CAE]" />
+                    <p className="text-[#18181D]">
+                      <strong className="font-semibold">
+                        {locale === "de" ? "Tag 2:" : "Day 2:"}
+                      </strong>{" "}
+                      <span className="text-[#6E6E7C]">
+                        {locale === "de"
+                          ? "Freundliche E-Mail-Erinnerung vor Ende der Testphase."
+                          : "Friendly email reminder before your trial ends."}
+                      </span>
+                    </p>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <span className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-[#3FA66C]" />
+                    <p className="text-[#18181D]">
+                      <strong className="font-semibold">
+                        {locale === "de" ? "Tag 3:" : "Day 3:"}
+                      </strong>{" "}
+                      <span className="text-[#6E6E7C]">
+                        {locale === "de"
+                          ? "Verlängert sich nur, wenn du nicht in 2 Klicks online kündigst."
+                          : "Renews only if you haven't canceled online in 2 clicks."}
+                      </span>
                     </p>
                   </div>
                 </div>
-              </FrostedIridescentCard>
+              )}
 
-              {/* Plan Cards */}
-              <div className="space-y-2.5">
-                {(["annual_3999", "weekly_trial_599"] as PlanId[]).map((id) => {
-                  const plan = PLANS[id];
-                  const selected = planId === id;
-                  return (
-                    <button
-                      key={id}
-                      type="button"
-                      onClick={() => setPlanId(id)}
-                      data-testid={`plan-${id}`}
-                      className={`w-full text-left rounded-[20px] p-4 border transition-all flex items-center justify-between gap-3 cursor-pointer ${
-                        selected
-                          ? "border-[#FAD4C8]/85 bg-[#E89382]/18 shadow-[0_10px_28px_rgba(232,147,130,0.20)]"
-                          : "border-[#FAD4C8]/16 bg-[#0D0709]/65 hover:border-[#FAD4C8]/40"
-                      }`}
-                    >
-                      <div>
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="text-sm font-semibold text-[#FFF7F4]">
-                            {locale === "de" ? plan.nameDe : plan.nameEn}
+              {/* Plan Selection + Checkout Form */}
+              <form onSubmit={handleCheckoutSubmit} className="space-y-4">
+                <div className="space-y-3">
+                  {(["annual_3999", "weekly_trial_599"] as PlanId[]).map((id) => {
+                    const p = PLANS[id];
+                    const selected = planId === id;
+                    const isAnnual = id === "annual_3999";
+                    return (
+                      <button
+                        key={id}
+                        type="button"
+                        onClick={() => setPlanId(id)}
+                        data-testid={`plan-${id}`}
+                        className={`relative w-full flex items-center justify-between gap-3 rounded-[24px] bg-white p-4 sm:p-5 text-left transition-all cursor-pointer border ${
+                          selected
+                            ? "border-[#5965E8] shadow-[0_8px_24px_rgba(89,101,232,0.14)]"
+                            : "border-[#18181D]/[0.07] hover:border-[#5965E8]/35"
+                        }`}
+                      >
+                        <div className="flex items-center gap-3.5">
+                          <span
+                            className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
+                              selected ? "border-[#5965E8] bg-[#5965E8] text-white" : "border-[#18181D]/20"
+                            }`}
+                          >
+                            {selected && <Check className="h-3 w-3 stroke-[2.5]" />}
                           </span>
-                          {id === "annual_3999" && (
-                            <span className="rounded-full bg-[#FAD4C8] px-2 py-0.5 font-tabular text-[10px] font-semibold text-[#0D0709]">
-                              {locale === "de" ? "Bester Wert" : "Best Value"}
-                            </span>
-                          )}
+                          <div className="space-y-0.5">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span className="text-sm font-semibold text-[#18181D]">
+                                {locale === "de" ? p.nameDe : p.nameEn}
+                              </span>
+                              {isAnnual && (
+                                <span className="rounded-full bg-[#FCEAF1] px-2.5 py-0.5 text-[10px] font-semibold text-[#C8537B]">
+                                  {locale === "de" ? "BESTER WERT" : "BEST OFFER"}
+                                </span>
+                              )}
+                            </div>
+                            <p className="text-xs text-[#6E6E7C]">
+                              {isAnnual
+                                ? locale === "de"
+                                  ? "3 Tage gratis, dann €39,99/Jahr"
+                                  : "3-day free trial, then €39.99/year"
+                                : locale === "de"
+                                ? "3 Tage gratis, dann €5,99/Woche"
+                                : "3-day free trial, then €5.99/week"}
+                            </p>
+                          </div>
                         </div>
-                        <p className="font-tabular text-xs text-[#C9B8B3] mt-1">
-                          {id === "annual_3999"
-                            ? `€${plan.priceEur.toFixed(2)}/${locale === "de" ? "Jahr" : "yr"} · ~€${plan.weeklyEquivalentEur.toFixed(2)}/${locale === "de" ? "Wo." : "wk"}`
-                            : locale === "de"
-                            ? `3 Tage gratis, danach €${plan.priceEur.toFixed(2)}/Wo.`
-                            : `3-Day Free Trial, then €${plan.priceEur.toFixed(2)}/wk`}
-                        </p>
-                      </div>
-                      <span className={`h-5 w-5 rounded-full flex items-center justify-center border shrink-0 ${selected ? "bg-[#E89382] border-[#FAD4C8] text-[#0D0709]" : "border-[#FAD4C8]/30"}`}>
-                        {selected && <Check className="h-3 w-3" />}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
+                        <div className="text-right shrink-0">
+                          <p className="font-tabular text-base font-semibold text-[#18181D]">
+                            €{p.weeklyEquivalentEur.toFixed(2)}
+                          </p>
+                          <p className="text-[11px] text-[#6E6E7C]">
+                            {locale === "de" ? "/ Woche" : "/ week"}
+                          </p>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
 
-              {/* Email + § 356 Abs. 5 BGB Consent + Checkout CTA */}
-              <form onSubmit={handleCheckoutSubmit} className="space-y-3.5">
-                <div>
-                  <label htmlFor="checkout-email" className="block text-xs font-medium text-[#C9B8B3] mb-1.5">
-                    {locale === "de" ? "E-Mail für deinen iOS-Aktivierungscode" : "Email for your iOS activation code"}
+                {/* Email Input */}
+                <div className="space-y-1.5">
+                  <label htmlFor="checkout-email" className="text-xs font-medium text-[#6E6E7C]">
+                    {locale === "de" ? "E-Mail für iPhone-Aktivierungscode" : "Email for iPhone pairing code"}
                   </label>
                   <input
                     id="checkout-email"
@@ -764,77 +1024,63 @@ export function QuizFunnel() {
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@example.com"
                     data-testid="checkout-email-input"
-                    className="glaze-input w-full px-4 py-3 text-sm"
+                    placeholder="clara@mirrie.app"
+                    className="lovi-input w-full px-4 py-3.5 text-sm"
                   />
                 </div>
 
-                <label className="flex items-start gap-2.5 rounded-[16px] border border-[#FAD4C8]/18 bg-[#0D0709]/65 p-3.5 text-[11px] leading-relaxed text-[#C9B8B3] cursor-pointer">
+                {/* § 356 Abs. 5 BGB Consent Checkbox */}
+                <label className="flex items-start gap-3 rounded-[18px] bg-white p-3.5 border border-[#18181D]/[0.06] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={waiverAccepted}
                     onChange={(e) => setWaiverAccepted(e.target.checked)}
                     data-testid="bgb-waiver-checkbox"
-                    className="mt-0.5 h-4 w-4 accent-[#E89382] rounded shrink-0"
+                    className="mt-0.5 h-4 w-4 rounded accent-[#5965E8] shrink-0"
                   />
-                  <span>
+                  <span className="text-[11px] leading-relaxed text-[#6E6E7C]">
                     {locale === "de"
-                      ? "Ich stimme ausdrücklich zu, dass die Ausführung des digitalen Vertrags vor Ablauf der 14-tägigen Widerrufsfrist beginnt, und nehme zur Kenntnis, dass mein Widerrufsrecht gemäß § 356 Abs. 5 BGB mit Beginn der Ausführung erlischt."
-                      : "I expressly consent to immediate execution of this digital subscription before the 14-day statutory withdrawal period ends and acknowledge that my right of withdrawal expires upon immediate access (§ 356 Abs. 5 BGB)."}
+                      ? "Ich stimme ausdrücklich zu, dass Mirrie vor Ablauf der Widerrufsfrist mit der Ausführung beginnt, und bestätige meine Kenntnis, dass mein Widerrufsrecht mit Beginn der Ausführung erlischt (§ 356 Abs. 5 BGB)."
+                      : "I expressly consent to immediate digital access before the withdrawal period ends and acknowledge that my statutory right of withdrawal expires upon activation (§ 356 Abs. 5 BGB)."}
                   </span>
                 </label>
 
                 {checkoutError && (
-                  <p className="text-xs text-[#F4AE78]">{checkoutError}</p>
+                  <p className="text-xs font-medium text-[#D96052]">{checkoutError}</p>
                 )}
 
-                <SculptedPeachGlazeButton
+                <LoviPrimaryButton
                   type="submit"
                   fullWidth
                   size="lg"
                   disabled={checkoutBusy}
                   data-testid="checkout-submit-btn"
                 >
-                  <Lock className="h-4 w-4" />
-                  <span>
-                    {checkoutBusy
-                      ? locale === "de"
-                        ? "Starte sicheren Checkout…"
-                        : "Starting Secure Checkout…"
-                      : locale === "de"
-                      ? "3 Tage kostenlos starten (€0 heute)"
-                      : "Start 3-Day Free Trial (€0 Today)"}
-                  </span>
-                </SculptedPeachGlazeButton>
+                  {checkoutBusy ? (
+                    <>
+                      <RefreshCw className="h-4 w-4 animate-spin" />
+                      <span>{locale === "de" ? "Wird gestartet…" : "Starting…"}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Lock className="h-4 w-4" />
+                      <span>
+                        {locale === "de" ? "3 Tage kostenlos starten" : "Start 3-Day Free Trial"}
+                      </span>
+                    </>
+                  )}
+                </LoviPrimaryButton>
 
-                <div className="flex items-center justify-center gap-2 text-[11px] text-[#C9B8B3]/80">
-                  <ShieldCheck className="h-3.5 w-3.5 text-[#B8EAD8] shrink-0" />
-                  <span>
-                    {locale === "de"
-                      ? "Jederzeit in 2 Klicks unter /cancel kündbar · Stripe & RevenueCat"
-                      : "Cancel anytime in 2 clicks at /cancel · Stripe & RevenueCat"}
-                  </span>
-                </div>
+                <p className="text-center text-[11px] text-[#8D8D9B]">
+                  {locale === "de"
+                    ? "Jederzeit in 2 Klicks kündbar unter /cancel · Keine versteckten Gebühren"
+                    : "Cancel anytime in 2 clicks at /cancel · No hidden fees"}
+                </p>
               </form>
             </motion.div>
           )}
         </AnimatePresence>
-
-        {/* Quiz Footer with EN|DE Toggle */}
-        <footer className="mt-8 pt-4 border-t border-[#FAD4C8]/12 flex items-center justify-between text-[11px] text-[#C9B8B3]/75">
-          <button
-            type="button"
-            onClick={toggleLocale}
-            className="font-tabular rounded-full border border-[#FAD4C8]/25 bg-[#0D0709]/65 px-3 py-1 text-[#FAD4C8] cursor-pointer"
-          >
-            {locale === "en" ? "EN | DE" : "DE | EN"}
-          </button>
-          <div className="flex gap-3">
-            <Link href="/cancel" className="hover:text-[#FAD4C8]">§ 312k Cancel</Link>
-            <Link href="/impressum" className="hover:text-[#FAD4C8]">Impressum</Link>
-          </div>
-        </footer>
       </main>
     </div>
   );

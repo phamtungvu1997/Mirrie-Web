@@ -1,40 +1,53 @@
 @import "tailwindcss";
 
 :root {
-  --glaze-peach: #E89382;
-  --glaze-specular: #FAD4C8;
-  --obsidian-cocoa: #1B1013;
-  --espresso-dark: #0D0709;
-  --pearl-ink: #FFF7F4;
-  --champagne-taupe: #C9B8B3;
-  --glaze-amber-caution: #F4AE78;
-  --glaze-iridescent-safe: #B8EAD8;
+  --canvas: #F7F7FA;
+  --surface: #FFFFFF;
+  --inset: #F3F3F7;
+  --ink: #18181D;
+  --ink-muted: #6E6E7C;
+  --ink-greeting: #9096B5;
+  --iris: #5965E8;
+  --iris-soft: #EBE9FB;
+  --blush: #EE8CAE;
+  --blush-soft: #FCEAF1;
+  --sunlight: #FBF2E0;
+  --safe: #3FA66C;
+  --safe-bg: #ECF9F1;
+  --clash: #D96052;
+  --clash-bg: #FFF0EE;
 }
 
 @theme inline {
-  --color-glaze-peach: var(--glaze-peach);
-  --color-glaze-specular: var(--glaze-specular);
-  --color-obsidian-cocoa: var(--obsidian-cocoa);
-  --color-espresso-dark: var(--espresso-dark);
-  --color-pearl-ink: var(--pearl-ink);
-  --color-champagne-taupe: var(--champagne-taupe);
-  --color-glaze-amber: var(--glaze-amber-caution);
-  --color-glaze-safe: var(--glaze-iridescent-safe);
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-inset: var(--inset);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-greeting: var(--ink-greeting);
+  --color-iris: var(--iris);
+  --color-iris-soft: var(--iris-soft);
+  --color-blush: var(--blush);
+  --color-blush-soft: var(--blush-soft);
+  --color-safe: var(--safe);
+  --color-safe-bg: var(--safe-bg);
+  --color-clash: var(--clash);
+  --color-clash-bg: var(--clash-bg);
   --font-serif: var(--font-fraunces), Georgia, serif;
   --font-sans: var(--font-hanken-grotesk), -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 html {
-  color-scheme: dark;
-  background-color: #0D0709;
-  color: #FFF7F4;
+  color-scheme: light;
+  background-color: #F7F7FA;
+  color: #18181D;
   scroll-behavior: smooth;
 }
 
 body {
-  background: linear-gradient(135deg, #1B1013 0%, #140C0E 48%, #0D0709 100%);
-  color: #FFF7F4;
+  background-color: #F7F7FA;
+  color: #18181D;
   font-family: var(--font-sans);
   min-height: 100vh;
   overflow-x: hidden;
@@ -47,7 +60,7 @@ body {
   font-optical-sizing: auto;
   letter-spacing: -0.02em;
   font-weight: 400;
-  color: var(--pearl-ink);
+  color: var(--ink);
 }
 
 .font-tabular {
@@ -55,131 +68,131 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Frosted Iridescent Card — 1:1 optical match with MirrieCore frostedIridescentRim */
-/* Frosted smoked-glass card — warm obsidian-espresso glass, zero purple */
-.frosted-iridescent-card {
+/* Pure luminous airy card — Lovi elevation & hairline craft */
+.lovi-card {
   position: relative;
-  border-radius: 26px;
-  background:
-    radial-gradient(110% 80% at 14% 8%, rgba(232, 147, 130, 0.13), transparent 60%),
-    linear-gradient(145deg, rgba(31, 19, 22, 0.78) 0%, rgba(14, 8, 10, 0.88) 100%);
-  backdrop-filter: blur(26px) saturate(140%);
-  -webkit-backdrop-filter: blur(26px) saturate(140%);
-  box-shadow:
-    7px 16px 36px rgba(5, 2, 3, 0.72),
-    inset 0 1px 0 rgba(250, 212, 200, 0.12);
+  border-radius: 28px;
+  background: #FFFFFF;
+  border: 1px solid rgba(23, 23, 27, 0.055);
+  box-shadow: 0 6px 24px rgba(23, 23, 27, 0.045);
 }
 
-.frosted-iridescent-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1.25px;
-  background: linear-gradient(
-    135deg,
-    rgba(250, 212, 200, 0.52) 0%,
-    rgba(232, 147, 130, 0.22) 45%,
-    rgba(255, 246, 243, 0.08) 78%,
-    rgba(14, 8, 10, 0.15) 100%
-  );
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-}
-
-/* Sculpted Peach Glaze 3D Button — 1:1 optical match with subsurfacePeachGlaze */
-.sculpted-peach-glaze-btn {
+/* Signature soft-halo diffused periwinkle-iris pill CTA */
+.lovi-primary-btn {
   position: relative;
   border-radius: 9999px;
-  background:
-    radial-gradient(80% 90% at 25% 20%, rgba(250, 212, 200, 0.35), rgba(232, 147, 130, 0.92)),
-    linear-gradient(145deg, #F0A393 0%, #E89382 55%, #D67A69 100%);
-  color: #0D0709;
+  background: linear-gradient(180deg, #6A75F0 0%, #5561E3 100%);
+  color: #FFFFFF;
   font-weight: 600;
   box-shadow:
-    inset 0 1.5px 1.5px rgba(250, 212, 200, 0.80),
-    inset 0 -3px 6px rgba(14, 8, 10, 0.30),
-    0 12px 28px rgba(232, 147, 130, 0.26),
-    4px 10px 24px rgba(5, 2, 3, 0.52);
-  transition: filter 180ms ease, box-shadow 180ms ease;
+    0 8px 24px rgba(89, 101, 232, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: filter 180ms ease, box-shadow 180ms ease, transform 160ms ease;
 }
 
-.sculpted-peach-glaze-btn:hover:not(:disabled) {
-  filter: brightness(1.05);
+.lovi-primary-btn:hover:not(:disabled) {
+  filter: brightness(1.03);
   box-shadow:
-    inset 0 1.5px 2px rgba(250, 212, 200, 0.92),
-    inset 0 -3px 6px rgba(14, 8, 10, 0.32),
-    0 14px 34px rgba(232, 147, 130, 0.34),
-    5px 12px 28px rgba(5, 2, 3, 0.60);
+    0 12px 28px rgba(89, 101, 232, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
-.sculpted-peach-glaze-btn:disabled {
+.lovi-primary-btn:disabled {
   opacity: 0.48;
   cursor: not-allowed;
 }
 
-/* Sculpted Peach Glaze Range Slider */
-input[type="range"].glaze-slider {
+/* Secondary calm white pill CTA */
+.lovi-secondary-btn {
+  border-radius: 9999px;
+  background: #FFFFFF;
+  color: #18181D;
+  font-weight: 500;
+  border: 1px solid rgba(23, 23, 27, 0.08);
+  box-shadow: 0 4px 14px rgba(23, 23, 27, 0.04);
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.lovi-secondary-btn:hover {
+  border-color: rgba(89, 101, 232, 0.28);
+  box-shadow: 0 6px 18px rgba(89, 101, 232, 0.09);
+}
+
+/* Soft feminine range slider */
+input[type="range"].lovi-slider {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
-  height: 10px;
+  height: 8px;
   border-radius: 9999px;
-  background: linear-gradient(90deg, rgba(232, 147, 130, 0.88), rgba(250, 212, 200, 0.32));
-  box-shadow: inset 0 2px 5px rgba(14, 8, 10, 0.65);
+  background: linear-gradient(90deg, #5965E8 0%, #EE8CAE 100%);
   outline: none;
 }
 
-input[type="range"].glaze-slider::-webkit-slider-thumb {
+input[type="range"].lovi-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
   width: 28px;
   height: 28px;
   border-radius: 9999px;
-  background: radial-gradient(circle at 30% 25%, #FFF7F4 0%, #FAD4C8 28%, #E89382 72%, #A65148 100%);
-  border: 1.5px solid rgba(250, 212, 200, 0.9);
-  box-shadow:
-    0 6px 18px rgba(5, 2, 3, 0.65),
-    0 0 18px rgba(232, 147, 130, 0.42);
+  background: #FFFFFF;
+  border: 2.5px solid #5965E8;
+  box-shadow: 0 4px 14px rgba(89, 101, 232, 0.28);
   cursor: pointer;
 }
 
-input[type="range"].glaze-slider::-moz-range-thumb {
+input[type="range"].lovi-slider::-moz-range-thumb {
   width: 28px;
   height: 28px;
   border-radius: 9999px;
-  background: radial-gradient(circle at 30% 25%, #FFF7F4 0%, #FAD4C8 28%, #E89382 72%, #A65148 100%);
-  border: 1.5px solid rgba(250, 212, 200, 0.9);
-  box-shadow:
-    0 6px 18px rgba(5, 2, 3, 0.65),
-    0 0 18px rgba(232, 147, 130, 0.42);
+  background: #FFFFFF;
+  border: 2.5px solid #5965E8;
+  box-shadow: 0 4px 14px rgba(89, 101, 232, 0.28);
   cursor: pointer;
 }
 
-/* Form controls inside smoked obsidian-espresso world — concentric 14px radius */
-.glaze-input {
-  background: rgba(14, 8, 10, 0.72);
-  border: 1px solid rgba(250, 212, 200, 0.22);
-  color: #FFF7F4;
-  border-radius: 14px;
-  transition: border-color 160ms ease, box-shadow 160ms ease;
+/* Clean airy form controls */
+.lovi-input {
+  background: #F3F3F7;
+  border: 1px solid rgba(23, 23, 27, 0.07);
+  color: #18181D;
+  border-radius: 16px;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
 }
 
-.glaze-input::placeholder {
-  color: rgba(201, 184, 179, 0.62);
+.lovi-input::placeholder {
+  color: #8D8D9B;
 }
 
-.glaze-input:focus {
+.lovi-input:focus {
   outline: none;
-  border-color: rgba(250, 212, 200, 0.68);
-  box-shadow: 0 0 0 3px rgba(232, 147, 130, 0.20);
+  background: #FFFFFF;
+  border-color: rgba(89, 101, 232, 0.55);
+  box-shadow: 0 0 0 4px rgba(89, 101, 232, 0.12);
 }
 
-select.glaze-input option {
-  background-color: #0D0709;
-  color: #FFF7F4;
+select.lovi-input option {
+  background-color: #FFFFFF;
+  color: #18181D;
+}
+
+@keyframes morningBreath {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: translate3d(0, 6px, 0) scale(1.03);
+    opacity: 1;
+  }
+}
+
+.morning-aura-drift {
+  animation: morningBreath 11s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .morning-aura-drift {
+    animation: none;
+  }
 }

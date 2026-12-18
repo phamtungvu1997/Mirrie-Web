@@ -2,9 +2,9 @@
 
 import React, { useState } from "react";
 import { Check, AlertTriangle } from "lucide-react";
-import { VelvetStudioShaderCanvas } from "@/components/peach-glaze/VelvetStudioShaderCanvas";
-import { FrostedIridescentCard } from "@/components/peach-glaze/FrostedIridescentCard";
-import { SculptedPeachGlazeButton } from "@/components/peach-glaze/SculptedPeachGlazeButton";
+import { MorningAuraCanvas } from "@/components/lovi/MorningAuraCanvas";
+import { LoviCard } from "@/components/lovi/LoviCard";
+import { LoviPrimaryButton } from "@/components/lovi/LoviPrimaryButton";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { useI18n } from "@/lib/i18n";
@@ -31,28 +31,32 @@ export default function CancelSubscriptionPage() {
     setError(null);
     setFoundSub(null);
     setCanceledAt(null);
-    const trimmed = identifier.trim();
-    if (!trimmed) return;
+    if (!identifier.trim()) return;
 
     setLoading(true);
     try {
-      const payload = trimmed.includes("@")
-        ? { action: "lookup", email: trimmed }
-        : { action: "lookup", pairingCode: trimmed };
-
       const res = await fetch("/api/cancel", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({ step: "lookup", identifier: identifier.trim() }),
       });
-      const data = (await res.json()) as { found?: boolean; subscription?: LookedUpSubscription; error?: string };
+      const data = (await res.json()) as {
+        ok?: boolean;
+        subscription?: LookedUpSubscription;
+        error?: string;
+      };
       if (!res.ok || !data.subscription) {
-        setError(data.error ?? "No matching subscription found.");
+        setError(
+          data.error ??
+            (locale === "de"
+              ? "Kein passendes Abonnement gefunden."
+              : "No matching subscription found.")
+        );
       } else {
         setFoundSub(data.subscription);
       }
     } catch {
-      setError("Network error while looking up subscription.");
+      setError(locale === "de" ? "Netzwerkfehler." : "Network error.");
     } finally {
       setLoading(false);
     }
@@ -66,17 +70,17 @@ export default function CancelSubscriptionPage() {
       const res = await fetch("/api/cancel", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "cancel", subscriptionId: foundSub.id }),
+        body: JSON.stringify({ step: "confirm", subscriptionId: foundSub.id }),
       });
-      const data = (await res.json()) as { canceled?: boolean; canceledAt?: string; error?: string };
-      if (!res.ok || !data.canceled) {
+      const data = (await res.json()) as { ok?: boolean; canceledAt?: string; error?: string };
+      if (!res.ok || !data.ok) {
         setError(data.error ?? "Cancellation failed.");
       } else {
         setCanceledAt(data.canceledAt ?? new Date().toISOString());
         setFoundSub({ ...foundSub, status: "canceled" });
       }
     } catch {
-      setError("Network error while confirming cancellation.");
+      setError(locale === "de" ? "Netzwerkfehler." : "Network error.");
     } finally {
       setLoading(false);
     }
@@ -84,69 +88,71 @@ export default function CancelSubscriptionPage() {
 
   return (
     <div className="relative min-h-screen flex flex-col">
-      <VelvetStudioShaderCanvas keyLightWarmth={0.35} />
+      <MorningAuraCanvas warmth={0.5} />
       <Navbar />
 
-      <main className="mx-auto w-full max-w-xl flex-1 px-4 py-12 sm:px-6 space-y-6">
+      <main className="mx-auto w-full max-w-xl flex-1 px-4 py-14 sm:px-6 space-y-6">
         <div className="space-y-2">
-          <p className="font-tabular text-xs uppercase tracking-[0.16em] text-[#FAD4C8]">
-            § 312k BGB · Online-Kündigung
-          </p>
-          <h1 className="font-editorial text-4xl sm:text-5xl">
-            {locale === "de" ? "Verträge hier kündigen" : "Cancel Subscription in 2 Clicks"}
+          <h1 className="font-editorial text-4xl sm:text-5xl text-[#18181D]">
+            {locale === "de" ? "Vertrag kündigen" : "Cancel Subscription"}
           </h1>
-          <p className="text-sm text-[#C9B8B3] leading-relaxed">
+          <p className="text-sm leading-relaxed text-[#6E6E7C]">
             {locale === "de"
-              ? "Gib deine Abonnement-E-Mail oder deinen 6-stelligen Kopplungscode ein, um dein Mirrie Web-Abo sofort online zu beenden."
-              : "Enter your subscriber email or 6-character pairing code to look up and cancel your Mirrie web subscription online in two steps."}
+              ? "Gib deine E-Mail-Adresse oder deinen 6-stelligen Kopplungscode ein, um dein Web-Abonnement in 2 Klicks sofort online zu kündigen (§ 312k BGB)."
+              : "Enter your email address or 6-character pairing code to cancel your web subscription online in two clicks (§ 312k BGB)."}
           </p>
         </div>
 
-        <FrostedIridescentCard padding="lg" className="space-y-5">
-          <form onSubmit={handleLookup} className="space-y-3.5">
-            <label htmlFor="cancel-identifier" className="block text-xs font-medium text-[#C9B8B3]">
-              {locale === "de" ? "E-Mail-Adresse oder 6-stelliger Code (z. B. M7K-9P2)" : "Subscriber Email or 6-Character Pairing Code"}
-            </label>
-            <input
-              id="cancel-identifier"
-              type="text"
-              required
-              value={identifier}
-              onChange={(e) => setIdentifier(e.target.value)}
-              placeholder="you@example.com or M7K-9P2"
-              className="glaze-input w-full px-4 py-3 text-sm"
-            />
-            <SculptedPeachGlazeButton type="submit" fullWidth disabled={loading}>
+        <LoviCard padding="lg" className="space-y-5">
+          <form onSubmit={handleLookup} className="space-y-4">
+            <div className="space-y-1.5">
+              <label htmlFor="cancel-identifier" className="text-xs font-medium text-[#6E6E7C]">
+                {locale === "de" ? "E-Mail oder Kopplungscode" : "Email or Pairing Code"}
+              </label>
+              <input
+                id="cancel-identifier"
+                type="text"
+                value={identifier}
+                onChange={(e) => setIdentifier(e.target.value)}
+                placeholder="clara@mirrie.app oder M7K-9P2"
+                className="lovi-input w-full px-4 py-3.5 text-sm"
+                required
+              />
+            </div>
+
+            <LoviPrimaryButton type="submit" fullWidth disabled={loading}>
               {loading
                 ? locale === "de"
-                  ? "Suche Abo…"
-                  : "Looking up…"
+                  ? "Suche läuft…"
+                  : "Searching…"
                 : locale === "de"
-                ? "Schritt 1: Vertrag finden"
+                ? "Schritt 1: Abo finden"
                 : "Step 1: Find Subscription"}
-            </SculptedPeachGlazeButton>
+            </LoviPrimaryButton>
           </form>
 
           {error && (
-            <div className="rounded-2xl border border-[#F4AE78]/45 bg-[#F4AE78]/12 p-3.5 text-xs text-[#F4AE78] flex items-center gap-2">
-              <AlertTriangle className="h-4 w-4 shrink-0" />
+            <div className="flex items-start gap-2.5 rounded-[16px] bg-[#FFF0EE] p-4 text-xs text-[#D96052]">
+              <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
               <span>{error}</span>
             </div>
           )}
 
-          {foundSub && !canceledAt && (
-            <div className="rounded-2xl border border-[#FAD4C8]/30 bg-[#0D0709]/75 p-4 space-y-3">
+          {foundSub && (
+            <div className="border-t border-[#18181D]/[0.08] pt-5 space-y-3">
               <div className="flex justify-between text-xs">
-                <span className="text-[#C9B8B3]">Email</span>
-                <span className="text-[#FFF7F4] font-medium">{foundSub.email}</span>
+                <span className="text-[#6E6E7C]">Email</span>
+                <span className="font-medium text-[#18181D]">{foundSub.email}</span>
               </div>
               <div className="flex justify-between text-xs">
-                <span className="text-[#C9B8B3]">Plan</span>
-                <span className="font-tabular text-[#FAD4C8]">{foundSub.planId}</span>
+                <span className="text-[#6E6E7C]">Plan</span>
+                <span className="font-tabular text-[#18181D]">{foundSub.planId}</span>
               </div>
               <div className="flex justify-between text-xs">
-                <span className="text-[#C9B8B3]">Status</span>
-                <span className="font-tabular uppercase text-[#B8EAD8]">{foundSub.status}</span>
+                <span className="text-[#6E6E7C]">Status</span>
+                <span className="font-tabular uppercase text-[#3FA66C] font-semibold">
+                  {foundSub.status}
+                </span>
               </div>
 
               {foundSub.status !== "canceled" ? (
@@ -154,30 +160,32 @@ export default function CancelSubscriptionPage() {
                   type="button"
                   onClick={handleConfirmCancel}
                   disabled={loading}
-                  className="mt-2 w-full rounded-full border border-[#F4AE78]/65 bg-[#F4AE78]/20 py-3 text-sm font-semibold text-[#FFF7F4] hover:bg-[#F4AE78]/30 transition-colors cursor-pointer"
+                  className="mt-2 w-full rounded-full bg-[#D96052] py-3 text-sm font-semibold text-white shadow-[0_6px_16px_rgba(217,96,82,0.28)] hover:brightness-105 transition-all cursor-pointer"
                 >
                   {locale === "de" ? "Schritt 2: Jetzt kündigen" : "Step 2: Confirm Cancellation Now"}
                 </button>
               ) : (
-                <p className="text-xs text-[#B8EAD8]">This subscription is already canceled.</p>
+                <p className="text-xs text-[#3FA66C] font-medium">
+                  {locale === "de" ? "Dieses Abonnement ist bereits gekündigt." : "This subscription is already canceled."}
+                </p>
               )}
             </div>
           )}
 
           {canceledAt && (
-            <div className="rounded-2xl border border-[#B8EAD8]/45 bg-[#B8EAD8]/12 p-4 space-y-1.5 text-xs text-[#B8EAD8]">
-              <div className="flex items-center gap-2 font-semibold text-sm text-[#FFF7F4]">
-                <Check className="h-4 w-4 text-[#B8EAD8]" />
+            <div className="rounded-[18px] bg-[#ECF9F1] p-4 space-y-1 text-xs text-[#18181D]">
+              <div className="flex items-center gap-2 font-semibold text-sm text-[#3FA66C]">
+                <Check className="h-4 w-4" />
                 <span>{locale === "de" ? "Kündigung bestätigt" : "Cancellation Confirmed"}</span>
               </div>
-              <p>
+              <p className="text-[#6E6E7C]">
                 {locale === "de"
                   ? `Dein Vertrag wurde am ${canceledAt} erfolgreich gekündigt. Es erfolgen keine weiteren Abbuchungen.`
                   : `Your subscription was canceled at ${canceledAt}. No further renewals will be billed.`}
               </p>
             </div>
           )}
-        </FrostedIridescentCard>
+        </LoviCard>
       </main>
 
       <Footer />

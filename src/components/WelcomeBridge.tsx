@@ -3,9 +3,10 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { Check, Copy, ExternalLink, Smartphone } from "lucide-react";
-import { VelvetStudioShaderCanvas } from "@/components/peach-glaze/VelvetStudioShaderCanvas";
-import { FrostedIridescentCard } from "@/components/peach-glaze/FrostedIridescentCard";
-import { SculptedPeachGlazeButton } from "@/components/peach-glaze/SculptedPeachGlazeButton";
+import { MorningAuraCanvas } from "@/components/lovi/MorningAuraCanvas";
+import { MirriePearlOrb } from "@/components/lovi/MirriePearlOrb";
+import { LoviCard } from "@/components/lovi/LoviCard";
+import { LoviPrimaryButton } from "@/components/lovi/LoviPrimaryButton";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { useI18n } from "@/lib/i18n";
@@ -44,55 +45,59 @@ export function WelcomeBridge({
 
   return (
     <div className="relative min-h-screen flex flex-col">
-      <VelvetStudioShaderCanvas keyLightWarmth={0.85} />
+      <MorningAuraCanvas warmth={0.85} />
       <Navbar />
 
       <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-12 sm:px-6 space-y-8">
-        <FrostedIridescentCard padding="lg" className="text-center space-y-4">
-          <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-[#B8EAD8]/40 bg-[#B8EAD8]/10 px-3.5 py-1 font-tabular text-xs text-[#B8EAD8]">
+        <LoviCard padding="lg" className="text-center space-y-4">
+          <div className="mx-auto flex justify-center">
+            <MirriePearlOrb size="md" />
+          </div>
+
+          <div className="mx-auto inline-flex items-center gap-2 rounded-full bg-[#ECF9F1] px-3.5 py-1.5 font-tabular text-xs font-medium text-[#3FA66C]">
             <Check className="h-3.5 w-3.5" />
             <span>
-              {locale === "de" ? "Mirrie Pro ist aktiv" : "Mirrie Pro Entitlement Active"}
+              {locale === "de" ? "Mirrie Pro ist aktiv" : "Mirrie Pro Active"}
             </span>
           </div>
 
-          <h1 className="font-editorial text-4xl sm:text-5xl leading-[1.08]">
-            {locale === "de" ? "Willkommen bei Mirrie Pro." : "Welcome to Mirrie Pro."}
+          <h1 className="font-editorial text-4xl sm:text-5xl leading-[1.08] text-[#18181D]">
+            {locale === "de" ? "Willkommen bei Mirrie." : "Welcome to Mirrie Pro."}
           </h1>
 
-          <p className="mx-auto max-w-xl text-sm leading-relaxed text-[#C9B8B3]">
+          <p className="mx-auto max-w-xl text-sm leading-relaxed text-[#6E6E7C]">
             {locale === "de"
-              ? `Dein Abonnement (${plan.nameDe}) für ${email} wurde mit RevenueCat synchronisiert. Verbinde jetzt dein iPhone, um Mirrie Pro zu aktivieren.`
-              : `Your ${plan.nameEn} subscription for ${email} is synced with RevenueCat. Connect your iPhone below to activate Mirrie Pro.`}
+              ? `Dein Abonnement (${plan.nameDe}) für ${email} wurde mit RevenueCat synchronisiert. Verbinde jetzt dein iPhone, um deinen Plan zu starten.`
+              : `Your ${plan.nameEn} subscription for ${email} is synced with RevenueCat. Connect your iPhone below to start your routine.`}
           </p>
-        </FrostedIridescentCard>
+        </LoviCard>
 
-        <div className="grid gap-5 md:grid-cols-2">
-          <FrostedIridescentCard padding="md" className="flex flex-col justify-between gap-5">
+        <div className="grid gap-6 md:grid-cols-2">
+          <LoviCard padding="md" className="flex flex-col justify-between gap-5">
             <div className="space-y-2">
-              <span className="font-tabular text-[11px] uppercase tracking-[0.14em] text-[#FAD4C8]">
-                {locale === "de" ? "Schritt 1 · App Store" : "Step 1 · App Store"}
+              <span className="font-tabular text-xs font-medium text-[#EE8CAE]">
+                {locale === "de" ? "01 · App Store" : "01 · App Store"}
               </span>
-              <h2 className="font-editorial text-2xl text-[#FFF7F4]">
-                {locale === "de" ? "Mirrie für iOS laden" : "Download Mirrie on iOS"}
+              <h2 className="font-editorial text-2xl text-[#18181D]">
+                {locale === "de" ? "Mirrie für iPhone laden" : "Download Mirrie on iPhone"}
               </h2>
-              <p className="text-xs leading-relaxed text-[#C9B8B3]">
+              <p className="text-xs leading-relaxed text-[#6E6E7C]">
                 {locale === "de"
-                  ? "Installiere Mirrie auf deinem iPhone (iOS 18+)."
+                  ? "Installiere Mirrie auf deinem iPhone (iOS 18+), um deinen persönlichen 4-Nächte-Plan zu starten."
                   : "Install Mirrie on your iPhone (iOS 18+) to start your personalized 4-night cycle."}
               </p>
             </div>
 
             {qrDataUrl && (
-              <div className="hidden md:flex flex-col items-center gap-2 py-4 border-t border-b border-[#FAD4C8]/12">
+              <div className="hidden md:flex flex-col items-center gap-2 py-4 border-t border-b border-[#18181D]/[0.07]">
                 <img
                   src={qrDataUrl}
                   alt="Scan with iPhone camera to download Mirrie"
                   width={156}
                   height={156}
-                  className="rounded-[12px] bg-[#0D0709] p-2 border border-[#FAD4C8]/20"
+                  className="rounded-[16px] bg-white p-2 border border-[#18181D]/[0.07]"
                 />
-                <span className="font-tabular text-[11px] text-[#C9B8B3]">
+                <span className="font-tabular text-[11px] text-[#6E6E7C]">
                   {locale === "de" ? "Mit iPhone-Kamera scannen" : "Scan with iPhone camera"}
                 </span>
               </div>
@@ -102,64 +107,64 @@ export function WelcomeBridge({
               href={APP_STORE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#FAD4C8]/30 bg-[#0D0709]/65 px-4 py-3 text-sm font-medium text-[#FFF7F4] hover:border-[#FAD4C8]/65 transition-colors"
+              className="lovi-secondary-btn inline-flex w-full items-center justify-center gap-2 px-4 py-3 text-sm"
             >
               <span>{locale === "de" ? "Im App Store öffnen" : "Open App Store"}</span>
-              <ExternalLink className="h-3.5 w-3.5 text-[#FAD4C8]" />
+              <ExternalLink className="h-3.5 w-3.5 text-[#6E6E7C]" />
             </a>
-          </FrostedIridescentCard>
+          </LoviCard>
 
-          <FrostedIridescentCard padding="md" className="flex flex-col justify-between gap-5">
+          <LoviCard padding="md" className="flex flex-col justify-between gap-5">
             <div className="space-y-4">
               <div className="space-y-2">
-                <span className="font-tabular text-[11px] uppercase tracking-[0.14em] text-[#FAD4C8]">
-                  {locale === "de" ? "Schritt 2 · 1-Tap Aktivierung" : "Step 2 · 1-Tap Activation"}
+                <span className="font-tabular text-xs font-medium text-[#5965E8]">
+                  {locale === "de" ? "02 · 1-Tap Aktivierung" : "02 · 1-Tap Activation"}
                 </span>
-                <h2 className="font-editorial text-2xl text-[#FFF7F4]">
+                <h2 className="font-editorial text-2xl text-[#18181D]">
                   {locale === "de" ? "In Mirrie öffnen" : "Activate in Mirrie"}
                 </h2>
               </div>
 
-              <SculptedPeachGlazeButton href={universalLink} fullWidth size="md" data-testid="universal-link-btn">
+              <LoviPrimaryButton href={universalLink} fullWidth size="md" data-testid="universal-link-btn">
                 <Smartphone className="h-4 w-4" />
                 <span>{locale === "de" ? "Mirrie Pro auf iPhone öffnen" : "Open & Activate in Mirrie"}</span>
-              </SculptedPeachGlazeButton>
+              </LoviPrimaryButton>
             </div>
 
-            <div className="border-t border-[#FAD4C8]/14 pt-4 space-y-2.5">
+            <div className="border-t border-[#18181D]/[0.07] pt-4 space-y-3">
               <div className="flex items-center justify-between">
-                <span className="font-tabular text-[11px] uppercase tracking-[0.12em] text-[#C9B8B3]">
+                <span className="text-xs font-medium text-[#6E6E7C]">
                   {locale === "de" ? "6-Stelliger Kopplungscode" : "6-Character Pairing Code"}
                 </span>
                 <button
                   type="button"
                   onClick={handleCopy}
                   data-testid="copy-pairing-code-btn"
-                  className="inline-flex items-center gap-1 rounded-full border border-[#FAD4C8]/28 px-2.5 py-1 text-[11px] text-[#FAD4C8] hover:border-[#FAD4C8]/65 cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-full bg-[#EBE9FB] px-3 py-1 text-xs font-semibold text-[#5965E8] hover:bg-[#5965E8] hover:text-white transition-colors cursor-pointer"
                 >
-                  {copied ? <Check className="h-3 w-3 text-[#B8EAD8]" /> : <Copy className="h-3 w-3" />}
+                  {copied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
                   <span>{copied ? (locale === "de" ? "Kopiert" : "Copied") : (locale === "de" ? "Kopieren" : "Copy")}</span>
                 </button>
               </div>
 
               <p
                 data-testid="pairing-code-value"
-                className="font-tabular text-3xl font-semibold tracking-[0.18em] text-[#FAD4C8] text-center py-2"
+                className="rounded-[18px] bg-[#F3F3F7] py-3 font-tabular text-3xl font-semibold tracking-[0.18em] text-[#18181D] text-center"
               >
                 {pairingCode}
               </p>
 
-              <p className="text-[11px] leading-relaxed text-[#C9B8B3]">
+              <p className="text-xs leading-relaxed text-[#6E6E7C]">
                 {locale === "de"
-                  ? `Hast du ${BRAND_NAME} direkt vom Homescreen geöffnet? Tippe auf der Paywall auf „Bereits im Web abonniert?“ und gib ${pairingCode} ein.`
-                  : `Opened ${BRAND_NAME} from your Home Screen? Tap "Already Subscribed" on the paywall and enter ${pairingCode}.`}
+                  ? `Hast du ${BRAND_NAME} direkt vom Homescreen geöffnet? Tippe auf „Bereits abonniert“ und gib ${pairingCode} ein.`
+                  : `Opened ${BRAND_NAME} from your Home Screen? Tap "Already Subscribed" and enter ${pairingCode}.`}
               </p>
             </div>
-          </FrostedIridescentCard>
+          </LoviCard>
         </div>
 
-        <div className="text-center text-xs text-[#C9B8B3]">
-          <Link href="/cancel" className="hover:text-[#FAD4C8] underline">
+        <div className="text-center text-xs text-[#6E6E7C]">
+          <Link href="/cancel" className="hover:text-[#18181D] underline">
             {locale === "de" ? "Abo verwalten oder in 2 Klicks kündigen (§ 312k BGB)" : "Manage or cancel online in 2 clicks (§ 312k BGB)"}
           </Link>
         </div>

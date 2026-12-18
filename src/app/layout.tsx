@@ -29,39 +29,39 @@ const ibmPlexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(BRAND_URL),
   title: {
-    default: `${BRAND_NAME} — Conflict-Checked Beauty Routines for iOS`,
+    default: `${BRAND_NAME} — Calm, Conflict-Checked Beauty Routines for iOS`,
     template: `%s · ${BRAND_NAME}`,
   },
   description:
-    "Share any skincare, hair, or nail video from TikTok, Instagram Reels, or YouTube Shorts to Mirrie. Get a step-by-step routine checked against 60+ active rules and timed down to the second.",
+    "Turn saved skincare, hair, and nail videos from TikTok, Instagram Reels, or YouTube Shorts into calm, conflict-checked routines timed down to the second.",
   openGraph: {
-    title: `${BRAND_NAME} — Sculptural Beauty Routines for iOS`,
+    title: `${BRAND_NAME} — Calm, Conflict-Checked Beauty Routines for iOS`,
     description:
-      "Turn saved skincare, hair, and nail videos into conflict-checked, playable routines with Dynamic Island timers.",
+      "Turn saved skincare, hair, and nail videos into calm, clash-free routines with Dynamic Island timers.",
     url: BRAND_URL,
     siteName: BRAND_NAME,
-    images: [{ url: "/og-peach-glaze.png", width: 1200, height: 630, alt: `${BRAND_NAME} Peach Glaze 3D` }],
+    images: [{ url: "/og-peach-glaze.png", width: 1200, height: 630, alt: `${BRAND_NAME} Beauty Routine Studio` }],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${BRAND_NAME} — Conflict-Checked Beauty Routines`,
+    title: `${BRAND_NAME} — Calm, Conflict-Checked Beauty Routines`,
     images: ["/og-peach-glaze.png"],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1B1013",
-  colorScheme: "dark",
+  themeColor: "#F7F7FA",
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"
-      className={`dark ${fraunces.variable} ${hankenGrotesk.variable} ${ibmPlexMono.variable}`}
+      className={`${fraunces.variable} ${hankenGrotesk.variable} ${ibmPlexMono.variable}`}
     >
-      <body className="antialiased selection:bg-[#E89382]/35 selection:text-[#FFF7F4]">
+      <body className="antialiased selection:bg-[#EBE9FB] selection:text-[#18181D]">
         <I18nProvider>{children}</I18nProvider>
       </body>
     </html>

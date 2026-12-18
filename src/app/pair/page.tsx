@@ -2,9 +2,9 @@ import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
-import { VelvetStudioShaderCanvas } from "@/components/peach-glaze/VelvetStudioShaderCanvas";
-import { FrostedIridescentCard } from "@/components/peach-glaze/FrostedIridescentCard";
-import { SculptedPeachGlazeButton } from "@/components/peach-glaze/SculptedPeachGlazeButton";
+import { MorningAuraCanvas } from "@/components/lovi/MorningAuraCanvas";
+import { LoviCard } from "@/components/lovi/LoviCard";
+import { LoviPrimaryButton } from "@/components/lovi/LoviPrimaryButton";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { getAllPairSlugs, getPairDataBySlug } from "@/lib/pairings-catalog";
@@ -24,103 +24,110 @@ export default function PairHubPage() {
   const groups = [
     {
       key: "clash",
-      heading: "Avoid Stacking in One Session",
-      eyebrow: "Clash · Separate Nights or Windows",
-      accent: "text-[#F4AE78] border-[#F4AE78]/45 bg-[#F4AE78]/10",
+      heading: "Separate into different nights",
+      subtitle: "High irritation or pH clash when stacked in one session",
+      badgeClass: "bg-[#FFF0EE] text-[#D96052]",
+      badgeText: "Separate",
       rows: items.filter((i) => i.interaction.severity === "clash"),
     },
     {
       key: "caution",
-      heading: "Layer With Structured Timing",
-      eyebrow: "Caution · AM/PM Split or Dry-Down",
-      accent: "text-[#FAD4C8] border-[#FAD4C8]/40 bg-[#E89382]/12",
+      heading: "Layer with structured spacing",
+      subtitle: "Works cleanly with an AM/PM split or dry-down pause",
+      badgeClass: "bg-[#FBF2E0] text-[#9A6218]",
+      badgeText: "Space out",
       rows: items.filter((i) => i.interaction.severity === "caution"),
     },
     {
       key: "synergy",
-      heading: "Barrier-Friendly Pairings",
-      eyebrow: "Synergy · Compatible Layering",
-      accent: "text-[#B8EAD8] border-[#B8EAD8]/40 bg-[#B8EAD8]/10",
+      heading: "Barrier-friendly pairings",
+      subtitle: "Calm combinations that support each other in one routine",
+      badgeClass: "bg-[#ECF9F1] text-[#3FA66C]",
+      badgeText: "Calm match",
       rows: items.filter((i) => i.interaction.severity === "synergy"),
     },
   ];
 
   return (
     <div className="relative min-h-screen flex flex-col">
-      <VelvetStudioShaderCanvas keyLightWarmth={0.5} />
+      <MorningAuraCanvas warmth={0.62} />
       <Navbar />
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-14 sm:px-6 space-y-14">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-12 sm:px-6 space-y-14">
         <div className="max-w-2xl space-y-3">
-          <p className="font-tabular text-xs uppercase tracking-[0.14em] text-[#FAD4C8]/85">
-            60+ Active Graph · Cosmetic Layering Directory
-          </p>
-          <h1 className="font-editorial text-4xl sm:text-6xl leading-[1.06]">
-            Can You Layer These Actives Tonight?
+          <h1 className="font-editorial text-4xl sm:text-5xl leading-[1.08] text-[#18181D]">
+            Can you layer these actives tonight?
           </h1>
-          <p className="text-sm sm:text-base text-[#C9B8B3] leading-relaxed">
-            Deterministic cosmetic formulation guidance synchronized 1:1 with MirrieCore on iOS. Select any pair to inspect pH windows, dry-down timers, and 4-night skin-cycle placement.
+          <p className="text-sm sm:text-base text-[#6E6E7C] leading-relaxed">
+            Cosmetic formulation guidance synchronized with Mirrie on iPhone. Choose any pair to check pH windows, wait times, and 4-night skin-cycle placement.
           </p>
         </div>
 
-        <div className="space-y-14">
+        <div className="space-y-12">
           {groups.map((group) => (
-            <section key={group.key} className="space-y-5">
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#FAD4C8]/14 pb-4">
+            <section key={group.key} className="space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-2">
                 <div>
-                  <p className="font-tabular text-[11px] uppercase tracking-[0.14em] text-[#C9B8B3]">
-                    {group.eyebrow}
-                  </p>
-                  <h2 className="font-editorial text-3xl text-[#FFF7F4] mt-1">
+                  <h2 className="font-editorial text-2xl sm:text-3xl text-[#18181D]">
                     {group.heading}
                   </h2>
+                  <p className="text-xs sm:text-sm text-[#6E6E7C] mt-1">{group.subtitle}</p>
                 </div>
-                <span className="font-tabular text-xs text-[#FAD4C8]/80">
+                <span className="font-tabular text-xs font-medium text-[#8D8D9B]">
                   {group.rows.length} guides
                 </span>
               </div>
 
-              <div className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3 divide-y divide-[#FAD4C8]/10">
-                {group.rows.map((item) => (
-                  <Link
-                    key={item.slug}
-                    href={`/pair/${item.slug}`}
-                    className="group py-5 flex flex-col justify-between gap-3 transition-colors"
-                  >
-                    <div className="space-y-2">
+              <LoviCard padding="md">
+                <div className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3 divide-y divide-[#18181D]/[0.06]">
+                  {group.rows.map((item) => (
+                    <Link
+                      key={item.slug}
+                      href={`/pair/${item.slug}`}
+                      className="group py-4 flex flex-col justify-between gap-2 transition-colors"
+                    >
                       <div className="flex items-center justify-between gap-2">
-                        <span className={`inline-block rounded-full border px-2.5 py-0.5 font-tabular text-[10px] uppercase tracking-wider ${group.accent}`}>
-                          {item.interaction.severity}
+                        <span className="text-sm font-semibold text-[#18181D] group-hover:text-[#5965E8] transition-colors">
+                          {item.activeA.nameEn} + {item.activeB.nameEn}
                         </span>
-                        <ArrowRight className="h-3.5 w-3.5 text-[#FAD4C8]/60 transition-transform group-hover:translate-x-0.5 group-hover:text-[#FAD4C8]" />
+                        <span
+                          className={`shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${group.badgeClass}`}
+                        >
+                          {group.badgeText}
+                        </span>
                       </div>
-                      <h3 className="font-editorial text-[22px] leading-snug text-[#FFF7F4] group-hover:text-[#FAD4C8] transition-colors">
-                        {item.activeA.nameEn} + {item.activeB.nameEn}
-                      </h3>
-                      <p className="text-xs leading-relaxed text-[#C9B8B3] line-clamp-2">
-                        {item.answerFirstVerdictEn}
+                      <p className="text-xs text-[#6E6E7C] line-clamp-2 leading-relaxed">
+                        {item.interaction.reasonEn}
                       </p>
-                    </div>
-                  </Link>
-                ))}
-              </div>
+                      <span className="inline-flex items-center gap-1 text-xs font-medium text-[#5965E8]">
+                        <span>Read guide</span>
+                        <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </LoviCard>
             </section>
           ))}
         </div>
 
-        <FrostedIridescentCard padding="lg" className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-          <div className="space-y-1">
-            <h2 className="font-editorial text-3xl text-[#FFF7F4]">
-              Want Mirrie to check your whole vanity shelf?
+        <LoviCard
+          padding="lg"
+          className="flex flex-col sm:flex-row sm:items-center justify-between gap-5"
+        >
+          <div className="space-y-1 max-w-xl">
+            <h2 className="font-editorial text-2xl sm:text-3xl text-[#18181D]">
+              Want Mirrie to schedule your shelf automatically?
             </h2>
-            <p className="text-sm text-[#C9B8B3]">
-              Take the 45-second routine quiz and get a conflict-free 4-night schedule built around your bottles.
+            <p className="text-sm text-[#6E6E7C]">
+              Take the 45-second routine quiz to organize your current bottles into a calm 4-night cycle.
             </p>
           </div>
-          <SculptedPeachGlazeButton href="/start" size="lg" className="shrink-0">
-            Build My Routine →
-          </SculptedPeachGlazeButton>
-        </FrostedIridescentCard>
+          <LoviPrimaryButton href="/start" size="md" className="shrink-0">
+            <span>Build My Routine</span>
+            <ArrowRight className="h-4 w-4" />
+          </LoviPrimaryButton>
+        </LoviCard>
       </main>
 
       <Footer />
