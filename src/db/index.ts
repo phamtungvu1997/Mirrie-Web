@@ -4,7 +4,11 @@ import * as schema from "./schema";
 import { extractAndAnalyzeRoutine } from "@/lib/routine-and-ingredient-engine";
 import { count } from "drizzle-orm";
 
-const DATABASE_URL = process.env.DATABASE_URL || "file:./mirrie-web.db";
+// Vercel's serverless filesystem is read-only outside /tmp, so fall back to a
+// /tmp SQLite file there when no remote DATABASE_URL (e.g. Turso) is configured.
+const DATABASE_URL =
+  process.env.DATABASE_URL ||
+  (process.env.VERCEL ? "file:/tmp/mirrie-web.db" : "file:./mirrie-web.db");
 
 let _client: Client | null = null;
 let _db: LibSQLDatabase<typeof schema> | null = null;
